@@ -1,0 +1,340 @@
+WEBVTT
+
+00:00:00.110 --> 00:00:03.610
+Hi, this is Team 6 EcoCommute.
+
+00:00:04.210 --> 00:00:09.190
+We selected function F.2.2,
+Manage Reference Data.
+
+00:00:09.770 --> 00:00:15.170
+In this video, we will be showing how this
+function goes from the Innoslate model
+
+00:00:15.210 --> 00:00:19.730
+to the product, to the code,
+and back to the requirements.
+
+00:00:20.530 --> 00:00:28.930
+This is the first-level IDEF0 of F.2,
+Provide Commute Impact Decision Support.
+
+00:00:29.750 --> 00:00:34.530
+Each of the eight functions
+has exactly one asset at the
+
+00:00:34.570 --> 00:00:41.640
+bottom as its mechanism, C.0.0 to C.0.7.
+
+00:00:41.680 --> 00:00:47.470
+This is the physical view:
+the functional IDEF0 plus
+
+00:00:47.510 --> 00:00:50.440
+the asset that performs each function.
+
+00:00:51.950 --> 00:00:56.670
+Our selected function, F.2.2,
+Manage Reference Data,
+
+00:00:56.710 --> 00:01:03.570
+is performed by C.0.2, the
+Reference Data Subsystem.
+
+00:01:04.510 --> 00:01:11.310
+It takes validated entries,
+IO.12, and the weather, IO.5,
+
+00:01:11.350 --> 00:01:17.790
+is controlled by the reviewed factors,
+IO.6, and outputs the weather request,
+
+00:01:17.830 --> 00:01:27.370
+IO.4, the emission factor record,
+IO.14, and the trip forecast, IO.15.
+
+00:01:27.410 --> 00:01:33.770
+Here is the second level of F.2.2:
+four functions, four modules.
+
+00:01:33.810 --> 00:01:41.850
+F.2.2.1, Load Emission Factors,
+done by the Factor Import Module,
+
+00:01:42.150 --> 00:01:50.910
+is controlled by the reviewed factors and
+produces a versioned factor set, IO.23.
+
+00:01:50.950 --> 00:01:58.410
+F.2.2.2, Select Emission Factor,
+done by the Factor Lookup Module,
+
+00:01:58.790 --> 00:02:05.750
+takes the validated entry and that factor
+set and outputs the emission factor record.
+
+00:02:05.790 --> 00:02:14.470
+F.2.2.3, Request Weather Forecast,
+done by the Weather Client Module,
+
+00:02:14.890 --> 00:02:21.250
+builds the Open-Meteo request from a
+coarse area and the trip time only.
+
+00:02:21.290 --> 00:02:31.180
+F.2.2.4, Resolve Trip Forecast, done
+by the Forecast Resolver Module,
+
+00:02:32.060 --> 00:02:39.300
+picks the forecast hour for the trip and
+flags it unavailable if the response is late.
+
+00:02:40.460 --> 00:02:43.300
+There are two threads:
+factor and forecast.
+
+00:02:43.340 --> 00:02:51.920
+IO.23 and IO.24 stay inside
+F.2.2, and the other six flows
+
+00:02:51.960 --> 00:02:54.760
+are carried down from the first level.
+
+00:02:54.800 --> 00:03:00.660
+The function hierarchy and the
+asset hierarchy have the same shape.
+
+00:03:00.700 --> 00:03:05.360
+F.2.2 decomposes into four functions,
+
+00:03:05.920 --> 00:03:11.620
+and C.0.2 decomposes into
+four modules, one to one.
+
+00:03:13.470 --> 00:03:17.510
+That is how we check that every
+function has exactly one asset.
+
+00:03:17.550 --> 00:03:19.290
+Now the product.
+
+00:03:45.200 --> 00:03:48.160
+Here I enter a trip and press Compare.
+
+00:03:54.130 --> 00:03:59.830
+The Plan page gets the weather for
+the start place from Open-Meteo.
+
+00:03:59.870 --> 00:04:08.450
+This is F.2.2.3, the request, and F.2.2.4,
+picking the forecast for the trip.
+
+00:04:09.180 --> 00:04:13.850
+The emission figure on each
+card uses a stored factor
+
+00:04:13.890 --> 00:04:16.410
+with its source and version.
+
+00:04:16.750 --> 00:04:19.250
+That is F.2.2.2.
+
+00:04:19.290 --> 00:04:22.310
+The recommendation then uses both.
+
+00:04:23.590 --> 00:04:29.430
+It rules out walking or biking when
+the forecast is bad, and says why.
+
+00:04:29.470 --> 00:04:34.570
+F.2.2.1, loading new reviewed factors,
+
+00:04:34.950 --> 00:04:39.350
+happens before a trip, so
+it is not on the screen.
+
+00:04:40.990 --> 00:04:46.850
+The product ships with EPA 2025
+factors for drive and bus,
+
+00:04:48.090 --> 00:04:53.390
+tailpipe emissions only, and our
+method reviewer has reviewed them.
+
+00:04:57.350 --> 00:05:02.670
+Traceability maps each
+second-level function of F.2.2
+
+00:05:02.710 --> 00:05:05.770
+to its module, requirement, and tests.
+
+00:05:05.810 --> 00:05:11.530
+F.2.2.2, Select Emission
+Factor, is this module,
+
+00:05:11.570 --> 00:05:15.570
+requirement 5.4.2, and these tests.
+
+00:05:16.030 --> 00:05:18.670
+Below the table, we
+state the honest status.
+
+00:05:20.110 --> 00:05:24.530
+Each module states its
+function ID in the docstring.
+
+00:05:24.570 --> 00:05:30.550
+Here, F.2.2.2, performed by
+the Factor Lookup Module.
+
+00:05:30.590 --> 00:05:33.730
+The signature comes from the ICOMs:
+
+00:05:33.770 --> 00:05:39.990
+the validated entry, IO.12,
+is the input parameter.
+
+00:05:40.590 --> 00:05:46.770
+The versioned factor set, IO.23,
+is the keyword-only control.
+
+00:05:47.230 --> 00:05:52.950
+The emission factor record,
+IO.14, is the return value.
+
+00:05:52.990 --> 00:06:01.330
+In F.2.2.4, the forecast query
+context is the keyword-only control.
+
+00:06:01.730 --> 00:06:05.530
+The web app calls these two
+functions on the Plan page.
+
+00:06:06.090 --> 00:06:11.780
+Tests are named by requirement ID and
+written from the requirement text.
+
+00:06:11.820 --> 00:06:17.750
+5.4.1 rejects a factor set missing
+any of the five attributes.
+
+00:06:17.790 --> 00:06:24.890
+5.4.4 flags the forecast
+unavailable after one second.
+
+00:06:25.210 --> 00:06:28.350
+Every push runs them on GitHub Actions.
+
+00:06:28.850 --> 00:06:30.190
+This run is green.
+
+00:06:30.450 --> 00:06:34.510
+If a requirement is not
+met, this build turns red.
+
+00:06:35.330 --> 00:06:40.330
+The contract lists the internal
+flows of F.2.2 as operations,
+
+00:06:40.370 --> 00:06:45.230
+written from the IDEF0
+flows, not from the code.
+
+00:06:45.530 --> 00:06:48.730
+The route table maps
+the product entry point,
+
+00:06:49.010 --> 00:06:54.230
+the Plan page, to the use case
+this function serves, UC.3.
+
+00:06:54.270 --> 00:06:59.710
+The audit also found two orphan routes,
+which we list as open decisions.
+
+00:06:59.750 --> 00:07:04.930
+From Chapter 5, the system
+functional requirement for
+
+00:07:04.970 --> 00:07:11.470
+the parent function, F.2.2, is 3.3.1.2.
+
+00:07:11.510 --> 00:07:18.390
+The EcoCommute system shall manage
+reference data, satisfied by F.2.2.
+
+00:07:18.430 --> 00:07:23.270
+The component specification
+has 27 requirements,
+
+00:07:23.310 --> 00:07:28.690
+written as "The Reference
+Data Subsystem shall."
+
+00:07:28.730 --> 00:07:37.810
+There is one functional requirement per
+second-level function, 5.4.1 to 5.4.4.
+
+00:07:37.850 --> 00:07:43.370
+Every flow that crosses the
+component boundary has an input
+
+00:07:43.410 --> 00:07:49.460
+or output requirement, 5.1 and 5.2.
+
+00:07:49.500 --> 00:07:55.910
+IO.23 and IO.24 are excluded
+because they stay inside.
+
+00:07:55.950 --> 00:08:02.330
+And there is an interface
+requirement for each external system:
+
+00:08:02.370 --> 00:08:10.010
+Open-Meteo, the Emission Factor
+Publisher, and the Route Service.
+
+00:08:10.050 --> 00:08:17.610
+From Chapter 8, the system-wide
+requirement 3.4.5.2 says location
+
+00:08:17.650 --> 00:08:21.230
+is stored only at coarse-area granularity.
+
+00:08:21.710 --> 00:08:27.550
+It flows down to 5.5.6 by equivalence.
+
+00:08:27.590 --> 00:08:34.090
+A privacy limit cannot be divided,
+so every part that handles
+
+00:08:34.130 --> 00:08:37.610
+a location must meet
+the same limit in full.
+
+00:08:38.370 --> 00:08:43.130
+This one is checked on the
+weather request we just saw.
+
+00:08:43.170 --> 00:08:50.230
+We also used apportionment for
+cost, time, and availability,
+
+00:08:51.130 --> 00:09:01.270
+and synthesis for the factor resolution
+of 0.001 grams per kilometre.
+
+00:09:01.310 --> 00:09:08.390
+To summarize: the function is traced
+from the IDEF0 and the hierarchies,
+
+00:09:08.430 --> 00:09:14.290
+to the product, to the code, tests,
+and contract, and to the requirements.
+
+00:09:14.810 --> 00:09:19.140
+Scooter still uses a placeholder
+factor, and the web app does
+
+00:09:19.180 --> 00:09:22.290
+not load reviewed factors from a file yet.
