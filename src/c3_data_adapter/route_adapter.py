@@ -5,7 +5,7 @@ Without a key, or when a call fails, it falls back to a clearly labelled
 estimate from sample places so the page keeps working.
 
 Checked once against the live service on 2026-10-27 (geocode search and the
-three Directions profiles on api.openrouteservice.org, free key). The unit
+three Directions profiles on api.heigit.org/openrouteservice, free key). The unit
 tests still use mocked responses; no automated test calls the network.
 """
 
@@ -26,9 +26,21 @@ from src.c3_data_adapter import dns_cache
 from src.interfaces import Place, RouteOption
 from src.model_trace import realizes
 
-# ORS announced a move to api.heigit.org; the same paths returned 404 there on 2026-10-27,
-# so the old host stays the default and ORS_BASE_URL can switch it without a code change.
-ORS_BASE = os.environ.get("ORS_BASE_URL", "https://api.openrouteservice.org").rstrip("/")
+# api.openrouteservice.org was retired on 2026-11-24 (it answers 410 Gone), found when the product was integrated
+# (Chapter 13, defect D-3, ADR 0013). Directions live under api.heigit.org/openrouteservice; the geocoder moved to
+# api.heigit.org/pelias/v1 (Pelias, same query parameters and answer shape). ORS_BASE_URL / ORS_GEOCODE_URL override both.
+DEFAULT_ORS_BASE = "https://api.heigit.org/openrouteservice"
+DEFAULT_GEOCODE_BASE = "https://api.heigit.org/pelias/v1"
+ORS_BASE = os.environ.get("ORS_BASE_URL", DEFAULT_ORS_BASE).rstrip("/")
+
+
+def geocode_base() -> str:
+    """Where place search and autocomplete are asked: an override, the new Pelias path, or ORS_BASE/geocode for a test server."""
+    override = os.environ.get("ORS_GEOCODE_URL", "").rstrip("/")
+    if override:
+        return override
+    return DEFAULT_GEOCODE_BASE if ORS_BASE == DEFAULT_ORS_BASE else f"{ORS_BASE}/geocode"
+
 TIMEOUT_S = 5
 SUGGEST_TIMEOUT_S = 2.5  # a suggestion that takes longer is not worth waiting for
 COOLDOWN_S = 60.0  # after a "quota exceeded" or "too many requests" answer, stop asking for this long
@@ -177,7 +189,7 @@ def _geo_url(service: str, text: str, size: int) -> str:
               "focus.point.lon": FOCUS_LON, "focus.point.lat": FOCUS_LAT,
               "boundary.circle.lon": FOCUS_LON, "boundary.circle.lat": FOCUS_LAT,
               "boundary.circle.radius": LOCAL_RADIUS_KM}
-    return f"{ORS_BASE}/geocode/{service}?{urllib.parse.urlencode(params)}"
+    return f"{geocode_base()}/{service}?{urllib.parse.urlencode(params)}"
 
 
 def _ask_remote(text: str):

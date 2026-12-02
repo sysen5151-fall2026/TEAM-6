@@ -108,6 +108,7 @@ class Recommendation:  # result of the feasibility filter and ranking
     reason: str  # built only from values already computed
     excluded: tuple  # ((mode, reason), ...) for every mode ruled out
     weather_note: str  # what weather was (or was not) applied
+    reason_source: str = "template"  # who wrote `reason`: "template", "model" (guardrail passed) or "template-fallback" (ADR 0011)
 
 
 @dataclass(frozen=True)

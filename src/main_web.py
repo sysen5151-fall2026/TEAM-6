@@ -12,6 +12,7 @@ import argparse
 import threading
 
 from src.c1_web_front_end.web_app import create_app
+from src.c4_explanation_model import warm_model
 from src.c3_data_adapter import SqliteCache, app_db, dns_cache, open_store, set_cache_backend, warm_up
 from src.key_loader import load_ors_key
 
@@ -25,6 +26,16 @@ def transit_status(store=None) -> str:
         return "TCAT bus schedule: not built, so the bus card will say so (run: python -m src.update_transit)."
     info = store.feed_info()
     return f"TCAT bus schedule: feed {info['version']}, service {info['start_date']} to {info['end_date']}."
+
+
+def explainer_status() -> str:
+    """One line on which explanation author is switched on (ADR 0011)."""
+    import os
+    if os.environ.get("ECOCOMMUTE_EXPLAINER", "template").strip().lower() != "local":
+        return "Explanations: fixed template (set ECOCOMMUTE_EXPLAINER=local to let a local model rephrase them behind the guardrail)."
+    from src.c4_explanation_model.model_client import DEFAULT_MODEL, DEFAULT_URL
+    return (f"Explanations: local model {os.environ.get('ECOCOMMUTE_OLLAMA_MODEL') or DEFAULT_MODEL} at "
+            f"{os.environ.get('ECOCOMMUTE_OLLAMA_URL') or DEFAULT_URL}, behind the guardrail; the template is the fallback.")
 
 
 def accounts_status(db_path=None) -> str:
@@ -88,6 +99,8 @@ def main(argv=None) -> None:
     set_cache_backend(SqliteCache(app_db.DB_PATH))  # places searched once are not searched again
     dns_cache.prefetch()  # ADR 0012: the two services' addresses are looked up now, not on a commuter's first request
     threading.Thread(target=warm_up, daemon=True).start()  # so the first suggestion is not slow
+    print(explainer_status())
+    threading.Thread(target=lambda: print(f"Explanation model warm-up: {warm_model()}", flush=True), daemon=True).start()
     app = create_app()
     print(f"Open http://{'127.0.0.1' if args.host in ('0.0.0.0', '::') else args.host}:{args.port}")
     serve(app, args.host, args.port)

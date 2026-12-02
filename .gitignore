@@ -230,3 +230,7 @@ data/
 # Chapter 11 and 12 measurements and the report builder are kept in the repository
 !docs/ch11/data/
 !docs/ch11/build/
+
+# Chapter 13 measurements and the report builder are kept in the repository
+!docs/ch13/data/
+!docs/ch13/build/

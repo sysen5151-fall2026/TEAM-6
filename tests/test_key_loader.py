@@ -18,6 +18,11 @@ def write_env(text: str) -> Path:
 
 
 class TestKeyLoader(unittest.TestCase):
+    def test_the_opt_out_runs_without_a_key_even_when_one_is_stored_somewhere(self):
+        env = {"ECOCOMMUTE_NO_ORS": "1", NAME: "from-process"}
+        source = load_ors_key(env, write_env(f"{NAME}=from-file"), lambda: "from-windows")
+        self.assertEqual((source, NAME in env), ("", False))
+
     def test_process_environment_wins_and_is_left_alone(self):
         env = {NAME: "from-process"}
         source = load_ors_key(env, write_env(f"{NAME}=from-file"), lambda: "from-windows")

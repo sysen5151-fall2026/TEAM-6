@@ -391,6 +391,21 @@ Rule: every GenAI-assisted change is logged here with the tool, the (constrained
 | Not claimed | Hosted-model alternative not measured (no key); routing directions replaced by a no-quota root request in the gap condition; one laptop and one network; the deployed host not measured; model 11.5 imported by the team (Intelligence 74%, warnings only); ratings and contribution table confirmed by the team on 2026-11-22 |
 | Human review | **Pending.** Reviewer and date: ____________ . Check: team confirms the importance and risk ratings (`docs/ch11/sim/model.py`), contribution table, merge of the branch, Innoslate import. |
 
+## Entry 030 - 2026-12-01 - Chapter 13 implementation and integration, with builds and a real-stack run
+
+| Field | Value |
+|---|---|
+| Tool / model | Claude Code (Claude desktop app), Claude Sonnet 5.5 |
+| Requested by | Luyu Chen |
+| Branch | `docs/ch11-merge-status` (working tree; not committed) |
+| Prompt (summary, originally Chinese) | Complete the Implementation and Integration assignment (lab manual Chapter 13) against the rubric: integrated report, consolidated traceability, provenance, acquisition, integration strategy and action diagram, interface verification, defects and root cause, divergence records, a runnable build with a demonstration script. |
+| Constraining sources | Lab Manual v3.0 Chapter 13 (13.1-13.5); the assignment rubric; SPEC.md; model 11.5; `docs/prompt-log.md`; `docs/risks.md`; ADR 0011 and 0012; `contracts/api-v1.yaml`; `src/` and `tests/` of the product |
+| What it produced | `docs/ch13/` (integration harness `integration/run_integration.py`, measured results, data tables, figures, report builder, report), `tests/test_integration_ch13.py`, `explainer.warm_model`, `Recommendation.reason_source`, routing host move in `route_adapter.py`, `ECOCOMMUTE_NO_ORS` in `key_loader.py`, pinned `requirements.txt`, ADR 0013 and 0014, `docs/model/scripts/build_model_11_6.py` and model 11.6, README and environment updates |
+| Constraints applied | Every measured number in the report is read from `docs/ch13/data/integration_results.json`; the tables of the report, the model and ADR 0014 come from one file (`docs/ch13/build/data13.py`); the model was run for real (Ollama 0.40.19, qwen2.5:1.5b), not mocked; the clean-machine run used a fresh copy and a fresh virtual environment |
+| Findings the assistant corrected by running the stack | Eight defects (D-1 to D-8 in the report): the first model call exceeded the 2 s budget; the page did not say who wrote the explanation; the routing host had been retired (HTTP 410) on 2026-11-24; requirements were unpinned; README and environment notes were stale; the key loader could not be switched off; five transit tests skip on CI; 16 simultaneous plans exceed 3 s. D-7 and D-8 are open |
+| Not claimed | Reviewers are recorded for only two earlier entries (027, 028); the contribution table is drafted from roles and needs the team's confirmation; the routing provider's terms page could not be read; the Innoslate import of model 11.6 and the action-diagram screenshot are the team's to do; one laptop, one network; the routing key was partly shown in a tool output once during this work and should be rotated |
+| Human review | **Pending.** Reviewer and date: ____________ . Check: team confirms the contribution table, rotates the routing key, imports model 11.6, supplies the Innoslate screenshots. |
+
 ## Entry template
 
 | Field | Value |

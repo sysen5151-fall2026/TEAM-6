@@ -43,6 +43,9 @@ def _from_windows_user_env() -> str:
 def load_ors_key(env=None, env_file: Path = ENV_FILE, windows_lookup=_from_windows_user_env) -> str:
     """Make ORS_API_KEY available in `env` and return where it came from ("" if nowhere)."""
     env = os.environ if env is None else env
+    if env.get("ECOCOMMUTE_NO_ORS") == "1":  # run without the routing service on purpose (labelled estimates; docs/ch13)
+        env.pop(NAME, None)
+        return ""
     if env.get(NAME, "").strip():
         return "process environment"
     for source, find in ((".env file", lambda: _from_env_file(env_file)), ("Windows user environment", windows_lookup)):

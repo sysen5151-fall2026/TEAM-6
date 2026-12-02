@@ -31,6 +31,7 @@ The nominal scenario assumes an existing account and consent, valid supported in
 | [docs/ch6-ch7/](docs/ch6-ch7/) | Chapter 6 and 7 report (Architecture Definition: Function: UC.1 trace, first-level IDEF0, hierarchy, N2, requirements traceability) as `.docx` and `.pdf`, its Innoslate figures and the scripts that build it (`scripts/`) |
 | [docs/ch10/](docs/ch10/) | Chapter 10 report (Modeling and Simulation) as `.docx` and `.pdf`: two scenarios as action and sequence diagrams, Monte Carlo runs, and the instrumented-application comparison; the simulation engine, the instrumentation harness (`instrument/measure_uc3.py`), the run data and the report builder; the Innoslate import is `docs/model/EcoCommute_11.4_C10_simulation.xml` |
 | [docs/ch11/](docs/ch11/) | Chapter 11 and 12 report (System Analysis and Risk Assessment) as `.docx`: the plan-path dispatch trade-off (five alternatives, swing weight matrix, measured spikes), the risk table, matrix and mitigation plan; `spike/` (the live measurements), `sim/` (the analysis and figures), `build/` (the report and `docs/risks.md` builders), `data/` (the measured files); the Innoslate import is `docs/model/EcoCommute_11.5_C11-C12_analysis_risk.xml` |
+| [docs/ch13/](docs/ch13/) | Chapter 13 report (Implementation and Integration) as `.docx`: consolidated traceability, provenance, acquisition, integration sequence, interface verification, defects, divergence records, demonstration script; the integration harness and its measured results |
 | [docs/risks.md](docs/risks.md) | Product risk register (15 risks, 7 AI-specific), cross-referenced to the model, with the control and the test of each |
 | [docs/model/](docs/model/) | Innoslate exports: 10.6, 10.7 (and the 24 Oct 2026 re-export), 10.8 (10.7 plus the two trace edits, restored risk links) and 10.9 (10.8 plus the web-flow needs, requirements, route service, UC.3 and risks; [changes](docs/model/10.9-changes.md); imported into Innoslate, Intelligence 81% with no errors) and 11.0 (10.9 plus the TCAT bus timetable, vehicles and carpool, place suggestions and invite-only accounts; [changes](docs/model/11.0-changes.md); imported into a new project: Intelligence 77%, no errors) |
 | [docs/prompt-log.md](docs/prompt-log.md) | GenAI provenance log (required by the course) |
@@ -40,7 +41,7 @@ The nominal scenario assumes an existing account and consent, valid supported in
 
 ## Run the walking skeleton
 
-Python 3.12, standard library only (no installs).
+Python 3.12, standard library only (no installs) for the command-line path.
 
 ```powershell
 git clone https://github.com/sysen5151-fall2026/TEAM-6.git
@@ -90,7 +91,22 @@ $env:ORS_API_KEY = "your-key"
 
 The server looks for the key in this order and prints which one it used when it starts: the process environment, a `.env` file in the project folder (one line `ORS_API_KEY=your-key`; git ignores it), then the Windows user environment variable. A variable saved after a terminal was opened is not visible to that terminal, which is why the last two exist. The page itself says whether place search is live.
 
-**Status:** two paths run today. The command-line UC.1 walking skeleton (`python -m src.main`) is still one stubbed end-to-end path. The Flask web app adds invite-only accounts, saved trips (SQLite), the Plan, Done, Garden and Achievements pages with real route (OpenRouteService), weather (Open-Meteo) and TCAT bus data, a feasibility-based recommendation, carpool, badges and the campus tree. Still open: a reviewed scooter factor (still a placeholder), a language-model explanation, and the pilot usability measurements. 386 automated tests pass (those needing Flask or a built bus index are skipped when it is missing). See [docs/walking-skeleton.md](docs/walking-skeleton.md) and the [project home page](https://sysen5151-fall2026.github.io/TEAM-6/).
+**Status:** two paths run today. The command-line UC.1 walking skeleton (`python -m src.main`) is still one stubbed end-to-end path. The Flask web app adds invite-only accounts, saved trips (SQLite), the Plan, Done, Garden and Achievements pages with real route (OpenRouteService), weather (Open-Meteo) and TCAT bus data, a feasibility-based recommendation, carpool, badges, the campus tree and an optional local language-model explanation behind a guardrail (next section). Still open: a reviewed scooter factor (still a placeholder), the institutional summary and pilot results (not built), accessibility checks, and the pilot usability measurements. 494 automated tests pass on a clean copy with the pinned requirements and the bus index built (the 5 bus-index tests and the Flask tests are skipped when those are missing). See [docs/walking-skeleton.md](docs/walking-skeleton.md), [docs/ch13/](docs/ch13/) and the [project home page](https://sysen5151-fall2026.github.io/TEAM-6/).
+
+## Explanation model and demonstration script (Chapter 13)
+
+The plan page's explanation is written by a template. An optional local language model (Ollama with `qwen2.5:1.5b`, no key, nothing leaves the machine) may rephrase it, and its text is shown only if a guardrail finds every figure, mode and comparison in the calculated result; otherwise the template is shown ([ADR 0011](docs/adr/0011-c4-model-behind-a-guardrail.md), [ADR 0013](docs/adr/0013-integration-fixes.md)). The page says which wrote the sentence (`data-explainer`: template, model or template-fallback).
+
+```powershell
+# one-time: install Ollama from https://ollama.com, then
+ollama pull qwen2.5:1.5b
+$env:ECOCOMMUTE_EXPLAINER = "local"
+.venv\Scripts\python -m src.main_web
+```
+
+The server loads the model on its own at start-up and prints `Explanation model warm-up: ready` (the first call after a cold start is slower than the 2 s budget, defect D-1). Without Ollama the product works and uses the template. `ECOCOMMUTE_NO_ORS=1` ignores any routing key (the page then labels every route an estimate).
+
+Clean-machine run, in order: `git clone`, `python -m venv .venv`, `pip install -r requirements.txt` (every package is pinned), `python -m src.update_transit` (builds the bus index), `python -m unittest discover -s tests -t .`, create accounts (next section), start the server. The five-minute demonstration script and the verification record are in [docs/ch13/](docs/ch13/); `python docs/ch13/integration/run_integration.py --ors on` repeats the whole interface check against the real services (about 3 minutes).
 
 ## Accounts and invites
 

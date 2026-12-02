@@ -1,9 +1,16 @@
-# The walking skeleton (python -m src.main) and its tests need only the standard library.
-# The web entry (python -m src.main_web) needs Flask:  pip install -r requirements.txt
-# Tests use unittest: python -m unittest discover -s tests -t .
-Flask>=3.0,<4
+# Pinned to the versions the integration build was tested with (Chapter 13; Python 3.12.10, Windows 11 and Ubuntu CI).
+# Upgrading any line is a change to re-test with:  python -m unittest discover -s tests -t .
+# The walking skeleton (python -m src.main) and its tests need only the standard library;
+# the web entry (python -m src.main_web) needs the packages below.
+Flask==3.1.3
+Werkzeug==3.1.9
+Jinja2==3.1.6
+itsdangerous==2.2.0
+click==8.5.1
+blinker==1.9.0
+MarkupSafe==3.0.4
 # Windows has no time zone database of its own; the bus planner needs Ithaca time
 # (it falls back to the US daylight-saving rule when this is missing).
-tzdata>=2024.1; sys_platform == "win32"
+tzdata==2026.6; sys_platform == "win32"
 # A real web server for when other computers connect (python -m src.main_web uses it when installed).
-waitress>=3.0
+waitress==3.0.2
