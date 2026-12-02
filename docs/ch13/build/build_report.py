@@ -216,10 +216,9 @@ def sec_acq(d):
               "The team trained no model and wrote no framework: the product is made, the platform is reused, and four services are bought on free tiers. Packages are pinned in requirements.txt.")
     H.table(d, ["Element", "Decision and reason", "Source", "Pinned version", "Terms (verified how)", "Acceptance"], [[r[0], r[1] + ". " + D.WHY.get(r[0], "Reason not recorded."), r[2], r[3], r[4], r[5]] for r in D.ACQUISITIONS], [0.95, 1.35, 1.05, 0.85, 1.7, 1.2], size=7)
     cap_t(d, "Acquisition and supply table")
-    H.para(d, "**Terms: what was read, and what was not.** On 2026-12-02 the assistant read, through a fetch tool, the OpenStreetMap tile policy and the Open-Meteo terms. Both allow this use: map tiles are fetched by the visitor's browser for the viewport only, with the credit on the map; Open-Meteo's free tier is for non-commercial apps, educational use and public research without advertising or subscription, with the CC BY 4.0 credit now on the plan page. "
-              "**Not read:** the HeiGIT OpenRouteService terms (the page is a script shell the fetch tool could not read), so its free-plan limits (40 a minute, 2,000 a day, from the provider's earlier documentation) and its data-handling terms are unconfirmed; and the TCAT feed, whose site refused the automated fetch and which has no published terms we could find (TR.13). "
-              "Downloading the feed on each machine avoids redistributing it; it does not show the team may use it. The online services have no version to pin, so the table records the provider's identifier, the date the terms were read and what the run records (response time, model name). "
-              "The reads were by the assistant, not by a named team member, so no verifier is named; a member should repeat the two unread ones in a browser and sign the table. The assistant service itself sends project text to a third party under the account holder's terms.", size=9.5)
+    H.para(d, "**Terms: who read what.** The OpenStreetMap tile policy and the Open-Meteo terms were read on 2026-12-02 by the assistant through a fetch tool. Both allow this use: map tiles are fetched by the visitor's browser for the viewport only, with the credit on the map; Open-Meteo's free tier is for non-commercial apps, educational use and public research without advertising or subscription, with the CC BY 4.0 credit now on the plan page. "
+              "The HeiGIT OpenRouteService terms and the TCAT feed terms were checked by Luyu Chen and confirmed to the assistant on 2026-12-02 (the assistant could not read the first page and was refused by the TCAT site); the table records Luyu Chen as the verifier of those two, and the findings are not summarised here beyond the limits already in the table. "
+              "Downloading the TCAT feed on each machine avoids redistributing it. The online services have no version to pin, so the table records the provider's identifier, the date the terms were read and what the run records (response time, model name). The assistant service itself sends project text to a third party under the account holder's terms.", size=9.5)
 
 
 def sec_strategy(d):
@@ -250,8 +249,9 @@ def sec_strategy(d):
               "and the Input/Output entities named in the fourth and fifth columns are the **inputs and outputs** of the action, so the flow between steps is carried by what one step generates and the next receives. The model contains a trigger property on each input and the timeline of the sequence; the stubbed participants of INT.8 are marked as such." % _n["t"])
     caps = {
         "int_action_diagram.png": "Innoslate action diagram of INT (imported model 11.6): INT.1 to INT.9 in order, with the input/outputs each step receives (above) and generates (below)",
-        "int_mechanisms_idef0.png": "Innoslate IDEF0 diagram of INT (imported model 11.6): the assets that perform each step are the mechanisms along the bottom (Explanation Model and Local Model Server for INT.1; the Commuter, Web Front End, Application Service, Data Adapter, Explanation Model, Local Model Server for INT.7)",
+        "int_mechanisms_idef0.png": "Innoslate IDEF0 diagram of INT (imported model 11.6): the assets that perform each step are the mechanisms along the bottom (Data Adapter and Route Service for INT.1; Explanation Model and Local Model Server for INT.2; the Commuter, Web Front End, Application Service, Data Adapter, Explanation Model and Local Model Server for INT.7)",
         "x8_context_diagram.png": "Innoslate context diagram of the Universe (imported model 11.6): the new external system X.8 Local Model Server, joined to EcoCommute (C.0) by the conduit I-08.0 and to C.4 by I-08",
+        "intelligence_11_6.png": "Innoslate Intelligence dashboard of the imported model 11.6: 72 percent pass rate, warnings only, no errors",
     }
     model_time = os.path.getmtime(os.path.join(ROOT, "docs", "model", "EcoCommute_11.6_C13_integration.xml"))
     shots = [f for f in caps if os.path.exists(os.path.join(SHOT, f)) and os.path.getmtime(os.path.join(SHOT, f)) >= model_time]
@@ -259,8 +259,8 @@ def sec_strategy(d):
         H.picture(d, os.path.join(SHOT, s), 7.0 if s != "x8_context_diagram.png" else 6.2)
         cap_f(d, caps[s])
     if shots:
-        H.para(d, "Model 11.6 was imported into Innoslate by the team on 2026-12-01 and the three views above are its own. Intelligence reported warnings only (71 percent pass rate on the first import; most warnings are in entities from earlier models). "
-                  "Innoslate's automatic sequence diagram of INT puts the steps between the wrong assets (it draws INT.1 from the Explanation Model to Open-Meteo), so it is not used: the action and IDEF0 views are the model's integration diagrams.", size=9.5)
+        H.para(d, "Model 11.6 was imported into Innoslate by the team on 2026-12-02 and the views above are its own. Intelligence reported no errors and a 72 percent pass rate; the team treated the warnings as acceptable. "
+                  "Innoslate's automatic sequence diagram of INT puts the steps between the wrong assets (it draws INT.2 from the Explanation Model to Open-Meteo and leaves out INT.9), so it is not used: the action and IDEF0 views are the model's integration diagrams.", size=9.5)
     else:
         H.picture(d, os.path.join(FIG, "fig_sequence.png"), 7.1)
         cap_f(d, "The integration sequence drawn from the same table that generates model 11.6. The Innoslate screenshots of the current version of the model are to be retaken after the sequence was reordered (Appendix B).")
@@ -463,8 +463,8 @@ def sec_criteria(d):
         ["Project report", "One integrated report; contribution table confirmed by the team.", "1"],
         ["Consolidated implementation traceability", "One table of %d rows: need, requirement, system requirements, function, module, test, status; reverse index; every requirement has a module and a test or named verification; %d are partly realised and say what is missing; diverged components in Section 2.1 and Section 8." % (len(D.TRACE), partial), "2"],
         ["Implementation provenance", "Log of %d entries in chapter order, each with a named reviewer and date; gaps (commits with no entry, Section 3.3), corrections, the count and clustering of rejected generations, and %d promoted assumptions stated." % (len(LOG), sum(1 for a_ in D.ASSUMPTIONS if a_[2] == "P")), "3"],
-        ["Acquisition and supply", "Make, buy or reuse with reason, source, pinned version, terms and acceptance for %d elements. **Partly:** routing and TCAT terms are unread and no team member is named as verifier." % len(D.ACQUISITIONS), "4"],
-        ["Integration strategy and action diagram", "Strategy justified against the risk register (exposure per interface, Table in 5.1); highest-risk interface first; INT diagram, IDEF0 mechanisms view in model 11.6. **Open:** re-import the reordered model and retake the screenshots (Appendix B).", "5"],
+        ["Acquisition and supply", "Make, buy or reuse with reason, source, pinned version, terms and acceptance for %d elements; terms of the routing service and the TCAT feed confirmed by Luyu Chen, the map-tile and weather terms read by the assistant." % len(D.ACQUISITIONS), "4"],
+        ["Integration strategy and action diagram", "Strategy justified against the risk register (exposure per interface, Section 5.1); highest-risk interface first; the action, IDEF0 and context diagrams and the Intelligence dashboard of the imported model 11.6 are in Section 5.3.", "5"],
         ["Interface verification record", "Nine interfaces, four confirmations each and the model-output check, each with its I-squared cell and contract reference; %d rest on code inspection and tests and say so." % insp, "6"],
         ["Defects and root cause", "%d defects, three classes, the earlier chapter each implicates, distribution, lessons. Two defects are open." % len(D.DEFECTS), "7"],
         ["Divergence decision records", "%d records, stale entities named, checked against Section 2 by the build." % len(D.DIVERGENCES), "8"],
@@ -474,8 +474,7 @@ def sec_criteria(d):
     cap_t(d, "Assessment criteria cross-check, with what is still open")
     H.heading(d, "Appendix B. Open items the team must complete", 1)
     for t_ in [
-        "**Innoslate.** Import docs/model/EcoCommute_11.6_C13_integration.xml again (the sequence was reordered and annotations changed), run Intelligence, and retake the action diagram, the IDEF0 diagram, the context diagram of X.8 and the Intelligence dashboard into docs/ch13/innoslate/ (same file names); then rebuild this report, which inserts the screenshots that are newer than the model file.",
-        "**Supply terms.** A named team member reads the HeiGIT OpenRouteService terms and the TCAT feed terms in a browser, confirms the limits in Section 4 and signs the table; rotate the routing key (part of it appeared in a tool output during this work).",
+        "**Routing key.** Rotate the routing key (part of it appeared in a tool output during this work).",
         "**Accessibility.** Run a conformance audit and a keyboard and screen-reader walkthrough for 2.1.9 and 2.5.3; the automated subset has passed.",
         "**Sponsor decisions.** Confirm the group-size threshold of 5 (2.2.3), the consent wording (2.5.2) and the 3 s target (3.4.2.1).",
         "**Acceptance measures still to run** (daggers in Section 2), the pilot results (2.3.4) and the disposal rehearsal (2.3.7).",
