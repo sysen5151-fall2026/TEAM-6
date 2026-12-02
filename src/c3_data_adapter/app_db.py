@@ -55,6 +55,10 @@ CREATE TABLE IF NOT EXISTS trips (
     route TEXT NOT NULL DEFAULT '', created_at INTEGER NOT NULL,
     UNIQUE (user_id, tkey)
 );
+CREATE TABLE IF NOT EXISTS consents (  -- recorded Commuter consent (requirement 2.5.2): who, when, which text
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    at INTEGER NOT NULL, version TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS attempts (  -- sign-ups and log-ins, for the limits
     id INTEGER PRIMARY KEY,
     kind TEXT NOT NULL, ip TEXT NOT NULL DEFAULT '', username TEXT NOT NULL DEFAULT '',

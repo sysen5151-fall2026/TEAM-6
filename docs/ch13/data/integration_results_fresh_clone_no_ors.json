@@ -1,0 +1,338 @@
+{
+ "interfaces": {
+  "I-06": {
+   "format": {
+    "pass": true,
+    "evidence": "feed 20260922, service 20260922 to 20261219; distances converted from feet (ADR 0007)"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "date after the feed ends: no options, note='The TCAT schedule we have covers Tue Sep 22 to Sat Dec 19, not Wed Mar 3. Update it with: python -m src.update_transit'; Sunday options=2 (weekday-only routes dropped)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "50 queries, median 35 ms, p95 39 ms, max 40 ms; first 37 ms; 3 options"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "C.3 gtfs_store validates the feed on import and returns None when no index exists (bus card says so); C.2 bus_planner decides eligibility and reports why there is no bus; no retry (a local file)"
+   }
+  },
+  "I-09": {
+   "format": {
+    "pass": true,
+    "evidence": "password stored as a salted scrypt hash, never the clear text; one file data/app.sqlite"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "duplicate user name raises AccountError; a 3-character password raises AccountError; both refused before anything is stored"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "200 reads in 1 ms; 8 concurrent sessions are exercised at IS.8"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "accounts.py validates (name, password length, lockout); app_db owns the schema and the file; a failed write raises and the page shows a message"
+   }
+  },
+  "I-01": {
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "not signed in -> redirect to log-in (True); empty start -> message with status 200; unknown place -> status 200, no 500; post without form token -> 400"
+   },
+   "format": {
+    "pass": true,
+    "evidence": "POST / returns 200 HTML; recommendation text 'Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).' ; source 'model'; the word 'estimate' is on the page; bus card present=True; JSON endpoints: GET /places 200 (places, online, paused); GET /route-lines 200 (bus, routes); bad coordinates 400 with an error message; not signed in 401 (rest_examples, docs/ch13/rest-api.md)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "20 sequential plans: median 0.26 s, p95 0.3 s, 100% within the 3 s of requirement 3.4.2.1; 8 concurrent: median 1.36 s, max 2.05 s, 100% within 3 s; explanation sources {'model': 10, 'template-fallback': 10} / {'model': 8}"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "browser <-> C.1: the page owns the form token and sign-in guard; the server owns every figure; the page never calls the model or the services itself"
+   }
+  },
+  "I-02": {
+   "format": {
+    "pass": true,
+    "evidence": "the chosen way is recorded and appears on /achievements; done page http://127.0.0.1:49786/done/0?new=First+Step; garden 200"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "plan_commute returns CommutePlan with errors (unknown place) instead of raising; confirm refuses a future date or a bad people count with a message (tests/test_web_app.py, test_carpool.py)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "plan_commute called directly 20 times (4 place pairs, no HTTP): median 0.038 s, p95 0.046 s, max 0.108 s against the 3 s of requirement 3.4.2.1 (the whole page, including C.1, is measured at I-01)"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "C.1 validates form fields and the form token; C.2 validates meaning (places, vehicles, share); C.3 reports missing data; C.1 only renders"
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": "IS.0 Preconditions (enabling systems, stubs and test data)",
+   "at": "2026-12-02T00:41:14"
+  },
+  {
+   "step": "IS.3 Add the data stores: TCAT schedule (I-06) and account database (I-09)",
+   "at": "2026-12-02T00:41:14"
+  },
+  {
+   "step": "IS.5 and IS.6 Add C.2 plan thread and the C.1 front end: the primary use case end to end over HTTP (I-01, I-02)",
+   "at": "2026-12-02T00:41:16"
+  }
+ ],
+ "defects_observed": [],
+ "started": "2026-12-02T00:41:14",
+ "ors": "no key (labelled estimates)",
+ "environment": {
+  "python": "3.12.10",
+  "platform": "win32",
+  "ollama": "ollama version is 0.40.19",
+  "model": {
+   "name": "qwen2.5:1.5b",
+   "digest": "65ec06548149",
+   "size_mb": 986
+  },
+  "gtfs_index_built": true,
+  "ors_key_present": false,
+  "flask": "3.1.3",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU"
+ },
+ "primary_use_case": {
+  "plan_status": 200,
+  "plan_seconds": [
+   0.36,
+   0.28,
+   0.25
+  ],
+  "explainer_sources": [
+   "model",
+   "model",
+   "model"
+  ],
+  "recommendation": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
+  "confirm_status": 200,
+  "done_url": "http://127.0.0.1:49786/done/0?new=First+Step",
+  "achievements_status": 200,
+  "garden_status": 200,
+  "trip_listed_on_achievements": true
+ },
+ "i02_in_process": {
+  "n": 20,
+  "median_s": 0.038,
+  "p95_s": 0.046,
+  "max_s": 0.108
+ },
+ "rest_examples": {
+  "places_anonymous": {
+   "status": 401
+  },
+  "places": {
+   "status": 200,
+   "seconds": 0.021,
+   "keys": [
+    "online",
+    "paused",
+    "places"
+   ],
+   "first": {
+    "label": "Upson Hall",
+    "lat": 42.4436,
+    "lon": -76.4838
+   }
+  },
+  "route_lines": {
+   "status": 200,
+   "seconds": 0.056,
+   "keys": [
+    "bus",
+    "routes"
+   ],
+   "modes": [
+    "drive",
+    "walk",
+    "bike"
+   ],
+   "estimated": [
+    true,
+    true,
+    true
+   ]
+  },
+  "route_lines_bad_input": {
+   "status": 400,
+   "body": {
+    "error": "Give olat, olon, dlat and dlon as coordinates."
+   }
+  }
+ },
+ "burst_16": {
+  "sources": {
+   "model": 16
+  },
+  "seconds": [
+   0.51,
+   0.71,
+   0.91,
+   1.11,
+   1.34,
+   1.57,
+   1.79,
+   2.02,
+   2.23,
+   2.42,
+   2.62,
+   2.82,
+   3.03,
+   3.26,
+   3.46,
+   3.62
+  ],
+  "statuses": [
+   200
+  ]
+ },
+ "sequential_order": [
+  [
+   "model",
+   0.28
+  ],
+  [
+   "model",
+   0.31
+  ],
+  [
+   "template-fallback",
+   0.27
+  ],
+  [
+   "template-fallback",
+   0.26
+  ],
+  [
+   "model",
+   0.25
+  ],
+  [
+   "model",
+   0.29
+  ],
+  [
+   "template-fallback",
+   0.26
+  ],
+  [
+   "template-fallback",
+   0.25
+  ],
+  [
+   "model",
+   0.26
+  ],
+  [
+   "model",
+   0.29
+  ],
+  [
+   "template-fallback",
+   0.25
+  ],
+  [
+   "template-fallback",
+   0.24
+  ],
+  [
+   "model",
+   0.27
+  ],
+  [
+   "model",
+   0.3
+  ],
+  [
+   "template-fallback",
+   0.24
+  ],
+  [
+   "template-fallback",
+   0.24
+  ],
+  [
+   "model",
+   0.25
+  ],
+  [
+   "model",
+   0.26
+  ],
+  [
+   "template-fallback",
+   0.24
+  ],
+  [
+   "template-fallback",
+   0.24
+  ]
+ ],
+ "concurrent_order": [
+  "model",
+  "model",
+  "model",
+  "model",
+  "model",
+  "model",
+  "model",
+  "model"
+ ],
+ "load": {
+  "sequential": {
+   "n": 20,
+   "median_s": 0.26,
+   "p95_s": 0.3,
+   "max_s": 0.31,
+   "within_3s_pct": 100,
+   "sources": {
+    "model": 10,
+    "template-fallback": 10
+   },
+   "statuses": [
+    200
+   ]
+  },
+  "concurrent_8": {
+   "n": 8,
+   "median_s": 1.36,
+   "p95_s": 2.05,
+   "max_s": 2.05,
+   "within_3s_pct": 100,
+   "sources": {
+    "model": 8
+   },
+   "statuses": [
+    200
+   ]
+  }
+ },
+ "server_log_tail": [
+  "WARNING:waitress.queue:Task queue depth is 5",
+  "WARNING:waitress.queue:Task queue depth is 6",
+  "WARNING:waitress.queue:Task queue depth is 7",
+  "WARNING:waitress.queue:Task queue depth is 8",
+  "WARNING:waitress.queue:Task queue depth is 8",
+  "WARNING:waitress.queue:Task queue depth is 6",
+  "WARNING:waitress.queue:Task queue depth is 6",
+  "WARNING:waitress.queue:Task queue depth is 6",
+  "WARNING:waitress.queue:Task queue depth is 7",
+  "WARNING:waitress.queue:Task queue depth is 8",
+  "WARNING:waitress.queue:Task queue depth is 8",
+  "WARNING:waitress.queue:Task queue depth is 8"
+ ],
+ "finished": "2026-12-02T00:43:36",
+ "failed_confirmations": []
+}

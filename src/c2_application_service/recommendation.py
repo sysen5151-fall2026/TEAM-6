@@ -1,4 +1,4 @@
-from src.c4_explanation_model import explain_recommendation
+from src.c4_explanation_model import explain_recommendation_outcome
 from src.interfaces import ModeComparison, Recommendation
 from src.model_trace import realizes
 
@@ -74,5 +74,5 @@ def recommend_mode(comparisons, weather, not_feasible=()):
     chosen = min(eligible, key=lambda c: (c.co2e_g, _rank(c.mode), c.duration_min, c.mode))
     if not met_limits:
         chosen = min(eligible, key=lambda c: (c.duration_min, c.mode))
-    reason = explain_recommendation(chosen, fastest, met_limits)
-    return Recommendation(chosen.mode, reason, tuple(excluded), note)
+    outcome = explain_recommendation_outcome(chosen, fastest, met_limits)  # C.4: template, or guarded model text
+    return Recommendation(chosen.mode, outcome.text, tuple(excluded), note, outcome.source)

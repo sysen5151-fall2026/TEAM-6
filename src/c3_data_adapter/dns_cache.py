@@ -17,7 +17,7 @@ import time
 
 REFRESH_S = 60.0
 MAX_AGE_S = 600.0
-HOSTS = ("api.open-meteo.com", "api.openrouteservice.org")
+HOSTS = ("api.open-meteo.com", "api.heigit.org")
 STATS = {"hits": 0, "misses": 0, "refreshes": 0, "refresh_failures": 0}
 
 _lock = threading.Lock()

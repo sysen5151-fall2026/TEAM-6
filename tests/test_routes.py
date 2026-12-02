@@ -299,7 +299,7 @@ class TestSuggestionSpeed(unittest.TestCase):
 
         def serve(url, headers=None, body=None, timeout=None):
             urls.append(url.split("?")[0].rsplit("/", 1)[-1])
-            if "/geocode/autocomplete" in url:
+            if "/autocomplete" in url:  # path-agnostic since the host move (defect D-3)
                 raise quota
             return self.reply("Statler Hall, Ithaca, NY, USA")
 

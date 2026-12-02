@@ -101,6 +101,8 @@ def run(args, db, out=print) -> int:
     elif cmd == "create-user":
         password, generated = _password(args)
         user_id = accounts.create_user(db, args.username, password, demo=args.demo or args.with_sample_trips)
+        if args.consent:
+            accounts.record_consent(db, user_id)
         out(f"Created account '{accounts.clean_username(args.username)}'.")
         if generated:
             out(f"  Password (shown once): {password}")
@@ -166,6 +168,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--generate", action="store_true", help="make a random password and print it once")
     p.add_argument("--demo", action="store_true", help="mark it as a demo account")
     p.add_argument("--with-sample-trips", action="store_true", help="fill it with labelled sample trips")
+    p.add_argument("--consent", action="store_true", help="record that the account holder has consented (otherwise they are asked on their first trip)")
     sub.add_parser("users", help="list accounts")
     p = sub.add_parser("set-password", help="reset a password")
     p.add_argument("username")

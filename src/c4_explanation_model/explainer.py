@@ -67,6 +67,27 @@ def _client():
     return _state["client"]
 
 
+def warm_model(timeout_s: float = 120.0) -> str:
+    """Load the local model into memory at start-up, with a long timeout (integration defect D-1, ADR 0013).
+
+    The first call after the model server starts loads the model (up to 44.7 s measured, ADR 0011), which is longer
+    than the 2.0 s display budget, so without this the first commuter's explanation falls back to the template and
+    the circuit breaker then keeps the model unused for 60 s. Returns "off", "ready" or "unavailable: <why>".
+    """
+    if os.environ.get("ECOCOMMUTE_EXPLAINER", "template").strip().lower() != "local" and _state["client"] is None:
+        return "off"
+    try:
+        client = _state["client"] or OllamaClient(timeout_s=timeout_s)
+        previous, client.timeout_s = client.timeout_s, timeout_s
+        try:
+            client.generate("Reply with the single word: ready")
+        finally:
+            client.timeout_s = previous
+    except ModelUnavailable as error:
+        return f"unavailable: {error}"
+    return "ready"
+
+
 def finalize(template_text: str, facts: Facts) -> Outcome:
     """Return what C.4 shows: the guarded model text, or the template text."""
     client = _client()

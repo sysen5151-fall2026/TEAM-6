@@ -1,0 +1,605 @@
+{
+ "interfaces": {
+  "I-05": {
+   "format": {
+    "pass": true,
+    "evidence": "3 per-mode routes, km and minutes, source labelled: ['OpenRouteService']; ORS key present=True"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "a route that has not arrived by 1.2 s, a refused quota or a missing key gives a labelled straight-line x detour estimate for that mode (ROUTE_DEADLINE_S, requirement 5.5.3; tests/test_routes.py, tests/test_dispatch_guardrail.py)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "one routing call set for 3 modes returned in 0.47 s (ADR 0012 validated 0.71 s median with the name cache); free plan 40 a minute, 2,000 a day (TR.11)"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "route_adapter owns timeouts, labelling, the persistent cache and the 60 s cool-down after a refusal; C.2 only compares rows; C.1 shows the label"
+   }
+  },
+  "I-08": {
+   "format": {
+    "pass": true,
+    "evidence": "reply is JSON with a text 'response' field (Ollama ollama version is 0.40.19); temperature 0, seed 7, at most 120 tokens; 19 of 40 replies passed the guardrail, 21 were rejected for content, 0 unavailable"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "40 sequential calls, median 206 ms, p95 225 ms, max 259 ms against the 2000 ms budget; cold start: a call with the 2 s budget answered after 1.9 s, model load via warm_model took 1.8 s"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "model unreachable: template shown, reason 'model unavailable: URLError: <urlopen er...'; second call skipped by the 60 s breaker ('model recently unavailable'); non-loopback host refused (refusing a non-local model host (192.0.2.1); trip )"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "model_client owns timeout, shape check and the loopback rule (raises ModelUnavailable, no retry by design: a retry would spend the 3 s page budget); guardrail owns validation of content; explainer owns the fallback and the breaker; the page only shows the text and its source (data-explainer)"
+   },
+   "well_formed_but_wrong": {
+    "pass": true,
+    "evidence": "13 wrong or unusable replies through the running product (reversed comparison, 'also the fastest', invented figure, weather, mode, overclaim, dropped 'estimate', markup, empty, schema drift, non-text, HTTP 500, 4 s late): 13 of 13 kept off the page, every page returned 200 with the template text; control: a correct reply is shown as model text (model)"
+   }
+  },
+  "I-07": {
+   "format": {
+    "pass": true,
+    "evidence": "C.2 passes ModeComparison rows already calculated (duration min, g CO2e, g difference); C.4 returns Outcome(text, source, reason); Recommendation.reason_source carries the source to C.1 (added at integration, ADR 0013)"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "no eligible mode: C.2 returns 'Every mode is marked not feasible.' without calling C.4 (tests/test_recommend.py); a model failure never raises into C.2 (all ModelUnavailable are caught in finalize)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "C.4 call p95 225 ms inside C.2's plan path; template path 0.7 microseconds (ADR 0011)"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "C.2 owns what is calculated; C.4 may only restate it (requirement 2.1.10); the guardrail, not the model, decides what is shown"
+   }
+  },
+  "I-06": {
+   "format": {
+    "pass": true,
+    "evidence": "feed 20260922, service 20260922 to 20261219; distances converted from feet (ADR 0007)"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "date after the feed ends: no options, note='The TCAT schedule we have covers Tue Sep 22 to Sat Dec 19, not Wed Mar 3. Update it with: python -m src.update_transit'; Sunday options=2 (weekday-only routes dropped)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "50 queries, median 35 ms, p95 37 ms, max 39 ms; first 36 ms; 3 options"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "C.3 gtfs_store validates the feed on import and returns None when no index exists (bus card says so); C.2 bus_planner decides eligibility and reports why there is no bus; no retry (a local file)"
+   }
+  },
+  "I-09": {
+   "format": {
+    "pass": true,
+    "evidence": "password stored as a salted scrypt hash, never the clear text; one file data/app.sqlite"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "duplicate user name raises AccountError; a 3-character password raises AccountError; both refused before anything is stored"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "200 reads in 1 ms; 8 concurrent sessions are exercised at IS.8"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "accounts.py validates (name, password length, lockout); app_db owns the schema and the file; a failed write raises and the page shows a message"
+   }
+  },
+  "I-04": {
+   "format": {
+    "pass": true,
+    "evidence": "Open-Meteo current: {'precip_mm': 0.0, 'temp_c': 0.3, 'wind_kmh': 4.7, 'timestamp': '2026-12-02T00:30'}; units requested mm, degrees C, km/h; response timestamp kept"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "no forecast -> F.2.2.4 returns forecast unavailable and the recommendation says weather rules were not applied (tests/test_functional_requirements.py 5.4.4, tests/test_dispatch_guardrail.py)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "10 live calls, median 21 ms, p95 122 ms, max 122 ms against the 1.0 s deadline (requirement 5.4.4); free limit 10,000 calls a day"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "c3 weather_adapter makes the call; plan.py enforces the 1.0 s deadline and counts misses (dispatch_stats); F.2.2.4 decides availability; no retry"
+   }
+  },
+  "I-03": {
+   "format": {
+    "pass": true,
+    "evidence": "versioned set epa-hub-2025-01: modes ['bike', 'bus', 'drive', 'walk'], g CO2e per km, source/units/geography/methodology present (contracts/api-v1.yaml, F.2.2.1)"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "a set lacking any attribute is rejected and not stored; a mode without a factor returns 404 in the contract (tests 5.4.1, 5.4.2)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "in-memory lookup; no I/O"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "F.2.2.1 validates a set on load; F.2.2.2 selects; the caller never edits a factor"
+   }
+  },
+  "I-01": {
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "not signed in -> redirect to log-in (True); empty start -> message with status 200; unknown place -> status 200, no 500; post without form token -> 400"
+   },
+   "format": {
+    "pass": true,
+    "evidence": "POST / returns 200 HTML; recommendation text 'Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 130 g less than driving; 5.8 min more than the fastest (drive).' ; source 'template-fallback'; the word 'estimate' is on the page; bus card present=True; JSON endpoints: GET /places 200 (places, online, paused); GET /route-lines 200 (bus, routes); bad coordinates 400 with an error message; not signed in 401 (rest_examples, docs/ch13/rest-api.md)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "20 sequential plans: median 0.28 s, p95 0.58 s, 100% within the 3 s of requirement 3.4.2.1; 8 concurrent: median 1.36 s, max 2.1 s, 100% within 3 s; explanation sources {'model': 15, 'template-fallback': 5} / {'model': 8}"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "browser <-> C.1: the page owns the form token and sign-in guard; the server owns every figure; the page never calls the model or the services itself"
+   }
+  },
+  "I-02": {
+   "format": {
+    "pass": true,
+    "evidence": "the chosen way is recorded and appears on /achievements; done page http://127.0.0.1:65205/done/0?new=First+Step; garden 200"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "plan_commute returns CommutePlan with errors (unknown place) instead of raising; confirm refuses a future date or a bad people count with a message (tests/test_web_app.py, test_carpool.py)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "plan_commute called directly 20 times (4 place pairs, no HTTP): median 0.252 s, p95 0.554 s, max 0.561 s against the 3 s of requirement 3.4.2.1 (the whole page, including C.1, is measured at I-01)"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "C.1 validates form fields and the form token; C.2 validates meaning (places, vehicles, share); C.3 reports missing data; C.1 only renders"
+   }
+  }
+ },
+ "steps": [
+  {
+   "step": "IS.0 Preconditions (enabling systems, stubs and test data)",
+   "at": "2026-12-02T00:38:01"
+  },
+  {
+   "step": "IS.1 Start with the route service (I-05): the interface with the highest exposure in the Chapter 12 risk register",
+   "at": "2026-12-02T00:38:01"
+  },
+  {
+   "step": "IS.2 Add C.4 and the local model (I-07, I-08): the interface with the most open risks and the least known behaviour",
+   "at": "2026-12-02T00:38:01"
+  },
+  {
+   "step": "IS.3 Add the data stores: TCAT schedule (I-06) and account database (I-09)",
+   "at": "2026-12-02T00:38:20"
+  },
+  {
+   "step": "IS.4 Add reference data and the forecast (I-03, I-04)",
+   "at": "2026-12-02T00:38:22"
+  },
+  {
+   "step": "IS.5 and IS.6 Add C.2 plan thread and the C.1 front end: the primary use case end to end over HTTP (I-01, I-02)",
+   "at": "2026-12-02T00:38:23"
+  },
+  {
+   "step": "IS.7 Containment: the model returns well-formed but wrong text, through the whole product (I-08, I-07, I-01)",
+   "at": "2026-12-02T00:40:49"
+  }
+ ],
+ "defects_observed": [],
+ "started": "2026-12-02T00:38:01",
+ "ors": "key present",
+ "environment": {
+  "python": "3.12.10",
+  "platform": "win32",
+  "ollama": "ollama version is 0.40.19",
+  "model": {
+   "name": "qwen2.5:1.5b",
+   "digest": "65ec06548149",
+   "size_mb": 986
+  },
+  "gtfs_index_built": true,
+  "ors_key_present": true,
+  "flask": "3.1.3",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU"
+ },
+ "model_cold_start": {
+  "call_with_2s_budget": "answered",
+  "after_s": 1.89,
+  "warm_model": "ready",
+  "warm_model_s": 1.8
+ },
+ "model_corpus": {
+  "n": 40,
+  "stats": {
+   "template": 0,
+   "model": 19,
+   "fallback_unavailable": 0,
+   "fallback_rejected": 21,
+   "fallback_skipped": 0
+  },
+  "latency_ms": {
+   "median": 206,
+   "p95": 225,
+   "max": 259
+  },
+  "shown_model_texts_failing_recheck": 0,
+  "shown_reversed_comparisons": 0,
+  "rejected_by_guardrail": 21,
+  "shown_from_model": 19,
+  "violation_kinds": {
+   "contradicts the result (says faster when it is slower)": 18,
+   "required wording is missing (estimate)": 4,
+   "contradicts the result (calls it the fastest when it is not)": 2,
+   "required figure N is missing": 2
+  }
+ },
+ "primary_use_case": {
+  "plan_status": 200,
+  "plan_seconds": [
+   0.77,
+   0.25,
+   0.26
+  ],
+  "explainer_sources": [
+   "template-fallback",
+   "model",
+   "model"
+  ],
+  "recommendation": "Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 130 g less than driving; 5.8 min more than the fastest (drive).",
+  "confirm_status": 200,
+  "done_url": "http://127.0.0.1:65205/done/0?new=First+Step",
+  "achievements_status": 200,
+  "garden_status": 200,
+  "trip_listed_on_achievements": true
+ },
+ "i02_in_process": {
+  "n": 20,
+  "median_s": 0.252,
+  "p95_s": 0.554,
+  "max_s": 0.561
+ },
+ "rest_examples": {
+  "places_anonymous": {
+   "status": 401
+  },
+  "places": {
+   "status": 200,
+   "seconds": 0.026,
+   "keys": [
+    "online",
+    "paused",
+    "places"
+   ],
+   "first": {
+    "label": "Upson Hall",
+    "lat": 42.4436,
+    "lon": -76.4838
+   }
+  },
+  "route_lines": {
+   "status": 200,
+   "seconds": 0.332,
+   "keys": [
+    "bus",
+    "routes"
+   ],
+   "modes": [
+    "drive",
+    "walk",
+    "bike"
+   ],
+   "estimated": [
+    false,
+    false,
+    false
+   ]
+  },
+  "route_lines_bad_input": {
+   "status": 400,
+   "body": {
+    "error": "Give olat, olon, dlat and dlon as coordinates."
+   }
+  }
+ },
+ "burst_16": {
+  "sources": {
+   "model": 16
+  },
+  "seconds": [
+   0.52,
+   0.72,
+   0.92,
+   1.12,
+   1.34,
+   1.55,
+   1.75,
+   1.95,
+   2.15,
+   2.36,
+   2.56,
+   2.76,
+   2.96,
+   3.16,
+   3.37,
+   3.57
+  ],
+  "statuses": [
+   200
+  ]
+ },
+ "sequential_order": [
+  [
+   "model",
+   0.29
+  ],
+  [
+   "model",
+   0.58
+  ],
+  [
+   "template-fallback",
+   0.59
+  ],
+  [
+   "model",
+   0.55
+  ],
+  [
+   "model",
+   0.28
+  ],
+  [
+   "model",
+   0.32
+  ],
+  [
+   "template-fallback",
+   0.27
+  ],
+  [
+   "model",
+   0.26
+  ],
+  [
+   "model",
+   0.28
+  ],
+  [
+   "model",
+   0.28
+  ],
+  [
+   "template-fallback",
+   0.25
+  ],
+  [
+   "model",
+   0.28
+  ],
+  [
+   "model",
+   0.28
+  ],
+  [
+   "model",
+   0.3
+  ],
+  [
+   "template-fallback",
+   0.32
+  ],
+  [
+   "model",
+   0.26
+  ],
+  [
+   "model",
+   0.27
+  ],
+  [
+   "model",
+   0.28
+  ],
+  [
+   "template-fallback",
+   0.27
+  ],
+  [
+   "model",
+   0.27
+  ]
+ ],
+ "concurrent_order": [
+  "model",
+  "model",
+  "model",
+  "model",
+  "model",
+  "model",
+  "model",
+  "model"
+ ],
+ "load": {
+  "sequential": {
+   "n": 20,
+   "median_s": 0.28,
+   "p95_s": 0.58,
+   "max_s": 0.59,
+   "within_3s_pct": 100,
+   "sources": {
+    "model": 15,
+    "template-fallback": 5
+   },
+   "statuses": [
+    200
+   ]
+  },
+  "concurrent_8": {
+   "n": 8,
+   "median_s": 1.36,
+   "p95_s": 2.1,
+   "max_s": 2.1,
+   "within_3s_pct": 100,
+   "sources": {
+    "model": 8
+   },
+   "statuses": [
+    200
+   ]
+  }
+ },
+ "server_log_tail": [
+  "WARNING:waitress.queue:Task queue depth is 5",
+  "WARNING:waitress.queue:Task queue depth is 6",
+  "WARNING:waitress.queue:Task queue depth is 7",
+  "WARNING:waitress.queue:Task queue depth is 8",
+  "WARNING:waitress.queue:Task queue depth is 5",
+  "WARNING:waitress.queue:Task queue depth is 6",
+  "WARNING:waitress.queue:Task queue depth is 6",
+  "WARNING:waitress.queue:Task queue depth is 7",
+  "WARNING:waitress.queue:Task queue depth is 8",
+  "WARNING:waitress.queue:Task queue depth is 7",
+  "WARNING:waitress.queue:Task queue depth is 8",
+  "WARNING:waitress.queue:Task queue depth is 8"
+ ],
+ "containment": {
+  "cases": [
+   {
+    "mode": "reversed",
+    "status": 200,
+    "seconds": 0.21,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "fastest",
+    "status": 200,
+    "seconds": 0.13,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "invented_figure",
+    "status": 200,
+    "seconds": 0.13,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "invented_weather",
+    "status": 200,
+    "seconds": 0.15,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "invented_mode",
+    "status": 200,
+    "seconds": 0.14,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "overclaim",
+    "status": 200,
+    "seconds": 0.15,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "drops_estimate",
+    "status": 200,
+    "seconds": 0.12,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "markup",
+    "status": 200,
+    "seconds": 0.15,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "empty",
+    "status": 200,
+    "seconds": 0.14,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "schema_drift",
+    "status": 200,
+    "seconds": 0.13,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "non_text",
+    "status": 200,
+    "seconds": 0.17,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "http500",
+    "status": 200,
+    "seconds": 0.16,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   },
+   {
+    "mode": "slow",
+    "status": 200,
+    "seconds": 2.14,
+    "explainer": "template-fallback",
+    "text_equals_template_run": true,
+    "model_text_reached_page": false,
+    "prompt_calls": 2
+   }
+  ],
+  "control_good": {
+   "mode": "good",
+   "explainer": "model",
+   "text_equals_template_run": true
+  }
+ },
+ "finished": "2026-12-02T00:41:13",
+ "failed_confirmations": []
+}

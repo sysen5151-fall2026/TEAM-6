@@ -174,6 +174,23 @@ def create_user(db, username: str, password: str, demo: bool = False, now=None) 
                       (name, hash_password(password), now, int(demo))).lastrowid
 
 
+# ------------------------------------------------------------------ consent (requirement 2.5.2)
+CONSENT_VERSION = "pilot-2026-12"  # change it when the consent text changes; people then consent again
+
+
+@realizes("OP.1")
+def record_consent(db, user_id: int, version: str = CONSENT_VERSION, now=None) -> None:
+    """Record that this account holder agreed to take part (stored once; a newer text replaces the older record)."""
+    now = int(now if now is not None else time.time())
+    db.execute("INSERT INTO consents (user_id, at, version) VALUES (?,?,?) ON CONFLICT(user_id) DO UPDATE SET at = excluded.at, version = excluded.version",
+               (user_id, now, version))
+
+
+def has_consent(db, user_id: int) -> bool:
+    row = db.execute("SELECT version FROM consents WHERE user_id = ?", (user_id,)).fetchone()
+    return row is not None and row["version"] == CONSENT_VERSION
+
+
 # ------------------------------------------------------------------ log-in
 @realizes("UC.4.3")
 def authenticate(db, username: str, password: str, ip: str = "", now=None) -> int:

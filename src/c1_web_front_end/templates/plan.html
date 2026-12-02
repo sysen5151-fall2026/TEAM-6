@@ -123,7 +123,7 @@
     <p class="note" id="mapstatus">Showing the Cornell campus. Pick a start and a destination to see the routes.</p>
     <div id="map" role="img" aria-label="Map of your location, the places you chose and the routes between them"></div>
     <ul class="legend" id="legend" hidden></ul>
-    <p class="note" style="margin-bottom:0">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    <p class="note" style="margin-bottom:0">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).</p>
   </section>
 
   {% if plan and plan.comparisons %}
@@ -205,7 +205,8 @@
     </form>
     <details class="card why-rec">
       <summary>{% if rec.mode %}{{ m.mode(rec.mode) }} {% endif %}Why this recommendation?</summary>
-      <p class="rec-text">{{ rec.reason }}</p>
+      <p class="rec-text" data-explainer="{{ rec.reason_source }}">{{ rec.reason }}</p>
+      {% if rec.reason_source == 'model' %}<p class="note" style="margin-top:0">Wording by the local language model; every figure and comparison was checked against the calculated result.</p>{% endif %}
       <p class="note" style="margin-top:0">{{ rec.weather_note }}</p>
     </details>
     {% set missing = vehicles | reject('in', values.get('have', [])) | list %}
