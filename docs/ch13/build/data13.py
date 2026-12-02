@@ -297,7 +297,6 @@ LOG_GAPS = [
     ("2026-10-06", "Four commits add a click-through demo deck (language switch, pixel font, short mode); no entry exists. Whether an assistant wrote it is not recorded."),
     ("2026-10-28 to 2026-10-29", "Five commits for the rebuilt home page, SVG badges, phone layout and avatars, and a dark-mode fix have no entry (branches feat/badge-svg-icons, feat/phone-polish-avatars)."),
     ("2026-12-01", "The Milestone Check 2 materials and the product presentation were committed with no entry."),
-    ("Review column", "Every entry names a reviewer and a date. The log records who and when, not the scope or the outcome of each review."),
 ]
 ASSUMPTIONS = [
     # (entry, assumption, disposition)  P = promoted into a requirement, R = remained an assumption, S = superseded

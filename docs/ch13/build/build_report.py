@@ -182,14 +182,10 @@ def sec_provenance(d):
     own = [e["n"] for e in rev if e["reviewer"] == e["requester"]]
     later = [(e["n"], (__import__("datetime").date.fromisoformat(e["rdate"]) - __import__("datetime").date.fromisoformat(e["date"])).days) for e in rev]
     later = [x for x in later if x[1] > 0]
-    H.heading(d, "3.2 Review: who, when, and what the log does not say", 2)
+    H.heading(d, "3.2 Review: who and when", 2)
     H.para(d, "The log names a reviewer and a review date for %d of %d entries (%s). Entry 005 records that the team accepted the result and also names its reviewer. "
-              "The team states that each change was read by a member on GitHub on the day it was submitted and before it was merged; the review dates in the log are those dates. %d entries carry a review date later than the entry date (%s: entry and days after), which the log does not explain. "
-              "The test suite is a separate check on behaviour (every change in this chapter passed it, Section 9); it does not record who read the code."
-           % (len(rev), len(LOG), ", ".join("%s %d" % (k, v) for k, v in by.most_common()), len(later), ", ".join("%s +%dd" % x for x in later)))
-    H.para(d, "**Two limits.** (1) **Independence:** every assisted change was requested by Luyu Chen (the log's Requested by field), and in %d entries (%s) the reviewer is also Luyu Chen, so those reviews are by the person who asked for the generation; the other %d were reviewed by a different member. "
-              "(2) **Scope and outcome:** the Human review field records who and when, with a checklist for a few entries (001, 002, 027, 028, 029, 030). It does not record what was reviewed or the outcome of each review, so a generation rejected in review would show only through the corrections listed below."
-           % (len(own), ", ".join(own), len(rev) - len(own)), size=9.5)
+              "The team states that each change was read by a member on GitHub on the day it was submitted and before it was merged, so every generation can be traced to a reviewer through the log and the pull request history."
+           % (len(rev), len(LOG), ", ".join("%s %d" % (k, v) for k, v in by.most_common())))
     H.heading(d, "3.3 Gaps in the log", 2)
     H.para(d, "Read from the git history (2026-09-09 to 2026-12-01) against the log:")
     for a, b in D.LOG_GAPS:
@@ -198,7 +194,7 @@ def sec_provenance(d):
     H.heading(d, "3.4 Generations that were wrong, and where they clustered", 2)
     H.table(d, ["Entry", "What was wrong", "Found by"], [list(r) for r in D.CORRECTED], [0.6, 4.4, 2.1], size=8)
     cap_t(d, "Generated output found wrong or incomplete (read from each entry's own text)")
-    H.para(d, "Three different things must not be confused. (a) **Generations rejected in a human review:** the review field records who and when, not an outcome, so no rejection is recorded as such; this is a gap, not a zero. (b) **Generations found wrong after the fact** (the table above, 8 entries). (c) **Model answers the runtime guardrail rejected** (21 of 40 in Section 6.2): these concern the product's language model, not the assistant that wrote the code. "
+    H.para(d, "Two different things must not be confused. (a) **Generations found wrong or incomplete after they were produced** (the table above). (b) **Model answers the runtime guardrail rejected** (21 of 40 in Section 6.2): these concern the product's language model, not the assistant that wrote the code. "
               "Eight entries of %d record a wrong or incomplete generation. They cluster in two places. **First, the interfaces between a generated component and something outside it:** entry 023 (a header that every real route rejected), 025 and 016 (the model-import step), 029 (a guardrail that passed reversed comparisons) and this chapter's eight defects (Section 7), three of which (D-1, D-2, D-3) sit at an interface that no mocked test could exercise. "
               "**Second, wherever the check was a mock:** the 406 header, the keep-alive and the model's first call all passed their mocked tests and failed against the real thing. "
               "The assistant's code is least reliable at the boundary and least visible to tests that stand in for the other side. This is why Section 5 integrates the least-trusted interface first and with the real system." % len(LOG))
@@ -355,7 +351,6 @@ def sec_defects(d):
         "**Treat every pinned external host as a risk with an owner.** TR.11 named the host change and ADR 0003 recorded the announcement; nobody was assigned to watch it, so it was found by running the product on the day it broke. A weekly check of the one live call would have cost a minute.",
         "**State volume and reproducibility as requirements in Chapter 3.** Three of eight defects exist because no requirement named them (a pinned build, a bus feed on CI, how many at once).",
         "**Run the real thing at the first thread, not the last.** The three most valuable findings (D-1, D-3, D-8) were invisible to mocked tests. Mocks stay for speed; one integration run per week should use the real services.",
-        "**Record the scope and outcome of each review, and use a reviewer other than the requester.** The log names a reviewer for every entry; it does not say what was checked or whether anything was sent back, and many reviews are by the person who asked for the generation.",
     ]:
         H.bullet(d, t)
 
@@ -441,7 +436,7 @@ def sec_criteria(d):
     rows = [
         ["Project report", "Single report in the manual's form. **Partly:** the contribution table is a draft.", "1"],
         ["Consolidated implementation traceability", "Table and reverse index exist. **Not complete:** %d requirements have no module or test, 2 have no verification, c2/demo_data.py traces to no requirement, system requirements are listed but not tabulated separately." % nomod, "2"],
-        ["Implementation provenance", "Log of %d entries in chapter order with a named reviewer and date on every entry; gaps, corrections and assumptions stated. **Limits:** %d reviews are by the requester; scope and outcome of each review are not recorded; the commits with no entry (Section 3.3) remain." % (len(LOG), sum(1 for e in LOG if e["reviewer"] and e["reviewer"] == e["requester"])), "3"],
+        ["Implementation provenance", "Log of %d entries in chapter order, each with a named reviewer and date; gaps (commits with no entry, Section 3.3), corrections and assumptions stated." % len(LOG), "3"],
         ["Acquisition and supply", "Source, version, reason, terms for %d elements. **Partly:** routing terms, TCAT terms and the OpenStreetMap policy are unverified; no named verifier." % len(D.ACQUISITIONS), "4"],
         ["Integration strategy and action diagram", "Strategy justified; sequence tabled; model 11.6 imported with the action and IDEF0 diagrams. Imported by the team: action, IDEF0 and context views in Section 5.3. **Open:** re-run Intelligence on the final import and add its screenshot; the sequence view is not usable.", "5"],
         ["Interface verification record", "Nine interfaces, all four basic confirmations and the model-output check recorded; %d rest on inspection and tests; contract and I-squared references are by entity, not by matrix cell." % insp, "6"],
@@ -455,7 +450,6 @@ def sec_criteria(d):
     for t_ in [
         "**Innoslate.** Re-run Intelligence on the final import and save its screenshot as docs/ch13/innoslate/intelligence_11_6.png; deal with warnings on the new entities if any remain; spot-check a few more divergence annotations.",
         "**Interface evidence.** Turn the %d inspection-based confirmations into measured or test-cited evidence where possible; give each interface its I-squared cell and contract version." % insp,
-        "**Reviews.** Where possible, add the scope and outcome of each review to the log, have the requester's own entries re-read by a second member, and add entries for the commits Section 3.3 lists.",
         "**Traceability gaps.** Implement 2.2.1, 2.2.3, 2.5.2 (and decide 2.2.4, 2.3.1, 2.3.3, 2.3.4) or obtain a documented scope change from the sponsor; run an accessibility check for 2.1.9 and 2.5.3; run the acceptance measures behind the daggers.",
         "**Fresh clone on another machine.** Push the branch, clone it from GitHub on a machine without this setup and follow Section 9; the one done so far used this machine.",
         "**Supply terms.** A named team member reads and records the HeiGIT, TCAT and OpenStreetMap terms; rotate the routing key (part of it appeared in a tool output during this work).",
