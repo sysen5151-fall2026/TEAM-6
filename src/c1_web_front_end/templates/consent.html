@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Consent - EcoCommute{% endblock %}
+{% block content %}
+  <section class="hero"><h1>Before your first trip</h1><p>EcoCommute stores the trips you confirm, so we ask for your agreement first.</p></section>
+  {% if error %}<div class="card errors" role="alert"><ul><li>{{ error }}</li></ul></div>{% endif %}
+  <form class="card narrow" method="post" action="/consent">
+    {{ csrf_input() }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <p>Your confirmed trips are stored under your account. Only totals for groups of five or more people are ever reported, and you can export or delete your data at any time from the Account page.</p>
+    <label class="check"><input name="consent" type="checkbox" value="1" required> I agree to take part in the EcoCommute pilot.</label>
+    <button class="btn full" type="submit">Continue</button>
+  </form>
+{% endblock %}

@@ -23,6 +23,7 @@ from src.model_trace import realizes
 
 PUBLIC_ENDPOINTS = {"login_page", "register_page", "static"}
 JSON_ENDPOINTS = {"places_api", "route_lines_api"}
+CONSENT_GATED = {"confirm_page", "demo_page"}  # the pages that store a trip
 SESSION_DAYS = 14
 
 TONES = ("", "\U0001F3FB", "\U0001F3FC", "\U0001F3FD", "\U0001F3FE", "\U0001F3FF")
@@ -122,6 +123,7 @@ def init_auth(app, db_path=None):
         SESSION_COOKIE_SECURE=os.environ.get("ECOCOMMUTE_SECURE_COOKIES") == "1",  # set it when served over https
         PERMANENT_SESSION_LIFETIME=timedelta(days=SESSION_DAYS),
         MAX_CONTENT_LENGTH=64 * 1024,  # no form here is anywhere near this
+        REQUIRE_CONSENT=os.environ.get("ECOCOMMUTE_REQUIRE_CONSENT") == "1",  # requirement 2.5.2; main_web switches it on
     )
     if os.environ.get("ECOCOMMUTE_BEHIND_PROXY") == "1":  # a tunnel in front: trust its address and scheme headers
         from werkzeug.middleware.proxy_fix import ProxyFix
@@ -147,6 +149,9 @@ def init_auth(app, db_path=None):
             if not expected or not hmac.compare_digest(sent.encode(), expected.encode()):
                 return render_template("message.html", active="", title="That form has expired",
                                        text="Go back, reload the page and try again."), 400
+        if (g.user is not None and app.config["REQUIRE_CONSENT"] and request.endpoint in CONSENT_GATED
+                and not accounts.has_consent(g.db, g.user["id"])):
+            return redirect(url_for("consent_page", next="/"))  # no trip is stored before consent is recorded
         if g.user is None and request.endpoint not in PUBLIC_ENDPOINTS:
             if request.endpoint in JSON_ENDPOINTS:
                 return jsonify({"error": "Log in first."}), 401
@@ -209,8 +214,12 @@ def init_auth(app, db_path=None):
                     raise AccountError("The two passwords are not the same.")
                 if form.get("website", ""):  # a field people never see: only a script fills it
                     raise AccountError("That invite code is not valid, has expired or has been used up.")
+                if app.config["REQUIRE_CONSENT"] and not form.get("consent"):
+                    raise AccountError("Tick the box to say you agree to take part.")
                 user_id = accounts.register(g.db, form.get("username", ""), form.get("password", ""),
                                             form.get("invite", ""), client_ip())
+                if form.get("consent"):
+                    accounts.record_consent(g.db, user_id)
             except AccountError as err:
                 error = str(err)
             else:
@@ -218,6 +227,15 @@ def init_auth(app, db_path=None):
                 return redirect("/")
         return render_template("register.html", active="", error=error, username=form.get("username", "")[:40],
                                invite=form.get("invite", "")[:40]), (400 if error else 200)
+
+    def consent_page():
+        error = ""
+        if request.method == "POST":
+            if request.form.get("consent"):
+                accounts.record_consent(g.db, g.user["id"])
+                return redirect(safe_next(request.form.get("next", "")))
+            error = "Tick the box to say you agree to take part."
+        return render_template("consent.html", active="", error=error, next=safe_next(request.values.get("next", ""))), (400 if error else 200)
 
     def logout_page():
         session.clear()
@@ -271,6 +289,7 @@ def init_auth(app, db_path=None):
 
     app.add_url_rule("/login", view_func=login_page, endpoint="login_page", methods=["GET", "POST"])
     app.add_url_rule("/register", view_func=register_page, endpoint="register_page", methods=["GET", "POST"])
+    app.add_url_rule("/consent", view_func=consent_page, endpoint="consent_page", methods=["GET", "POST"])
     app.add_url_rule("/logout", view_func=logout_page, endpoint="logout_page", methods=["POST"])
     app.add_url_rule("/account", view_func=account_page, endpoint="account_page", methods=["GET", "POST"])
     app.add_url_rule("/account/export", view_func=export_page, endpoint="export_page")

@@ -25,6 +25,7 @@
     <label for="invite">Invite code</label>
     <input id="invite" name="invite" type="text" required maxlength="40" autocomplete="off" autocapitalize="characters"
            spellcheck="false" value="{{ invite }}">
+    <label class="check"><input name="consent" type="checkbox" value="1" required> I agree to take part in the EcoCommute pilot: my confirmed trips are stored under my account, only totals for groups of five or more people are ever reported, and I can export or delete my data at any time.</label>
     <div class="trap" aria-hidden="true"><label>Leave this empty <input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
     <button class="btn full" type="submit">Create my account</button>
     <p class="note">Already have one? <a href="/login">Log in</a>.</p>

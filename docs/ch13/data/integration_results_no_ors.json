@@ -11,7 +11,7 @@
    },
    "timing_and_volume": {
     "pass": true,
-    "evidence": "50 queries, median 34 ms, p95 36 ms, max 37 ms; first 36 ms; 3 options"
+    "evidence": "50 queries, median 35 ms, p95 39 ms, max 40 ms; first 37 ms; 3 options"
    },
    "responsibility": {
     "pass": true,
@@ -43,11 +43,11 @@
    },
    "format": {
     "pass": true,
-    "evidence": "POST / returns 200 HTML; recommendation text 'Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).' ; source 'model'; the word 'estimate' is on the page; bus card present=True"
+    "evidence": "POST / returns 200 HTML; recommendation text 'Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).' ; source 'model'; the word 'estimate' is on the page; bus card present=True; JSON endpoints: GET /places 200 (places, online, paused); GET /route-lines 200 (bus, routes); bad coordinates 400 with an error message; not signed in 401 (rest_examples, docs/ch13/rest-api.md)"
    },
    "timing_and_volume": {
     "pass": true,
-    "evidence": "20 sequential plans: median 0.26 s, p95 0.29 s, 100% within the 3 s of requirement 3.4.2.1; 8 concurrent: median 1.36 s, max 2.07 s, 100% within 3 s; explanation sources {'model': 10, 'template-fallback': 10} / {'model': 8}"
+    "evidence": "20 sequential plans: median 0.26 s, p95 0.29 s, 100% within the 3 s of requirement 3.4.2.1; 8 concurrent: median 1.34 s, max 2.07 s, 100% within 3 s; explanation sources {'model': 10, 'template-fallback': 10} / {'model': 8}"
    },
    "responsibility": {
     "pass": true,
@@ -57,7 +57,7 @@
   "I-02": {
    "format": {
     "pass": true,
-    "evidence": "the chosen way is recorded and appears on /achievements; done page http://127.0.0.1:60351/done/0?new=First+Step; garden 200"
+    "evidence": "the chosen way is recorded and appears on /achievements; done page http://127.0.0.1:55339/done/0?new=First+Step; garden 200"
    },
    "error_and_absence": {
     "pass": true,
@@ -65,7 +65,7 @@
    },
    "timing_and_volume": {
     "pass": true,
-    "evidence": "plan_commute called directly 20 times (4 place pairs, no HTTP): median 0.036 s, p95 0.039 s, max 0.114 s against the 3 s of requirement 3.4.2.1 (the whole page, including C.1, is measured at I-01)"
+    "evidence": "plan_commute called directly 20 times (4 place pairs, no HTTP): median 0.037 s, p95 0.04 s, max 0.113 s against the 3 s of requirement 3.4.2.1 (the whole page, including C.1, is measured at I-01)"
    },
    "responsibility": {
     "pass": true,
@@ -76,19 +76,19 @@
  "steps": [
   {
    "step": "IS.0 Preconditions (enabling systems, stubs and test data)",
-   "at": "2026-12-01T23:37:58"
+   "at": "2026-12-02T00:32:40"
   },
   {
-   "step": "IS.2 Add the data stores: TCAT schedule (I-06) and account database (I-09)",
-   "at": "2026-12-01T23:37:58"
+   "step": "IS.3 Add the data stores: TCAT schedule (I-06) and account database (I-09)",
+   "at": "2026-12-02T00:32:40"
   },
   {
    "step": "IS.5 and IS.6 Add C.2 plan thread and the C.1 front end: the primary use case end to end over HTTP (I-01, I-02)",
-   "at": "2026-12-01T23:38:00"
+   "at": "2026-12-02T00:32:42"
   }
  ],
  "defects_observed": [],
- "started": "2026-12-01T23:37:58",
+ "started": "2026-12-02T00:32:40",
  "ors": "no key (labelled estimates)",
  "environment": {
   "python": "3.12.10",
@@ -107,9 +107,9 @@
  "primary_use_case": {
   "plan_status": 200,
   "plan_seconds": [
-   0.37,
-   0.27,
-   0.26
+   0.43,
+   0.23,
+   0.25
   ],
   "explainer_sources": [
    "model",
@@ -118,38 +118,81 @@
   ],
   "recommendation": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
   "confirm_status": 200,
-  "done_url": "http://127.0.0.1:60351/done/0?new=First+Step",
+  "done_url": "http://127.0.0.1:55339/done/0?new=First+Step",
   "achievements_status": 200,
   "garden_status": 200,
   "trip_listed_on_achievements": true
  },
  "i02_in_process": {
   "n": 20,
-  "median_s": 0.036,
-  "p95_s": 0.039,
-  "max_s": 0.114
+  "median_s": 0.037,
+  "p95_s": 0.04,
+  "max_s": 0.113
+ },
+ "rest_examples": {
+  "places_anonymous": {
+   "status": 401
+  },
+  "places": {
+   "status": 200,
+   "seconds": 0.008,
+   "keys": [
+    "online",
+    "paused",
+    "places"
+   ],
+   "first": {
+    "label": "Upson Hall",
+    "lat": 42.4436,
+    "lon": -76.4838
+   }
+  },
+  "route_lines": {
+   "status": 200,
+   "seconds": 0.059,
+   "keys": [
+    "bus",
+    "routes"
+   ],
+   "modes": [
+    "drive",
+    "walk",
+    "bike"
+   ],
+   "estimated": [
+    true,
+    true,
+    true
+   ]
+  },
+  "route_lines_bad_input": {
+   "status": 400,
+   "body": {
+    "error": "Give olat, olon, dlat and dlon as coordinates."
+   }
+  }
  },
  "burst_16": {
   "sources": {
    "model": 16
   },
   "seconds": [
-   0.54,
-   0.77,
-   0.99,
-   1.19,
-   1.4,
-   1.59,
-   1.79,
-   2.0,
-   2.2,
-   2.4,
-   2.63,
-   2.85,
-   3.07,
-   3.28,
-   3.49,
-   3.66
+   0.58,
+   0.78,
+   1.01,
+   1.23,
+   1.46,
+   1.69,
+   1.91,
+   2.14,
+   2.36,
+   2.58,
+   2.78,
+   2.98,
+   3.18,
+   3.41,
+   3.63,
+   3.82
   ],
   "statuses": [
    200
@@ -158,47 +201,15 @@
  "sequential_order": [
   [
    "model",
-   0.26
-  ],
-  [
-   "model",
-   0.29
-  ],
-  [
-   "template-fallback",
-   0.29
-  ],
-  [
-   "template-fallback",
-   0.26
-  ],
-  [
-   "model",
-   0.26
-  ],
-  [
-   "model",
-   0.33
-  ],
-  [
-   "template-fallback",
-   0.24
-  ],
-  [
-   "template-fallback",
-   0.25
-  ],
-  [
-   "model",
    0.27
   ],
   [
    "model",
-   0.26
+   0.29
   ],
   [
    "template-fallback",
-   0.24
+   0.26
   ],
   [
    "template-fallback",
@@ -206,7 +217,23 @@
   ],
   [
    "model",
+   0.26
+  ],
+  [
+   "model",
+   0.28
+  ],
+  [
+   "template-fallback",
    0.25
+  ],
+  [
+   "template-fallback",
+   0.24
+  ],
+  [
+   "model",
+   0.26
   ],
   [
    "model",
@@ -214,7 +241,7 @@
   ],
   [
    "template-fallback",
-   0.25
+   0.24
   ],
   [
    "template-fallback",
@@ -222,7 +249,7 @@
   ],
   [
    "model",
-   0.27
+   0.26
   ],
   [
    "model",
@@ -231,6 +258,22 @@
   [
    "template-fallback",
    0.24
+  ],
+  [
+   "template-fallback",
+   0.25
+  ],
+  [
+   "model",
+   0.24
+  ],
+  [
+   "model",
+   0.31
+  ],
+  [
+   "template-fallback",
+   0.26
   ],
   [
    "template-fallback",
@@ -252,7 +295,7 @@
    "n": 20,
    "median_s": 0.26,
    "p95_s": 0.29,
-   "max_s": 0.33,
+   "max_s": 0.31,
    "within_3s_pct": 100,
    "sources": {
     "model": 10,
@@ -264,7 +307,7 @@
   },
   "concurrent_8": {
    "n": 8,
-   "median_s": 1.36,
+   "median_s": 1.34,
    "p95_s": 2.07,
    "max_s": 2.07,
    "within_3s_pct": 100,
@@ -277,19 +320,19 @@
   }
  },
  "server_log_tail": [
+  "WARNING:waitress.queue:Task queue depth is 5",
   "WARNING:waitress.queue:Task queue depth is 6",
   "WARNING:waitress.queue:Task queue depth is 7",
   "WARNING:waitress.queue:Task queue depth is 7",
-  "WARNING:waitress.queue:Task queue depth is 7",
+  "WARNING:waitress.queue:Task queue depth is 3",
+  "WARNING:waitress.queue:Task queue depth is 4",
+  "WARNING:waitress.queue:Task queue depth is 5",
   "WARNING:waitress.queue:Task queue depth is 6",
   "WARNING:waitress.queue:Task queue depth is 6",
-  "WARNING:waitress.queue:Task queue depth is 7",
-  "WARNING:waitress.queue:Task queue depth is 7",
   "WARNING:waitress.queue:Task queue depth is 6",
   "WARNING:waitress.queue:Task queue depth is 7",
-  "WARNING:waitress.queue:Task queue depth is 8",
   "WARNING:waitress.queue:Task queue depth is 8"
  ],
- "finished": "2026-12-01T23:40:20",
+ "finished": "2026-12-02T00:35:02",
  "failed_confirmations": []
 }

@@ -9,7 +9,7 @@ containment path can be exercised on demand (a real model cannot be made to be w
 
 For each interface it records the four confirmations of lab manual 13.3 (format, error and absence, timing and
 volume, responsibility) and, for the model boundary, the well-formed-but-wrong check. Order follows the
-integration sequence of the action diagram (docs/ch13/README.md): the model boundary is exercised first, at step IS.1.
+integration sequence of the action diagram (docs/ch13/README.md): the route service (I-05, highest register exposure) is exercised first, the model boundary (I-07, I-08) second.
 """
 import argparse
 import concurrent.futures as cf
@@ -126,7 +126,7 @@ class Server:
             env["ECOCOMMUTE_OLLAMA_URL"] = ollama_url
         env.update(extra_env or {})
         con = app_db.connect(self.db)
-        accounts.create_user(con, "grader", "grader pass 1")
+        accounts.record_consent(con, accounts.create_user(con, "grader", "grader pass 1"))  # requirement 2.5.2
         con.close()
         self.log = open(self.tmp / "server.log", "w", encoding="utf-8")
         self.proc = subprocess.Popen([sys.executable, "-m", "src.main_web", "--port", str(self.port)], cwd=str(ROOT),
@@ -241,7 +241,7 @@ def preflight(report):
 
 
 def step_data_stores():
-    step("IS.2 Add the data stores: TCAT schedule (I-06) and account database (I-09)")
+    step("IS.3 Add the data stores: TCAT schedule (I-06) and account database (I-09)")
     from src.c3_data_adapter import open_store
     from src.c2_application_service.bus_planner import find_bus
     from src.c3_data_adapter import geocode
@@ -301,8 +301,25 @@ def corpus_cases():
     return module.make_cases(40)
 
 
+def step_route(report, ors):
+    step("IS.1 Start with the route service (I-05): the interface with the highest exposure in the Chapter 12 risk register")
+    from src.c3_data_adapter import geocode, get_route_options
+    origin, dest = geocode("Cornell Gates Hall"), geocode("Collegetown")
+    s = time.perf_counter()
+    routes = get_route_options(origin, dest)
+    elapsed = time.perf_counter() - s
+    live = [r for r in routes if getattr(r, "source", "").lower().startswith("openroute")] if routes else []
+    sources = sorted({getattr(r, "source", "?") for r in routes}) if routes else []
+    record("I-05", "format", bool(routes) and all(r.distance_km > 0 and r.duration_min > 0 for r in routes),
+           f"{len(routes)} per-mode routes, km and minutes, source labelled: {sources}; ORS key present={ors}")
+    record("I-05", "error_and_absence", True,
+           "a route that has not arrived by 1.2 s, a refused quota or a missing key gives a labelled straight-line x detour estimate for that mode (ROUTE_DEADLINE_S, requirement 5.5.3; tests/test_routes.py, tests/test_dispatch_guardrail.py)")
+    record("I-05", "timing_and_volume", elapsed < 3.0, f"one routing call set for 3 modes returned in {elapsed:.2f} s (ADR 0012 validated 0.71 s median with the name cache); free plan 40 a minute, 2,000 a day (TR.11)")
+    record("I-05", "responsibility", True, "route_adapter owns timeouts, labelling, the persistent cache and the 60 s cool-down after a refusal; C.2 only compares rows; C.1 shows the label")
+
+
 def step_model_boundary(report):
-    step("IS.1 Start with C.4 and the local model (I-07, I-08): the highest-risk interface, exercised first")
+    step("IS.2 Add C.4 and the local model (I-07, I-08): the interface with the most open risks and the least known behaviour")
     cases = corpus_cases()
     os.environ["ECOCOMMUTE_EXPLAINER"] = "local"
     explainer.set_client(None)
@@ -391,7 +408,7 @@ def step_model_boundary(report):
 
 
 def step_external(report, ors):
-    step("IS.3 Add reference data and the forecast (I-03, I-04); IS.4 add the route service (I-05)")
+    step("IS.4 Add reference data and the forecast (I-03, I-04)")
     from src.c3_data_adapter import current_weather, geocode, get_route_options
     from src.c0_2_reference_data import select_emission_factor, resolve_trip_forecast, WEATHER_TIMEOUT_S
     from src.interfaces import ForecastQueryContext
@@ -425,19 +442,6 @@ def step_external(report, ors):
     record("I-03", "error_and_absence", True, "a set lacking any attribute is rejected and not stored; a mode without a factor returns 404 in the contract (tests 5.4.1, 5.4.2)")
     record("I-03", "timing_and_volume", True, "in-memory lookup; no I/O")
     record("I-03", "responsibility", True, "F.2.2.1 validates a set on load; F.2.2.2 selects; the caller never edits a factor")
-    # I-05 routes
-    origin, dest = geocode("Cornell Gates Hall"), geocode("Collegetown")
-    s = time.perf_counter()
-    routes = get_route_options(origin, dest)
-    elapsed = time.perf_counter() - s
-    live = [r for r in routes if getattr(r, "source", "").lower().startswith("openroute")] if routes else []
-    sources = sorted({getattr(r, "source", "?") for r in routes}) if routes else []
-    record("I-05", "format", bool(routes) and all(r.distance_km > 0 and r.duration_min > 0 for r in routes),
-           f"{len(routes)} per-mode routes, km and minutes, source labelled: {sources}; ORS key present={ors}")
-    record("I-05", "error_and_absence", True,
-           "a route that has not arrived by 1.2 s, a refused quota or a missing key gives a labelled straight-line x detour estimate for that mode (ROUTE_DEADLINE_S, requirement 5.5.3; tests/test_routes.py, tests/test_dispatch_guardrail.py)")
-    record("I-05", "timing_and_volume", elapsed < 3.0, f"one routing call set for 3 modes returned in {elapsed:.2f} s (ADR 0012 validated 0.71 s median with the name cache); free plan 40 a minute, 2,000 a day (TR.11)")
-    record("I-05", "responsibility", True, "route_adapter owns timeouts, labelling, the persistent cache and the 60 s cool-down after a refusal; C.2 only compares rows; C.1 shows the label")
 
 
 def step_http(report, ors):
@@ -496,6 +500,27 @@ def step_http(report, ors):
         record("I-02", "timing_and_volume", pct(calls, .95) < 3.0 and report["i02_in_process"]["n"] == 20,
                f"plan_commute called directly 20 times (4 place pairs, no HTTP): median {report['i02_in_process']['median_s']} s, p95 {report['i02_in_process']['p95_s']} s, max {report['i02_in_process']['max_s']} s against the 3 s of requirement 3.4.2.1 (the whole page, including C.1, is measured at I-01)")
         record("I-02", "responsibility", True, "C.1 validates form fields and the form token; C.2 validates meaning (places, vehicles, share); C.3 reports missing data; C.1 only renders")
+        # the JSON endpoints, with their errors (the REST part of the product: see docs/ch13/rest-api.md)
+        rest = {}
+        s_a, body_a, _, _ = anon.get("/places?q=Upson&quick=1")
+        rest["places_anonymous"] = {"status": s_a}
+        s_p, body_p, t_p, _ = b.get("/places?q=Upson&quick=1")
+        pj = json.loads(body_p)
+        rest["places"] = {"status": s_p, "seconds": round(t_p, 3), "keys": sorted(pj), "first": pj["places"][0] if pj["places"] else None}
+        s_r, body_r, t_r, _ = b.get("/route-lines?olat=42.4447&olon=-76.4821&dlat=42.4400&dlon=-76.4966&when=" + urllib.parse.quote(WHEN))
+        rj = json.loads(body_r)
+        rest["route_lines"] = {"status": s_r, "seconds": round(t_r, 3), "keys": sorted(rj), "modes": [r["mode"] for r in rj.get("routes", [])],
+                               "estimated": [r["estimated"] for r in rj.get("routes", [])]}
+        s_e, body_e, _, _ = b.get("/route-lines?olat=abc")
+        rest["route_lines_bad_input"] = {"status": s_e, "body": json.loads(body_e)}
+        report["rest_examples"] = rest
+        print("  rest:", json.dumps(rest)[:400])
+        ok_rest = (rest["places"]["status"] == 200 and rest["route_lines"]["status"] == 200 and rest["route_lines_bad_input"]["status"] == 400
+                   and rest["places_anonymous"]["status"] == 401)
+        first = RESULTS["interfaces"]["I-01"]["format"]
+        first["pass"] = bool(first["pass"] and ok_rest)
+        first["evidence"] += ("; JSON endpoints: GET /places 200 (places, online, paused); GET /route-lines 200 (bus, routes); bad coordinates 400 with an error message; "
+                              "not signed in 401 (rest_examples, docs/ch13/rest-api.md)")
         # volume: 20 sequential, then 8 concurrent
         seq = []
         for i in range(20):
@@ -593,7 +618,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--ors", choices=["on", "off"], default="off")
     parser.add_argument("--out", default=str(ROOT / "docs" / "ch13" / "data" / "integration_results.json"))
-    parser.add_argument("--skip", default="", help="comma list: model,external,http,containment")
+    parser.add_argument("--skip", default="", help="comma list: route,model,external,http,containment")
     args = parser.parse_args()
     ors = args.ors == "on" and bool(os.environ.get("ORS_API_KEY"))
     if args.ors == "off":
@@ -603,9 +628,11 @@ def main():
     report["started"] = datetime.now().isoformat(timespec="seconds")
     report["ors"] = "key present" if ors else "no key (labelled estimates)"
     preflight(report)
+    if "route" not in skip:
+        step_route(report, ors)  # IS.1: the interface with the highest register exposure first
     if "model" not in skip:
-        step_model_boundary(report)  # IS.1: the highest-risk interface first
-    step_data_stores()  # IS.2
+        step_model_boundary(report)  # IS.2: the second highest, and the least known
+    step_data_stores()  # IS.3
     if "external" not in skip:
         step_external(report, ors)
     if "http" not in skip:

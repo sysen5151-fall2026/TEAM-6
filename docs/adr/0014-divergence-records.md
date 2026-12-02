@@ -62,19 +62,19 @@ The product was built from the Innoslate model, and then changed by decisions th
 - **Requirements it explains.** 2.1.11, 2.1.18
 - **Reasoning recorded in.** ADR 0003, 0013
 
-## DR-09  Institutional reporting and pilot results are not built (stubbed secondary use case)
+## DR-09  Institutional reporting is built as a module without an administrator interface; pilot results are not available
 
-- **Why the build differs.** The pilot has not run and no administrator view exists. These are secondary use cases and are marked as stubs in the report and in model 11.6.
+- **Why the build differs.** The pilot has not run and no administrator page or role exists. src/c0_7_reporting computes the participation summary with small-group suppression, the retirement export and the list of pilot measures; it is called from code and tests only. UC.2 is therefore a partly built secondary use case.
 - **Stale in the model.** UC.2 Provide Approved Aggregate Summary; F.2.7 Summarize Pilot Results; C.0.7 Reporting Subsystem; X.2 Pilot Administrator (no interface); OP.3 Evaluate Pilot Performance; requirements 2.2.1, 2.2.3, 2.3.4, 2.3.7 (and 2.3.2 and 2.2.2 in part)
 - **Requirements it explains.** 2.2.1, 2.2.2, 2.2.3, 2.3.2, 2.3.4, 2.3.7
-- **Reasoning recorded in.** ADR 0014
+- **Reasoning recorded in.** ADR 0014, 0015
 
-## DR-10  Operations, consent and coarse location are not built as modeled
+## DR-10  Operations and coarse location are not built as modeled; consent now is
 
-- **Why the build differs.** The product runs on a team computer, not a hosted service; sign-up has no consent step; stored trips keep place labels finer than a coarse area (TR.10).
-- **Stale in the model.** X.5 Hosting Provider and F.6 Provide Hosting Service (not used); F.2.0 Operate Service; OP.1 Protect Personal Data and Consent; OP.2 Operate Service; OP.4 Retire Service; requirements 2.2.4, 2.3.3, 2.3.6, 2.5.1, 2.5.2
+- **Why the build differs.** The product runs on a team computer, not a hosted service; stored trips keep place labels finer than a coarse area (TR.10). Consent is recorded and enforced before a trip is stored (ADR 0015); the availability tool exists but no pilot month has been measured.
+- **Stale in the model.** X.5 Hosting Provider and F.6 Provide Hosting Service (not used); F.2.0 Operate Service; OP.1 Protect Personal Data and Consent (built for consent only); OP.2 Operate Service; OP.4 Retire Service; requirements 2.2.4, 2.3.3, 2.3.6, 2.5.1, 2.5.2
 - **Requirements it explains.** 2.2.4, 2.3.3, 2.3.6, 2.5.1, 2.5.2
-- **Reasoning recorded in.** ADR 0009, 0014
+- **Reasoning recorded in.** ADR 0009, 0014, 0015
 
 ## DR-11  Weekly and monthly totals are not windowed
 
@@ -83,10 +83,10 @@ The product was built from the Innoslate model, and then changed by decisions th
 - **Requirements it explains.** 2.1.6
 - **Reasoning recorded in.** ADR 0014
 
-## DR-12  Accessibility conformance and the assistive-technology walkthrough were never run
+## DR-12  Accessibility is checked by an automated subset only
 
-- **Why the build differs.** The pages carry basic landmarks but no audit was made. This is a verification gap, recorded so the model does not claim it.
-- **Stale in the model.** Requirements 2.1.9 and 2.5.3 (status: built, not verified); need 1.5.3 Verify accessibility before the pilot
+- **Why the build differs.** The pages carry a language, a title, one main landmark, labelled fields and alternative text, and a test checks that on seven pages. No conformance audit or assistive-technology walkthrough was made, so the requirements are partly verified.
+- **Stale in the model.** Requirements 2.1.9 and 2.5.3 (status: partly verified); need 1.5.3 Verify accessibility before the pilot
 - **Requirements it explains.** 2.1.9, 2.5.3
 - **Reasoning recorded in.** ADR 0014
 
@@ -99,9 +99,9 @@ The product was built from the Innoslate model, and then changed by decisions th
 
 ## Stubbed secondary use cases
 
-- UC.2 Provide Approved Aggregate Summary: not implemented (C.0.7 not built)
-- F.2.7 Summarize Pilot Results: not implemented
-- C.0.7 Reporting Subsystem: not implemented
-- OP.3 Evaluate Pilot Performance: not implemented (pilot not run)
-- OP.4 Retire Service: not implemented
+- UC.2 Provide Approved Aggregate Summary: partly built: summary and small-group suppression in src/c0_7_reporting; no administrator page or role
+- F.2.7 Summarize Pilot Results: partly built: summary, measures list and retirement export in code; no administrator interface
+- C.0.7 Reporting Subsystem: partly built as src/c0_7_reporting (called from code and tests only)
+- OP.3 Evaluate Pilot Performance: stub: the measures list exists, the pilot has not run
+- OP.4 Retire Service: partly built: export of approved aggregates; the disposal and deletion rehearsal has not been run
 - UC.1 Review Commute Impact and Feasible Alternative: command-line walking skeleton only, with stub participants X.1 simulation and X.3 stub

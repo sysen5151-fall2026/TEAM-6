@@ -44,7 +44,7 @@ base = _load("build_model_10_9")
 b114 = _load("build_model_11_4")
 
 # requirement each integration step demonstrates (so that no action is left satisfying nothing)
-STEP_REQS = {"INT.1": ["2.1.10"], "INT.2": ["2.1.15", "2.1.17"], "INT.3": ["2.1.4", "2.4.1"], "INT.4": ["2.1.11"], "INT.5": ["2.1.2"],
+STEP_REQS = {"INT.1": ["2.1.11"], "INT.2": ["2.1.10"], "INT.3": ["2.1.15", "2.1.17"], "INT.4": ["2.1.4", "2.4.1"], "INT.5": ["2.1.2"],
              "INT.6": ["2.1.1"], "INT.7": ["2.1.2", "2.1.12"], "INT.8": ["2.1.10"], "INT.9": ["3.4.2.1"]}
 IO_REQ = {"Calculated Comparison": "2.1.10", "Explanation Prompt": "2.1.10", "Model Reply": "2.1.10", "Checked Explanation": "2.1.10",
           "Transit Feed File": "2.1.15", "Bus Schedule Index": "2.1.15", "Account Record": "2.1.17", "Weather Query": "2.1.4",
@@ -117,7 +117,7 @@ def build():
         return io[name]
 
     cond = m.add("I-08", t_conduit, "I-08", "C.4 to Local Model Server (I-08)",
-                 "<p>HTTP POST /api/generate on loopback, JSON. Verified in Chapter 13: format, timing (median 208 to 228 ms over two runs against 2,000 ms), error and absence (template fallback, 60 s circuit breaker, non-loopback host refused), "
+                 "<p>HTTP POST /api/generate on loopback, JSON. Verified in Chapter 13: format, timing (median 207 to 228 ms over three runs against 2,000 ms), error and absence (template fallback, 60 s circuit breaker, non-loopback host refused), "
                  "responsibility (client owns the timeout and shape check, guardrail owns the content check) and the well-formed-but-wrong case (13 of 13 contained).</p>")
     m.link(cond, "connects to", asset("C.4"))
     m.link(cond, "connects to", x8)
@@ -131,7 +131,7 @@ def build():
     # ---- INT action diagram --------------------------------------------------------------------------------
     parent = m.add("INT", t_action, "INT", "Integrate EcoCommute",
                    "<p>The Chapter 13 integration sequence INT.1 to INT.9 (risk-ordered thread integration, hybrid incremental). INT.1 exercises the highest-risk interface, "
-                   "I-08, first with every other component stubbed. Each step is performed by the assets it brings (mechanisms), receives the inputs the previous steps generated and generates "
+                   "I-05, first with every other component stubbed. Each step is performed by the assets it brings (mechanisms), receives the inputs the previous steps generated and generates "
                    "its outputs. Durations are nominal; the order is the content. Source: docs/ch13/build/data13.py (SEQUENCE).</p>")
     b114.set_duration(parent, seconds=0)
     for r in ("2.1.2", "2.1.10", "3.4.2.1"):

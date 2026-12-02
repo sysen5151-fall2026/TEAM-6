@@ -6,6 +6,7 @@
 | `integration/run_integration.py` | The real-stack harness: runs the interfaces I-01 to I-09 against Ollama, live Open-Meteo, live routing, the TCAT index and the Flask app, and writes a JSON record |
 | `data/integration_results.json` | Measured results, routing key present (the report reads its numbers from here) |
 | `data/integration_results_no_ors.json` | The HTTP steps again with `ECOCOMMUTE_NO_ORS=1` (labelled estimates) |
+| `rest-api.md` | The HTTP interface of the product: the two JSON endpoints and the page routes, with requests, responses and errors |
 | `build/data13.py` | Single source of the traceability, interfaces, defects, divergence records, acquisitions, sequence |
 | `build/build_report.py`, `build/figures.py`, `build/make_adr.py`, `build/modelquery.py` | Rebuild the report, its figures and ADR 0014 |
 | `figures/` | Drawn figures used in the report |
@@ -24,7 +25,7 @@ Repeat the measurement (needs Ollama with `qwen2.5:1.5b`, a built bus index and,
 
 ```powershell
 python docs/ch13/integration/run_integration.py --ors on --out docs/ch13/data/integration_results.json
-python docs/ch13/integration/run_integration.py --ors off --skip model,external,containment --out docs/ch13/data/integration_results_no_ors.json
+python docs/ch13/integration/run_integration.py --ors off --skip route,model,external,containment --out docs/ch13/data/integration_results_no_ors.json
 ```
 
 ## Demonstration script

@@ -9,6 +9,7 @@ Make invite codes and demo accounts with `python -m src.manage`.
 """
 
 import argparse
+import os
 import threading
 
 from src.c1_web_front_end.web_app import create_app
@@ -101,6 +102,7 @@ def main(argv=None) -> None:
     threading.Thread(target=warm_up, daemon=True).start()  # so the first suggestion is not slow
     print(explainer_status())
     threading.Thread(target=lambda: print(f"Explanation model warm-up: {warm_model()}", flush=True), daemon=True).start()
+    os.environ.setdefault("ECOCOMMUTE_REQUIRE_CONSENT", "1")  # requirement 2.5.2: consent is asked for before a trip is stored
     app = create_app()
     print(f"Open http://{'127.0.0.1' if args.host in ('0.0.0.0', '::') else args.host}:{args.port}")
     serve(app, args.host, args.port)

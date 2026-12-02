@@ -63,10 +63,12 @@ class TestModel116(unittest.TestCase):
         order = [gid_num[g.text] for g in parent.find("simulationData").iter("entityGlobalId")]
         self.assertEqual(order, [s[0] for s in D.SEQUENCE])
 
-    def test_the_highest_risk_interface_is_exercised_first(self):
+    def test_the_highest_risk_interface_is_exercised_first_by_its_own_parties(self):
         first = D.SEQUENCE[0]
-        self.assertEqual(set(first[2]), {"C.4", "X.8"})
+        parties = set(next(i for i in D.INTERFACES if i[0] == D.HIGHEST_RISK)[3].replace(" ", "").split(","))
+        self.assertEqual(set(first[2]), parties)
         self.assertIn(D.HIGHEST_RISK, first[5])
+        self.assertEqual(D.interface_exposure()[0][0], D.HIGHEST_RISK)  # the register gives the same answer
 
     def test_x8_is_an_asset_related_to_c4_and_its_risks_with_a_conduit(self):
         self.assertEqual(self.new.one("X.8", "Asset").findtext("name"), "Local Model Server")
