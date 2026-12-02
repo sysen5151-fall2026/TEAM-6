@@ -1,6 +1,6 @@
 # ADR 0015: Reporting module, consent, availability tool and the automated accessibility subset
 
-Status: **Accepted** (decision date: 2026-12-02). In the working tree of branch `docs/ch13-integration`.
+Status: **Accepted** (decision date: 2026-12-02). Merged into main in pull request #34.
 
 ## Context
 

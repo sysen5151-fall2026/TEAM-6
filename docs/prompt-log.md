@@ -397,7 +397,7 @@ Rule: every GenAI-assisted change is logged here with the tool, the (constrained
 |---|---|
 | Tool / model | Claude Code (Claude desktop app), Claude Sonnet 5.5 |
 | Requested by | Luyu Chen |
-| Branch | `docs/ch11-merge-status` (working tree; not committed) |
+| Branch | `docs/ch13-integration` (pull request #34, merged into main) |
 | Prompt (summary, originally Chinese) | Complete the Implementation and Integration assignment (lab manual Chapter 13) against the rubric: integrated report, consolidated traceability, provenance, acquisition, integration strategy and action diagram, interface verification, defects and root cause, divergence records, a runnable build with a demonstration script. |
 | Constraining sources | Lab Manual v3.0 Chapter 13 (13.1-13.5); the assignment rubric; SPEC.md; model 11.5; `docs/prompt-log.md`; `docs/risks.md`; ADR 0011 and 0012; `contracts/api-v1.yaml`; `src/` and `tests/` of the product |
 | What it produced | `docs/ch13/` (integration harness `integration/run_integration.py`, measured results, data tables, figures, report builder, report), `tests/test_integration_ch13.py`, `explainer.warm_model`, `Recommendation.reason_source`, routing host move in `route_adapter.py`, `ECOCOMMUTE_NO_ORS` in `key_loader.py`, pinned `requirements.txt`, ADR 0013, 0014 and 0015, `src/c0_7_reporting` (summary, suppression, export), consent in `accounts.py` and `auth.py`, `src/service_check.py`, `tests/test_reporting.py`, `test_consent.py`, `test_accessibility.py`, `test_cost_analysis.py`, `docs/ch13/rest-api.md`, `docs/model/scripts/build_model_11_6.py` and model 11.6, README and environment updates |

@@ -1,6 +1,6 @@
 # ADR 0013: Fixes made by the Chapter 13 integration run
 
-Status: **Accepted** (decision date: 2026-12-01). Not yet merged into main; the work is in the working tree of branch `docs/ch11-merge-status`.
+Status: **Accepted** (decision date: 2026-12-01). Merged into main in pull request #34.
 
 ## Context
 
