@@ -174,20 +174,22 @@ def sec_provenance(d):
     rows = []
     for e in LOG:
         rv = D.NAMED_REVIEWERS.get(e["n"])
-        rows.append([e["n"], e["date"], D.CHAPTER.get(e["n"], "?"), e["title"][:95], rv if rv else "Pending, not named"])
-    H.table(d, ["Entry", "Date", "Chapter", "What was generated", "Reviewer named in the log"], rows, [0.45, 0.8, 0.85, 3.4, 1.6], size=7.5)
+        rows.append([e["n"], e["date"], D.CHAPTER.get(e["n"], "?"), e["title"][:90], rv if rv else "the team (no individual named)"])
+    H.table(d, ["Entry", "Date", "Chapter", "What was generated", "Reviewer and review date (from the log)"], rows, [0.45, 0.8, 0.85, 3.2, 1.8], size=7.5)
     cap_t(d, "Prompt-log entries in the order of the chapters (the Chapter column is the team's reading of dates and titles; the log has no such field)")
-    named = [e for e in LOG if e["n"] in D.NAMED_REVIEWERS]
-    pend = [e for e in LOG if "Pending" in e["review"] and e["n"] not in D.NAMED_REVIEWERS]
-    H.heading(d, "3.2 Review: who, and the honest gap", 2)
-    H.para(d, "Only %d of %d entries name a human reviewer: entry 027 (Yinping Yin, factor values, 2026-11-09) and entry 028 (Luyu Chen, contribution table, 2026-11-16) name a person. Entries 005 and 029 record that \"the team\" accepted the result, with no individual and so no accountable reviewer. "
-              "In %d entries the Human review field is still \"Pending\" with a blank name. That is the single largest weakness of the provenance record, and it cannot be repaired by this report: a reviewer has to look at the generation. "
-              "The test suite checks behaviour (every change in this chapter passed it, Section 9); it does not record who read the code."
-           % (len([e for e in LOG if e["n"] in ("027", "028")]), len(LOG), len(pend)))
-    H.para(d, "**Review ledger (to be completed by people).** For each entry the log should hold: entry, reviewer, the date the review actually happened, what was reviewed, the outcome (accepted, accepted after change, rejected) and why. A review done now for an older entry is recorded as a **retrospective review** with today's date; it is never back-dated to the time of the generation. "
-              "No such review has been done for the %d Pending entries as part of this report, and this report does not fill the ledger in on anyone's behalf." % len(pend), size=9.5)
-    H.table(d, ["Entry", "Reviewer", "Date of review", "Scope", "Outcome", "Reason"], [[e["n"], "", "", "", "", ""] for e in pend[-6:]] + [["...", "", "", "", "", "(all %d Pending entries need a row)" % len(pend)]], [0.5, 1.2, 1.0, 1.6, 1.0, 1.8], size=8)
-    cap_t(d, "Review ledger: the last six Pending entries as examples; the rest follow the same form")
+    rev = [e for e in LOG if e["reviewer"]]
+    by = collections.Counter(e["reviewer"] for e in rev)
+    own = [e["n"] for e in rev if e["reviewer"] == e["requester"]]
+    later = [(e["n"], (__import__("datetime").date.fromisoformat(e["rdate"]) - __import__("datetime").date.fromisoformat(e["date"])).days) for e in rev]
+    later = [x for x in later if x[1] > 0]
+    H.heading(d, "3.2 Review: who, when, and what the log does not say", 2)
+    H.para(d, "The log names a reviewer and a review date for %d of %d entries (%s). Entry 005 records that the team accepted the result and also names its reviewer. "
+              "The team states that each change was read by a member on GitHub on the day it was submitted and before it was merged; the review dates in the log are those dates. %d entries carry a review date later than the entry date (%s: entry and days after), which the log does not explain. "
+              "The test suite is a separate check on behaviour (every change in this chapter passed it, Section 9); it does not record who read the code."
+           % (len(rev), len(LOG), ", ".join("%s %d" % (k, v) for k, v in by.most_common()), len(later), ", ".join("%s +%dd" % x for x in later)))
+    H.para(d, "**Two limits.** (1) **Independence:** every assisted change was requested by Luyu Chen (the log's Requested by field), and in %d entries (%s) the reviewer is also Luyu Chen, so those reviews are by the person who asked for the generation; the other %d were reviewed by a different member. "
+              "(2) **Scope and outcome:** the Human review field records who and when, with a checklist for a few entries (001, 002, 027, 028, 029, 030). It does not record what was reviewed or the outcome of each review, so a generation rejected in review would show only through the corrections listed below."
+           % (len(own), ", ".join(own), len(rev) - len(own)), size=9.5)
     H.heading(d, "3.3 Gaps in the log", 2)
     H.para(d, "Read from the git history (2026-09-09 to 2026-12-01) against the log:")
     for a, b in D.LOG_GAPS:
@@ -196,7 +198,7 @@ def sec_provenance(d):
     H.heading(d, "3.4 Generations that were wrong, and where they clustered", 2)
     H.table(d, ["Entry", "What was wrong", "Found by"], [list(r) for r in D.CORRECTED], [0.6, 4.4, 2.1], size=8)
     cap_t(d, "Generated output found wrong or incomplete (read from each entry's own text)")
-    H.para(d, "Three different things must not be confused. (a) **Generations rejected in a human review:** none is recorded as such, because most reviews were not recorded; this is a gap, not a zero. (b) **Generations found wrong after the fact** (the table above, 8 entries). (c) **Model answers the runtime guardrail rejected** (21 of 40 in Section 6.2): these concern the product's language model, not the assistant that wrote the code. "
+    H.para(d, "Three different things must not be confused. (a) **Generations rejected in a human review:** the review field records who and when, not an outcome, so no rejection is recorded as such; this is a gap, not a zero. (b) **Generations found wrong after the fact** (the table above, 8 entries). (c) **Model answers the runtime guardrail rejected** (21 of 40 in Section 6.2): these concern the product's language model, not the assistant that wrote the code. "
               "Eight entries of %d record a wrong or incomplete generation. They cluster in two places. **First, the interfaces between a generated component and something outside it:** entry 023 (a header that every real route rejected), 025 and 016 (the model-import step), 029 (a guardrail that passed reversed comparisons) and this chapter's eight defects (Section 7), three of which (D-1, D-2, D-3) sit at an interface that no mocked test could exercise. "
               "**Second, wherever the check was a mock:** the 406 header, the keep-alive and the model's first call all passed their mocked tests and failed against the real thing. "
               "The assistant's code is least reliable at the boundary and least visible to tests that stand in for the other side. This is why Section 5 integrates the least-trusted interface first and with the real system." % len(LOG))
@@ -353,7 +355,7 @@ def sec_defects(d):
         "**Treat every pinned external host as a risk with an owner.** TR.11 named the host change and ADR 0003 recorded the announcement; nobody was assigned to watch it, so it was found by running the product on the day it broke. A weekly check of the one live call would have cost a minute.",
         "**State volume and reproducibility as requirements in Chapter 3.** Three of eight defects exist because no requirement named them (a pinned build, a bus feed on CI, how many at once).",
         "**Run the real thing at the first thread, not the last.** The three most valuable findings (D-1, D-3, D-8) were invisible to mocked tests. Mocks stay for speed; one integration run per week should use the real services.",
-        "**Name a reviewer in the log at the time of the generation.** The honest gap of Section 3 would have been closed by one line each time.",
+        "**Record the scope and outcome of each review, and use a reviewer other than the requester.** The log names a reviewer for every entry; it does not say what was checked or whether anything was sent back, and many reviews are by the person who asked for the generation.",
     ]:
         H.bullet(d, t)
 
@@ -439,7 +441,7 @@ def sec_criteria(d):
     rows = [
         ["Project report", "Single report in the manual's form. **Partly:** the contribution table is a draft.", "1"],
         ["Consolidated implementation traceability", "Table and reverse index exist. **Not complete:** %d requirements have no module or test, 2 have no verification, c2/demo_data.py traces to no requirement, system requirements are listed but not tabulated separately." % nomod, "2"],
-        ["Implementation provenance", "Log in chapter order, gaps, corrections, assumptions. **Not met:** reviewers are named for 2 of %d entries; the review ledger is empty; no review rejection is recorded." % len(LOG), "3"],
+        ["Implementation provenance", "Log of %d entries in chapter order with a named reviewer and date on every entry; gaps, corrections and assumptions stated. **Limits:** %d reviews are by the requester; scope and outcome of each review are not recorded; the commits with no entry (Section 3.3) remain." % (len(LOG), sum(1 for e in LOG if e["reviewer"] and e["reviewer"] == e["requester"])), "3"],
         ["Acquisition and supply", "Source, version, reason, terms for %d elements. **Partly:** routing terms, TCAT terms and the OpenStreetMap policy are unverified; no named verifier." % len(D.ACQUISITIONS), "4"],
         ["Integration strategy and action diagram", "Strategy justified; sequence tabled; model 11.6 imported with the action and IDEF0 diagrams. Imported by the team: action, IDEF0 and context views in Section 5.3. **Open:** re-run Intelligence on the final import and add its screenshot; the sequence view is not usable.", "5"],
         ["Interface verification record", "Nine interfaces, all four basic confirmations and the model-output check recorded; %d rest on inspection and tests; contract and I-squared references are by entity, not by matrix cell." % insp, "6"],
@@ -453,7 +455,7 @@ def sec_criteria(d):
     for t_ in [
         "**Innoslate.** Re-run Intelligence on the final import and save its screenshot as docs/ch13/innoslate/intelligence_11_6.png; deal with warnings on the new entities if any remain; spot-check a few more divergence annotations.",
         "**Interface evidence.** Turn the %d inspection-based confirmations into measured or test-cited evidence where possible; give each interface its I-squared cell and contract version." % insp,
-        "**Reviewers.** Each team member reviews the generations assigned to them and fills the review ledger as a retrospective review with the real date; update Section 3 afterwards.",
+        "**Reviews.** Where possible, add the scope and outcome of each review to the log, have the requester's own entries re-read by a second member, and add entries for the commits Section 3.3 lists.",
         "**Traceability gaps.** Implement 2.2.1, 2.2.3, 2.5.2 (and decide 2.2.4, 2.3.1, 2.3.3, 2.3.4) or obtain a documented scope change from the sponsor; run an accessibility check for 2.1.9 and 2.5.3; run the acceptance measures behind the daggers.",
         "**Fresh clone on another machine.** Push the branch, clone it from GitHub on a machine without this setup and follow Section 9; the one done so far used this machine.",
         "**Supply terms.** A named team member reads and records the HeiGIT, TCAT and OpenStreetMap terms; rotate the routing key (part of it appeared in a tool output during this work).",

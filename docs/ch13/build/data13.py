@@ -250,6 +250,9 @@ TEAM = [
 
 
 # ------------------------------------------------------------------------------------------------ prompt log analysis
+FULL = {"Luyu": "Luyu Chen", "Mingjie": "Mingjie Fang", "Karen": "Karen Li", "Yinping": "Yinping Yin", "Yiyang": "Yiyang Zou"}
+
+
 def parse_log():
     text = open(os.path.join(ROOT, "docs", "prompt-log.md"), encoding="utf-8").read()
     out = []
@@ -259,7 +262,11 @@ def parse_log():
             continue
         review = re.search(r"\| Human review \| (.*?) \|\n", block, re.S)
         review = review.group(1) if review else ""
-        out.append({"n": m.group(1), "date": m.group(2), "title": m.group(3).strip(), "review": review})
+        who = re.search(r"Reviewer(?: name)?(?: and date)?: (\w+), (\d{4}-\d\d-\d\d)", review)
+        req = re.search(r"\| Requested by(?: / branch)? \| ([^|/]*?)\s*(?:/|\|)", block)
+        out.append({"n": m.group(1), "date": m.group(2), "title": m.group(3).strip(), "review": review,
+                    "reviewer": FULL.get(who.group(1), who.group(1)) if who else "", "rdate": who.group(2) if who else "",
+                    "requester": re.sub(r"\s*\(.*\)", "", req.group(1)).strip() if req else ""})
     return out
 
 
@@ -270,12 +277,7 @@ for _n in range(8, 26):
 CHAPTER.update({"026": "8, 9", "027": "8, 9", "028": "10", "029": "11, 12", "030": "13"})
 
 # reviewers a human named in the log, read from the Human review field (not from memory)
-NAMED_REVIEWERS = {
-    "027": "Yinping Yin (factor values and conversion, 2026-11-09)",
-    "028": "Luyu Chen (contribution table, 2026-11-16)",
-    "005": "the team (proposed values accepted; no individual named)",
-    "029": "the team (ratings and contribution table, 2026-11-22; no individual named)",
-}
+NAMED_REVIEWERS = {e["n"]: "%s, %s" % (e["reviewer"], e["rdate"]) for e in parse_log() if e["reviewer"]}
 
 # entries whose generated output was found wrong or incomplete after the fact, read from each entry's own text, and who or what found it
 CORRECTED = [
@@ -295,7 +297,7 @@ LOG_GAPS = [
     ("2026-10-06", "Four commits add a click-through demo deck (language switch, pixel font, short mode); no entry exists. Whether an assistant wrote it is not recorded."),
     ("2026-10-28 to 2026-10-29", "Five commits for the rebuilt home page, SVG badges, phone layout and avatars, and a dark-mode fix have no entry (branches feat/badge-svg-icons, feat/phone-polish-avatars)."),
     ("2026-12-01", "The Milestone Check 2 materials and the product presentation were committed with no entry."),
-    ("Review column", "In %d of %d entries the human review is still 'Pending' with a blank reviewer, entry 030 included." % (sum(1 for e in parse_log() if "Pending" in e["review"] and e["n"] not in NAMED_REVIEWERS), len(parse_log()))),
+    ("Review column", "Every entry names a reviewer and a date. The log records who and when, not the scope or the outcome of each review."),
 ]
 ASSUMPTIONS = [
     # (entry, assumption, disposition)  P = promoted into a requirement, R = remained an assumption, S = superseded
