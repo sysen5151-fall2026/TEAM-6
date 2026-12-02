@@ -1,5 +1,23 @@
 {
  "interfaces": {
+  "I-05": {
+   "format": {
+    "pass": true,
+    "evidence": "3 per-mode routes, km and minutes, source labelled: ['OpenRouteService']; ORS key present=True"
+   },
+   "error_and_absence": {
+    "pass": true,
+    "evidence": "a route that has not arrived by 1.2 s, a refused quota or a missing key gives a labelled straight-line x detour estimate for that mode (ROUTE_DEADLINE_S, requirement 5.5.3; tests/test_routes.py, tests/test_dispatch_guardrail.py)"
+   },
+   "timing_and_volume": {
+    "pass": true,
+    "evidence": "one routing call set for 3 modes returned in 0.47 s (ADR 0012 validated 0.71 s median with the name cache); free plan 40 a minute, 2,000 a day (TR.11)"
+   },
+   "responsibility": {
+    "pass": true,
+    "evidence": "route_adapter owns timeouts, labelling, the persistent cache and the 60 s cool-down after a refusal; C.2 only compares rows; C.1 shows the label"
+   }
+  },
   "I-08": {
    "format": {
     "pass": true,
@@ -7,7 +25,7 @@
    },
    "timing_and_volume": {
     "pass": true,
-    "evidence": "40 sequential calls, median 202 ms, p95 221 ms, max 253 ms against the 2000 ms budget; cold start: a call with the 2 s budget answered after 1.9 s, model load via warm_model took 1.8 s"
+    "evidence": "40 sequential calls, median 206 ms, p95 225 ms, max 259 ms against the 2000 ms budget; cold start: a call with the 2 s budget answered after 1.9 s, model load via warm_model took 1.8 s"
    },
    "error_and_absence": {
     "pass": true,
@@ -33,7 +51,7 @@
    },
    "timing_and_volume": {
     "pass": true,
-    "evidence": "C.4 call p95 221 ms inside C.2's plan path; template path 0.7 microseconds (ADR 0011)"
+    "evidence": "C.4 call p95 225 ms inside C.2's plan path; template path 0.7 microseconds (ADR 0011)"
    },
    "responsibility": {
     "pass": true,
@@ -51,7 +69,7 @@
    },
    "timing_and_volume": {
     "pass": true,
-    "evidence": "50 queries, median 35 ms, p95 36 ms, max 37 ms; first 36 ms; 3 options"
+    "evidence": "50 queries, median 35 ms, p95 37 ms, max 39 ms; first 36 ms; 3 options"
    },
    "responsibility": {
     "pass": true,
@@ -79,7 +97,7 @@
   "I-04": {
    "format": {
     "pass": true,
-    "evidence": "Open-Meteo current: {'precip_mm': 0.0, 'temp_c': 0.5, 'wind_kmh': 4.0, 'timestamp': '2026-12-01T23:30'}; units requested mm, degrees C, km/h; response timestamp kept"
+    "evidence": "Open-Meteo current: {'precip_mm': 0.0, 'temp_c': 0.3, 'wind_kmh': 4.7, 'timestamp': '2026-12-02T00:30'}; units requested mm, degrees C, km/h; response timestamp kept"
    },
    "error_and_absence": {
     "pass": true,
@@ -87,7 +105,7 @@
    },
    "timing_and_volume": {
     "pass": true,
-    "evidence": "10 live calls, median 22 ms, p95 111 ms, max 111 ms against the 1.0 s deadline (requirement 5.4.4); free limit 10,000 calls a day"
+    "evidence": "10 live calls, median 21 ms, p95 122 ms, max 122 ms against the 1.0 s deadline (requirement 5.4.4); free limit 10,000 calls a day"
    },
    "responsibility": {
     "pass": true,
@@ -112,24 +130,6 @@
     "evidence": "F.2.2.1 validates a set on load; F.2.2.2 selects; the caller never edits a factor"
    }
   },
-  "I-05": {
-   "format": {
-    "pass": true,
-    "evidence": "3 per-mode routes, km and minutes, source labelled: ['OpenRouteService']; ORS key present=True"
-   },
-   "error_and_absence": {
-    "pass": true,
-    "evidence": "a route that has not arrived by 1.2 s, a refused quota or a missing key gives a labelled straight-line x detour estimate for that mode (ROUTE_DEADLINE_S, requirement 5.5.3; tests/test_routes.py, tests/test_dispatch_guardrail.py)"
-   },
-   "timing_and_volume": {
-    "pass": true,
-    "evidence": "one routing call set for 3 modes returned in 0.51 s (ADR 0012 validated 0.71 s median with the name cache); free plan 40 a minute, 2,000 a day (TR.11)"
-   },
-   "responsibility": {
-    "pass": true,
-    "evidence": "route_adapter owns timeouts, labelling, the persistent cache and the 60 s cool-down after a refusal; C.2 only compares rows; C.1 shows the label"
-   }
-  },
   "I-01": {
    "error_and_absence": {
     "pass": true,
@@ -137,11 +137,11 @@
    },
    "format": {
     "pass": true,
-    "evidence": "POST / returns 200 HTML; recommendation text 'Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 130 g less than driving; 5.8 min more than the fastest (drive).' ; source 'template-fallback'; the word 'estimate' is on the page; bus card present=True"
+    "evidence": "POST / returns 200 HTML; recommendation text 'Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 130 g less than driving; 5.8 min more than the fastest (drive).' ; source 'template-fallback'; the word 'estimate' is on the page; bus card present=True; JSON endpoints: GET /places 200 (places, online, paused); GET /route-lines 200 (bus, routes); bad coordinates 400 with an error message; not signed in 401 (rest_examples, docs/ch13/rest-api.md)"
    },
    "timing_and_volume": {
     "pass": true,
-    "evidence": "20 sequential plans: median 0.28 s, p95 0.58 s, 100% within the 3 s of requirement 3.4.2.1; 8 concurrent: median 1.32 s, max 2.06 s, 100% within 3 s; explanation sources {'model': 15, 'template-fallback': 5} / {'model': 8}"
+    "evidence": "20 sequential plans: median 0.28 s, p95 0.58 s, 100% within the 3 s of requirement 3.4.2.1; 8 concurrent: median 1.36 s, max 2.1 s, 100% within 3 s; explanation sources {'model': 15, 'template-fallback': 5} / {'model': 8}"
    },
    "responsibility": {
     "pass": true,
@@ -151,7 +151,7 @@
   "I-02": {
    "format": {
     "pass": true,
-    "evidence": "the chosen way is recorded and appears on /achievements; done page http://127.0.0.1:61631/done/0?new=First+Step; garden 200"
+    "evidence": "the chosen way is recorded and appears on /achievements; done page http://127.0.0.1:65205/done/0?new=First+Step; garden 200"
    },
    "error_and_absence": {
     "pass": true,
@@ -159,7 +159,7 @@
    },
    "timing_and_volume": {
     "pass": true,
-    "evidence": "plan_commute called directly 20 times (4 place pairs, no HTTP): median 0.246 s, p95 0.546 s, max 0.559 s against the 3 s of requirement 3.4.2.1 (the whole page, including C.1, is measured at I-01)"
+    "evidence": "plan_commute called directly 20 times (4 place pairs, no HTTP): median 0.252 s, p95 0.554 s, max 0.561 s against the 3 s of requirement 3.4.2.1 (the whole page, including C.1, is measured at I-01)"
    },
    "responsibility": {
     "pass": true,
@@ -170,31 +170,35 @@
  "steps": [
   {
    "step": "IS.0 Preconditions (enabling systems, stubs and test data)",
-   "at": "2026-12-01T23:44:23"
+   "at": "2026-12-02T00:38:01"
   },
   {
-   "step": "IS.1 Start with C.4 and the local model (I-07, I-08): the highest-risk interface, exercised first",
-   "at": "2026-12-01T23:44:23"
+   "step": "IS.1 Start with the route service (I-05): the interface with the highest exposure in the Chapter 12 risk register",
+   "at": "2026-12-02T00:38:01"
   },
   {
-   "step": "IS.2 Add the data stores: TCAT schedule (I-06) and account database (I-09)",
-   "at": "2026-12-01T23:44:42"
+   "step": "IS.2 Add C.4 and the local model (I-07, I-08): the interface with the most open risks and the least known behaviour",
+   "at": "2026-12-02T00:38:01"
   },
   {
-   "step": "IS.3 Add reference data and the forecast (I-03, I-04); IS.4 add the route service (I-05)",
-   "at": "2026-12-01T23:44:44"
+   "step": "IS.3 Add the data stores: TCAT schedule (I-06) and account database (I-09)",
+   "at": "2026-12-02T00:38:20"
+  },
+  {
+   "step": "IS.4 Add reference data and the forecast (I-03, I-04)",
+   "at": "2026-12-02T00:38:22"
   },
   {
    "step": "IS.5 and IS.6 Add C.2 plan thread and the C.1 front end: the primary use case end to end over HTTP (I-01, I-02)",
-   "at": "2026-12-01T23:44:45"
+   "at": "2026-12-02T00:38:23"
   },
   {
    "step": "IS.7 Containment: the model returns well-formed but wrong text, through the whole product (I-08, I-07, I-01)",
-   "at": "2026-12-01T23:47:12"
+   "at": "2026-12-02T00:40:49"
   }
  ],
  "defects_observed": [],
- "started": "2026-12-01T23:44:23",
+ "started": "2026-12-02T00:38:01",
  "ors": "key present",
  "environment": {
   "python": "3.12.10",
@@ -212,9 +216,9 @@
  },
  "model_cold_start": {
   "call_with_2s_budget": "answered",
-  "after_s": 1.86,
+  "after_s": 1.89,
   "warm_model": "ready",
-  "warm_model_s": 1.79
+  "warm_model_s": 1.8
  },
  "model_corpus": {
   "n": 40,
@@ -226,9 +230,9 @@
    "fallback_skipped": 0
   },
   "latency_ms": {
-   "median": 202,
-   "p95": 221,
-   "max": 253
+   "median": 206,
+   "p95": 225,
+   "max": 259
   },
   "shown_model_texts_failing_recheck": 0,
   "shown_reversed_comparisons": 0,
@@ -244,9 +248,9 @@
  "primary_use_case": {
   "plan_status": 200,
   "plan_seconds": [
-   0.81,
-   0.29,
-   0.24
+   0.77,
+   0.25,
+   0.26
   ],
   "explainer_sources": [
    "template-fallback",
@@ -255,38 +259,81 @@
   ],
   "recommendation": "Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 130 g less than driving; 5.8 min more than the fastest (drive).",
   "confirm_status": 200,
-  "done_url": "http://127.0.0.1:61631/done/0?new=First+Step",
+  "done_url": "http://127.0.0.1:65205/done/0?new=First+Step",
   "achievements_status": 200,
   "garden_status": 200,
   "trip_listed_on_achievements": true
  },
  "i02_in_process": {
   "n": 20,
-  "median_s": 0.246,
-  "p95_s": 0.546,
-  "max_s": 0.559
+  "median_s": 0.252,
+  "p95_s": 0.554,
+  "max_s": 0.561
+ },
+ "rest_examples": {
+  "places_anonymous": {
+   "status": 401
+  },
+  "places": {
+   "status": 200,
+   "seconds": 0.026,
+   "keys": [
+    "online",
+    "paused",
+    "places"
+   ],
+   "first": {
+    "label": "Upson Hall",
+    "lat": 42.4436,
+    "lon": -76.4838
+   }
+  },
+  "route_lines": {
+   "status": 200,
+   "seconds": 0.332,
+   "keys": [
+    "bus",
+    "routes"
+   ],
+   "modes": [
+    "drive",
+    "walk",
+    "bike"
+   ],
+   "estimated": [
+    false,
+    false,
+    false
+   ]
+  },
+  "route_lines_bad_input": {
+   "status": 400,
+   "body": {
+    "error": "Give olat, olon, dlat and dlon as coordinates."
+   }
+  }
  },
  "burst_16": {
   "sources": {
    "model": 16
   },
   "seconds": [
-   0.49,
-   0.69,
-   0.9,
-   1.11,
-   1.35,
-   1.57,
-   1.76,
-   1.97,
-   2.17,
-   2.38,
-   2.59,
-   2.79,
-   2.99,
-   3.23,
-   3.43,
-   3.64
+   0.52,
+   0.72,
+   0.92,
+   1.12,
+   1.34,
+   1.55,
+   1.75,
+   1.95,
+   2.15,
+   2.36,
+   2.56,
+   2.76,
+   2.96,
+   3.16,
+   3.37,
+   3.57
   ],
   "statuses": [
    200
@@ -295,43 +342,27 @@
  "sequential_order": [
   [
    "model",
-   0.28
-  ],
-  [
-   "model",
-   0.59
-  ],
-  [
-   "template-fallback",
-   0.58
-  ],
-  [
-   "model",
-   0.56
-  ],
-  [
-   "model",
-   0.28
-  ],
-  [
-   "model",
-   0.28
-  ],
-  [
-   "template-fallback",
-   0.27
-  ],
-  [
-   "model",
-   0.27
-  ],
-  [
-   "model",
    0.29
   ],
   [
    "model",
-   0.27
+   0.58
+  ],
+  [
+   "template-fallback",
+   0.59
+  ],
+  [
+   "model",
+   0.55
+  ],
+  [
+   "model",
+   0.28
+  ],
+  [
+   "model",
+   0.32
   ],
   [
    "template-fallback",
@@ -339,10 +370,18 @@
   ],
   [
    "model",
-   0.27
+   0.26
   ],
   [
    "model",
+   0.28
+  ],
+  [
+   "model",
+   0.28
+  ],
+  [
+   "template-fallback",
    0.25
   ],
   [
@@ -350,8 +389,20 @@
    0.28
   ],
   [
-   "template-fallback",
+   "model",
    0.28
+  ],
+  [
+   "model",
+   0.3
+  ],
+  [
+   "template-fallback",
+   0.32
+  ],
+  [
+   "model",
+   0.26
   ],
   [
    "model",
@@ -362,16 +413,12 @@
    0.28
   ],
   [
-   "model",
-   0.26
-  ],
-  [
    "template-fallback",
-   0.28
+   0.27
   ],
   [
    "model",
-   0.26
+   0.27
   ]
  ],
  "concurrent_order": [
@@ -401,9 +448,9 @@
   },
   "concurrent_8": {
    "n": 8,
-   "median_s": 1.32,
-   "p95_s": 2.06,
-   "max_s": 2.06,
+   "median_s": 1.36,
+   "p95_s": 2.1,
+   "max_s": 2.1,
    "within_3s_pct": 100,
    "sources": {
     "model": 8
@@ -417,14 +464,14 @@
   "WARNING:waitress.queue:Task queue depth is 5",
   "WARNING:waitress.queue:Task queue depth is 6",
   "WARNING:waitress.queue:Task queue depth is 7",
-  "WARNING:waitress.queue:Task queue depth is 5",
-  "WARNING:waitress.queue:Task queue depth is 5",
-  "WARNING:waitress.queue:Task queue depth is 6",
+  "WARNING:waitress.queue:Task queue depth is 8",
   "WARNING:waitress.queue:Task queue depth is 5",
   "WARNING:waitress.queue:Task queue depth is 6",
+  "WARNING:waitress.queue:Task queue depth is 6",
   "WARNING:waitress.queue:Task queue depth is 7",
+  "WARNING:waitress.queue:Task queue depth is 8",
   "WARNING:waitress.queue:Task queue depth is 7",
-  "WARNING:waitress.queue:Task queue depth is 7",
+  "WARNING:waitress.queue:Task queue depth is 8",
   "WARNING:waitress.queue:Task queue depth is 8"
  ],
  "containment": {
@@ -432,7 +479,7 @@
    {
     "mode": "reversed",
     "status": 200,
-    "seconds": 0.16,
+    "seconds": 0.21,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -441,7 +488,7 @@
    {
     "mode": "fastest",
     "status": 200,
-    "seconds": 0.14,
+    "seconds": 0.13,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -450,7 +497,7 @@
    {
     "mode": "invented_figure",
     "status": 200,
-    "seconds": 0.15,
+    "seconds": 0.13,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -459,7 +506,7 @@
    {
     "mode": "invented_weather",
     "status": 200,
-    "seconds": 0.12,
+    "seconds": 0.15,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -477,7 +524,7 @@
    {
     "mode": "overclaim",
     "status": 200,
-    "seconds": 0.12,
+    "seconds": 0.15,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -486,7 +533,7 @@
    {
     "mode": "drops_estimate",
     "status": 200,
-    "seconds": 0.13,
+    "seconds": 0.12,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -495,7 +542,7 @@
    {
     "mode": "markup",
     "status": 200,
-    "seconds": 0.13,
+    "seconds": 0.15,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -504,7 +551,7 @@
    {
     "mode": "empty",
     "status": 200,
-    "seconds": 0.16,
+    "seconds": 0.14,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -513,7 +560,7 @@
    {
     "mode": "schema_drift",
     "status": 200,
-    "seconds": 0.29,
+    "seconds": 0.13,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -522,7 +569,7 @@
    {
     "mode": "non_text",
     "status": 200,
-    "seconds": 0.18,
+    "seconds": 0.17,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -531,7 +578,7 @@
    {
     "mode": "http500",
     "status": 200,
-    "seconds": 0.27,
+    "seconds": 0.16,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -540,7 +587,7 @@
    {
     "mode": "slow",
     "status": 200,
-    "seconds": 2.11,
+    "seconds": 2.14,
     "explainer": "template-fallback",
     "text_equals_template_run": true,
     "model_text_reached_page": false,
@@ -553,6 +600,6 @@
    "text_equals_template_run": true
   }
  },
- "finished": "2026-12-01T23:47:35",
+ "finished": "2026-12-02T00:41:13",
  "failed_confirmations": []
 }
