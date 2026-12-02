@@ -382,7 +382,7 @@ def sec_dr(d):
 def sec_build(d):
     H.heading(d, "9. Runnable build and demonstration script", 1)
     H.para(d, "The integrated build joins a data source (Open-Meteo, OpenRouteService, the TCAT feed, an account database), the language model (Ollama with qwen2.5:1.5b), the application programming interface (the HTTP routes of the Flask application, contract contracts/api-v1.yaml) and the front end (the pages in the browser) into one product started by one command. "
-              "It was verified on a **clean copy, not a fresh clone**: the tracked and untracked files of the working tree were copied to an empty folder (the work is not committed, so a clone could not contain it), a new virtual environment was created on Windows 11 with Python 3.12.10, the pinned requirements were installed, the transit index was built, 494 tests were run (0 skipped) and the harness was run from that folder. A test from a fresh clone of the committed branch is still to be done (Appendix B).")
+              "It was verified twice. First on a clean copy of the working tree before the commit (494 tests, 0 skipped). Then on a **fresh clone of the committed branch docs/ch13-integration (commit 7987cce)** into an empty folder on Windows 11 with Python 3.12.10: a new virtual environment, pip install -r requirements.txt (pip freeze equals the file), python -m src.update_transit (633 stops, 25 routes, feed 20260922), 494 tests passed with none skipped, an account created with src.manage create-user, the product started with ECOCOMMUTE_EXPLAINER=local and printed Explanation model warm-up: ready, and the full harness run from the clone with and without the routing key had no failed confirmation (docs/ch13/data/integration_results_fresh_clone*.json). Limits: the clone came from the local repository, not from GitHub (the branch is not pushed), on the same machine that holds Ollama and the key; a second machine has not been tried.")
     H.heading(d, "9.1 Clean-machine procedure", 2)
     steps = [
         ("Python 3.12 and Git", "python --version  (3.12.x)"),
@@ -445,7 +445,7 @@ def sec_criteria(d):
         ["Interface verification record", "Nine interfaces, all four basic confirmations and the model-output check recorded; %d rest on inspection and tests; contract and I-squared references are by entity, not by matrix cell." % insp, "6"],
         ["Defects and root cause", "%d defects, three classes, distribution, lessons. Met on content; two defects are open." % len(D.DEFECTS), "7"],
         ["Divergence decision records", "%d records, stale entities named, checked against Section 2 by the build; the DR-02 annotation on C.4 was seen in the imported model; the others were not individually checked." % len(D.DIVERGENCES), "8"],
-        ["Runnable build and demonstration script", "Pinned, clean-copy run, demonstration script, stubs listed. **Partly:** no fresh-clone test; the contract file covers only the F.2.2 operations.", "9, 10"],
+        ["Runnable build and demonstration script", "Pinned, clean-copy run, demonstration script, stubs listed. **Partly:** fresh-clone test done on one machine from a local clone; the contract file covers only the F.2.2 operations.", "9, 10"],
     ]
     H.table(d, ["Criterion", "State", "Section"], rows, [1.8, 4.6, 0.7], size=8)
     cap_t(d, "Assessment criteria cross-check, with what is still open")
@@ -455,7 +455,7 @@ def sec_criteria(d):
         "**Interface evidence.** Turn the %d inspection-based confirmations into measured or test-cited evidence where possible; give each interface its I-squared cell and contract version." % insp,
         "**Reviewers.** Each team member reviews the generations assigned to them and fills the review ledger as a retrospective review with the real date; update Section 3 afterwards.",
         "**Traceability gaps.** Implement 2.2.1, 2.2.3, 2.5.2 (and decide 2.2.4, 2.3.1, 2.3.3, 2.3.4) or obtain a documented scope change from the sponsor; run an accessibility check for 2.1.9 and 2.5.3; run the acceptance measures behind the daggers.",
-        "**Fresh clone.** Commit, clone the branch into an empty folder on another machine and follow Section 9 exactly.",
+        "**Fresh clone on another machine.** Push the branch, clone it from GitHub on a machine without this setup and follow Section 9; the one done so far used this machine.",
         "**Supply terms.** A named team member reads and records the HeiGIT, TCAT and OpenStreetMap terms; rotate the routing key (part of it appeared in a tool output during this work).",
         "**Contribution table.** Members confirm or change their rows.",
         "**Open defects.** D-7 (bus tests on CI) and D-8 (sixteen simultaneous plans) need a decision.",
