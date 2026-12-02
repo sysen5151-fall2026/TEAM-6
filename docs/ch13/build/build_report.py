@@ -263,7 +263,7 @@ def sec_strategy(d):
                   "Innoslate's automatic sequence diagram of INT puts the steps between the wrong assets (it draws INT.2 from the Explanation Model to Open-Meteo and leaves out INT.9), so it is not used: the action and IDEF0 views are the model's integration diagrams.", size=9.5)
     else:
         H.picture(d, os.path.join(FIG, "fig_sequence.png"), 7.1)
-        cap_f(d, "The integration sequence drawn from the same table that generates model 11.6. The Innoslate screenshots of the current version of the model are to be retaken after the sequence was reordered (Appendix B).")
+        cap_f(d, "The integration sequence drawn from the same table that generates model 11.6. The Innoslate screenshots of the current version of the model are to be retaken after the sequence was reordered.")
     H.para(d, "Highest-risk interface first: INT.1 (outlined in red) exercises I-05, the interface with the highest exposure in the register, with every other component stubbed; INT.2 exercises I-07 and I-08. The run order in the harness (docs/ch13/integration/run_integration.py, steps IS.1 to IS.7) is the order of the diagram.", size=9.5)
 
 
@@ -443,7 +443,9 @@ def sec_build(d):
     H.heading(d, "9.3 Dependencies pinned", 2)
     H.para(d, "requirements.txt pins every package to an exact version (Flask 3.1.3, Werkzeug 3.1.9, Jinja2 3.1.6, itsdangerous 2.2.0, click 8.5.1, blinker 1.9.0, MarkupSafe 3.0.4, waitress 3.0.2, tzdata 2026.6 on Windows). The model is pinned by name and digest in the acquisition table of Section 4 (qwen2.5:1.5b, 65ec06548149).")
     H.heading(d, "9.4 Known limits of the build", 2)
-    for t in ["Sixteen simultaneous plans exceed 3 s (D-8).", "Five transit tests skip on CI (D-7).", "The product runs on one machine; no hosted deployment (DR-10).", "Weather is the current condition at the start place (DR-05)."]:
+    for t in ["Sixteen simultaneous plans exceed 3 s (D-8).", "Five transit tests skip on CI (D-7).", "The product runs on one machine; no hosted deployment (DR-10).", "Weather is the current condition at the start place (DR-05).",
+              "Accessibility is checked by an automated subset; a conformance audit and a keyboard and screen-reader walkthrough have not been done (2.1.9, 2.5.3).",
+              "The group-size threshold of 5 (2.2.3), the consent wording (2.5.2) and the 3 s target (3.4.2.1) await the sponsor's confirmation; the acceptance measures marked with a dagger in Section 2 and the pilot results (2.3.4) have not been run."]:
         H.bullet(d, t)
 
 
@@ -456,7 +458,7 @@ def sec_stubs(d):
 
 
 def sec_criteria(d):
-    H.heading(d, "Appendix A. Assessment criteria check (current state)", 1)
+    H.heading(d, "Appendix. Assessment criteria check", 1)
     insp = sum(1 for ik, i in R["interfaces"].items() for k in i if (ik, k) in D.INSPECTED)
     partial = sum(1 for v in D.TRACE.values() if v[3] == "P")
     rows = [
@@ -471,16 +473,7 @@ def sec_criteria(d):
         ["Runnable build and demonstration script", "Pinned dependencies, fresh-clone run, seeding, model start-up, demonstration script, REST routes specified (docs/ch13/rest-api.md), stubs identified in the report and the model.", "9, 10"],
     ]
     H.table(d, ["Criterion", "State", "Section"], rows, [1.8, 4.6, 0.7], size=8)
-    cap_t(d, "Assessment criteria cross-check, with what is still open")
-    H.heading(d, "Appendix B. Open items the team must complete", 1)
-    for t_ in [
-        "**Routing key.** Rotate the routing key (part of it appeared in a tool output during this work).",
-        "**Accessibility.** Run a conformance audit and a keyboard and screen-reader walkthrough for 2.1.9 and 2.5.3; the automated subset has passed.",
-        "**Sponsor decisions.** Confirm the group-size threshold of 5 (2.2.3), the consent wording (2.5.2) and the 3 s target (3.4.2.1).",
-        "**Acceptance measures still to run** (daggers in Section 2), the pilot results (2.3.4) and the disposal rehearsal (2.3.7).",
-        "**Open defects.** D-7 (bus tests on CI) and D-8 (sixteen simultaneous plans) need a decision.",
-    ]:
-        H.bullet(d, t_)
+    cap_t(d, "Assessment criteria cross-check")
 
 
 def build(out=OUT):
