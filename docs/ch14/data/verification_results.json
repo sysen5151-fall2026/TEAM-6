@@ -1,0 +1,6600 @@
+{
+ "activities": {
+  "TC.1": {
+   "summary": "6.3: 100/100 cases, hand cases [True, True, True]; 6.8: 6/6 modes",
+   "vr_6_3": {
+    "n": 100,
+    "pass_n": 100,
+    "failures": [],
+    "hand_cases": [
+     {
+      "mode": "drive",
+      "km": 10,
+      "product_g": 1855,
+      "want_g": 1855,
+      "ok": true
+     },
+     {
+      "mode": "bus",
+      "km": 10,
+      "product_g": 414,
+      "want_g": 414,
+      "ok": true
+     },
+     {
+      "mode": "walk",
+      "km": 10,
+      "product_g": 0,
+      "want_g": 0,
+      "ok": true
+     }
+    ],
+    "max_abs_diff_g": 0.49099999999998545
+   },
+   "vr_6_8": {
+    "n": 6,
+    "pass_n": 6,
+    "modes": [
+     {
+      "mode": "drive",
+      "g_per_km": 185.523,
+      "source": "EPA GHG Emission Factors Hub, 15 Jan 2025, Table 10 (passenger car per vehicle-mile, bus per passenger-mile)",
+      "version": "epa-hub-2025-01",
+      "published": true,
+      "ok": true
+     },
+     {
+      "mode": "bus",
+      "g_per_km": 41.403,
+      "source": "EPA GHG Emission Factors Hub, 15 Jan 2025, Table 10 (passenger car per vehicle-mile, bus per passenger-mile)",
+      "version": "epa-hub-2025-01",
+      "published": true,
+      "ok": true
+     },
+     {
+      "mode": "walk",
+      "g_per_km": 0.0,
+      "source": "EPA GHG Emission Factors Hub, 15 Jan 2025, Table 10 (passenger car per vehicle-mile, bus per passenger-mile)",
+      "version": "epa-hub-2025-01",
+      "published": true,
+      "ok": true
+     },
+     {
+      "mode": "bike",
+      "g_per_km": 0.0,
+      "source": "EPA GHG Emission Factors Hub, 15 Jan 2025, Table 10 (passenger car per vehicle-mile, bus per passenger-mile)",
+      "version": "epa-hub-2025-01",
+      "published": true,
+      "ok": true
+     },
+     {
+      "mode": "scooter",
+      "g_per_km": 20.0,
+      "source": "PLACEHOLDER - not a reviewed factor",
+      "version": "stub-0",
+      "published": false,
+      "ok": true
+     },
+     {
+      "mode": "carpool",
+      "g_per_km": 96.0,
+      "source": "PLACEHOLDER - not a reviewed factor",
+      "version": "stub-0",
+      "published": false,
+      "ok": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "mode": "drive",
+     "km": 5.43,
+     "exact": 1007.388,
+     "product_g": 1007,
+     "oracle_g": 1007,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 5.43,
+     "exact": 224.82,
+     "product_g": 225,
+     "oracle_g": 225,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 5.43,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 5.43,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 35.16,
+     "exact": 6522.975,
+     "product_g": 6523,
+     "oracle_g": 6523,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 35.16,
+     "exact": 1455.743,
+     "product_g": 1456,
+     "oracle_g": 1456,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 35.16,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 35.16,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 32.64,
+     "exact": 6055.458,
+     "product_g": 6055,
+     "oracle_g": 6055,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 32.64,
+     "exact": 1351.407,
+     "product_g": 1351,
+     "oracle_g": 1351,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 32.64,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 32.64,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 47.02,
+     "exact": 8723.273,
+     "product_g": 8723,
+     "oracle_g": 8723,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 47.02,
+     "exact": 1946.787,
+     "product_g": 1947,
+     "oracle_g": 1947,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 47.02,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 47.02,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 13.63,
+     "exact": 2528.673,
+     "product_g": 2529,
+     "oracle_g": 2529,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 13.63,
+     "exact": 564.328,
+     "product_g": 564,
+     "oracle_g": 564,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 13.63,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 13.63,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 12.86,
+     "exact": 2385.821,
+     "product_g": 2386,
+     "oracle_g": 2386,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 12.86,
+     "exact": 532.448,
+     "product_g": 532,
+     "oracle_g": 532,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 12.86,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 12.86,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 36.73,
+     "exact": 6814.245,
+     "product_g": 6814,
+     "oracle_g": 6814,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 36.73,
+     "exact": 1520.747,
+     "product_g": 1521,
+     "oracle_g": 1521,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 36.73,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 36.73,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 32.96,
+     "exact": 6114.825,
+     "product_g": 6115,
+     "oracle_g": 6115,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 32.96,
+     "exact": 1364.656,
+     "product_g": 1365,
+     "oracle_g": 1365,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 32.96,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 32.96,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 15.22,
+     "exact": 2823.654,
+     "product_g": 2824,
+     "oracle_g": 2824,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 15.22,
+     "exact": 630.16,
+     "product_g": 630,
+     "oracle_g": 630,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 15.22,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 15.22,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 34.24,
+     "exact": 6352.294,
+     "product_g": 6352,
+     "oracle_g": 6352,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 34.24,
+     "exact": 1417.652,
+     "product_g": 1418,
+     "oracle_g": 1418,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 34.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 34.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 19.89,
+     "exact": 3690.045,
+     "product_g": 3690,
+     "oracle_g": 3690,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 19.89,
+     "exact": 823.513,
+     "product_g": 824,
+     "oracle_g": 824,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 19.89,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 19.89,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 38.9,
+     "exact": 7216.83,
+     "product_g": 7217,
+     "oracle_g": 7217,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 38.9,
+     "exact": 1610.592,
+     "product_g": 1611,
+     "oracle_g": 1611,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 38.9,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 38.9,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 6.01,
+     "exact": 1114.991,
+     "product_g": 1115,
+     "oracle_g": 1115,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 6.01,
+     "exact": 248.834,
+     "product_g": 249,
+     "oracle_g": 249,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 6.01,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 6.01,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 11.24,
+     "exact": 2085.274,
+     "product_g": 2085,
+     "oracle_g": 2085,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 11.24,
+     "exact": 465.374,
+     "product_g": 465,
+     "oracle_g": 465,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 11.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 11.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 45.08,
+     "exact": 8363.359,
+     "product_g": 8363,
+     "oracle_g": 8363,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 45.08,
+     "exact": 1866.465,
+     "product_g": 1866,
+     "oracle_g": 1866,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 45.08,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 45.08,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 17.97,
+     "exact": 3333.841,
+     "product_g": 3334,
+     "oracle_g": 3334,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 17.97,
+     "exact": 744.019,
+     "product_g": 744,
+     "oracle_g": 744,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 17.97,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 17.97,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 13.09,
+     "exact": 2428.491,
+     "product_g": 2428,
+     "oracle_g": 2428,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 13.09,
+     "exact": 541.97,
+     "product_g": 542,
+     "oracle_g": 542,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 13.09,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 13.09,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 40.23,
+     "exact": 7463.575,
+     "product_g": 7464,
+     "oracle_g": 7464,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 40.23,
+     "exact": 1665.658,
+     "product_g": 1666,
+     "oracle_g": 1666,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 40.23,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 40.23,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 31.62,
+     "exact": 5866.225,
+     "product_g": 5866,
+     "oracle_g": 5866,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 31.62,
+     "exact": 1309.175,
+     "product_g": 1309,
+     "oracle_g": 1309,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 31.62,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 31.62,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 7.57,
+     "exact": 1404.406,
+     "product_g": 1404,
+     "oracle_g": 1404,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 7.57,
+     "exact": 313.424,
+     "product_g": 313,
+     "oracle_g": 313,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 7.57,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 7.57,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 27.61,
+     "exact": 5122.279,
+     "product_g": 5122,
+     "oracle_g": 5122,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 27.61,
+     "exact": 1143.148,
+     "product_g": 1143,
+     "oracle_g": 1143,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 27.61,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 27.61,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 33.23,
+     "exact": 6164.916,
+     "product_g": 6165,
+     "oracle_g": 6165,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 33.23,
+     "exact": 1375.835,
+     "product_g": 1376,
+     "oracle_g": 1376,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 33.23,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 33.23,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 8.33,
+     "exact": 1545.403,
+     "product_g": 1545,
+     "oracle_g": 1545,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 8.33,
+     "exact": 344.89,
+     "product_g": 345,
+     "oracle_g": 345,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 8.33,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 8.33,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 32.62,
+     "exact": 6051.748,
+     "product_g": 6052,
+     "oracle_g": 6052,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 32.62,
+     "exact": 1350.579,
+     "product_g": 1351,
+     "oracle_g": 1351,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 32.62,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 32.62,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 6.24,
+     "exact": 1157.661,
+     "product_g": 1158,
+     "oracle_g": 1158,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 6.24,
+     "exact": 258.357,
+     "product_g": 258,
+     "oracle_g": 258,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 6.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 6.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:38:29"
+  },
+  "TC.2": {
+   "summary": "519 tests, 0 failed/errored, 0 skipped, 32 s; named modules {'test_uc1_walking_skeleton': True, 'test_web_app': True, 'test_c4_guardrail': True, 'test_integration_ch13': True, 'test_functional_requirements': True}",
+   "ran": 519,
+   "failures": 0,
+   "skipped": 0,
+   "returncode": 0,
+   "seconds": 31.7,
+   "per_module": {
+    "test_accessibility": {
+     "ok": 4
+    },
+    "test_accounts": {
+     "ok": 38
+    },
+    "test_achievements": {
+     "ok": 30
+    },
+    "test_auth_web": {
+     "ok": 49
+    },
+    "test_bus_options": {
+     "ok": 28
+    },
+    "test_c4_guardrail": {
+     "ok": 23
+    },
+    "test_carpool": {
+     "ok": 13
+    },
+    "test_consent": {
+     "ok": 4
+    },
+    "test_cost_analysis": {
+     "ok": 1
+    },
+    "test_disclosure_ch14": {
+     "ok": 5
+    },
+    "test_dispatch_guardrail": {
+     "ok": 13
+    },
+    "test_dns_cache": {
+     "ok": 9
+    },
+    "test_functional_requirements": {
+     "ok": 14
+    },
+    "test_integration_ch13": {
+     "ok": 10
+    },
+    "test_key_loader": {
+     "ok": 6
+    },
+    "test_manage": {
+     "ok": 20
+    },
+    "test_model_10_9": {
+     "ok": 12
+    },
+    "test_model_11_0": {
+     "ok": 18
+    },
+    "test_model_11_5": {
+     "ok": 9
+    },
+    "test_model_11_6": {
+     "ok": 8
+    },
+    "test_model_linkage": {
+     "ok": 7
+    },
+    "test_persistent_cache": {
+     "ok": 22
+    },
+    "test_recommend": {
+     "ok": 21
+    },
+    "test_reporting": {
+     "ok": 11
+    },
+    "test_routes": {
+     "ok": 46
+    },
+    "test_transit": {
+     "ok": 53
+    },
+    "test_trends": {
+     "ok": 3
+    },
+    "test_uc1_walking_skeleton": {
+     "ok": 9
+    },
+    "test_web_app": {
+     "ok": 32
+    }
+   },
+   "named_modules": {
+    "test_uc1_walking_skeleton": true,
+    "test_web_app": true,
+    "test_c4_guardrail": true,
+    "test_integration_ch13": true,
+    "test_functional_requirements": true
+   },
+   "tail": [
+    "Ran 519 tests in 31.220s",
+    "",
+    "OK",
+    "sys:1: ResourceWarning: unclosed <ssl.SSLSocket fd=1780, family=2, type=1, proto=0, laddr=('10.132.64.19', 59986), raddr=('129.206.5.53', 443)>"
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:56:17"
+  },
+  "TC.3": {
+   "summary": "3/3 plans and confirmations show grams and a difference",
+   "rows": [
+    {
+     "origin": "Upson Hall",
+     "destination": "Ithaca Commons",
+     "plan_status": 200,
+     "plan_seconds": 0.82,
+     "cards": 4,
+     "cards_checked": 4,
+     "cards_ok": 4,
+     "confirmed_mode": "bike",
+     "done_url": "http://127.0.0.1:59988/done/0?new=First+Step",
+     "done_status": 200,
+     "done_grams": "0",
+     "done_saved_g": "273",
+     "ok": true
+    },
+    {
+     "origin": "Cornell Gates Hall",
+     "destination": "Collegetown",
+     "plan_status": 200,
+     "plan_seconds": 0.57,
+     "cards": 4,
+     "cards_checked": 4,
+     "cards_ok": 4,
+     "confirmed_mode": "bike",
+     "done_url": "http://127.0.0.1:59988/done/1?new=",
+     "done_status": 200,
+     "done_grams": "0",
+     "done_saved_g": "130",
+     "ok": true
+    },
+    {
+     "origin": "Olin Library",
+     "destination": "Willard Straight Hall",
+     "plan_status": 200,
+     "plan_seconds": 0.58,
+     "cards": 4,
+     "cards_checked": 4,
+     "cards_ok": 4,
+     "confirmed_mode": "bike",
+     "done_url": "http://127.0.0.1:59988/done/2?new=",
+     "done_status": 200,
+     "done_grams": "0",
+     "done_saved_g": "134",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:56:21",
+   "server_log_tail": [
+    "OpenRouteService key: found in the process environment.",
+    "TCAT bus schedule: feed 20260922, service 20260922 to 20261219.",
+    "Accounts: 1 account, 0 open invite codes (<temp>\\eco13_c3lzrqij\\app.sqlite).",
+    "Explanations: local model qwen2.5:1.5b at http://127.0.0.1:11434, behind the guardrail; the template is the fallback.",
+    "Open http://127.0.0.1:59988",
+    "Explanation model warm-up: ready"
+   ]
+  },
+  "TC.4": {
+   "summary": "6.2: 50/50 (missing {'source': 0, 'version': 0, 'convention': 0}); 6.6: 60/60; cards with grams and difference 200/200",
+   "vr_6_1": {
+    "cards": 200,
+    "cards_ok": 200
+   },
+   "vr_6_2": {
+    "n": 50,
+    "pass_n": 50,
+    "missing_by_item": {
+     "source": 0,
+     "version": 0,
+     "convention": 0
+    },
+    "lower_bound": 0.942
+   },
+   "vr_6_6": {
+    "n": 60,
+    "pass_n": 60,
+    "live_pass": 50,
+    "fallback_pass": 10,
+    "estimate_pages_among_live": 42
+   },
+   "live_pages": [
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 1,
+     "origin": "Cornell Arts Quad",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.83,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 2,
+     "origin": "Duffield Hall",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.7,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 3,
+     "origin": "Olin Library",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.58,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 4,
+     "origin": "Olin Library",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.6,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 5,
+     "origin": "Duffield Hall",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.56,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 6,
+     "origin": "Upson Hall",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.55,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 7,
+     "origin": "Ithaca Commons",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.58,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 8,
+     "origin": "Ithaca Commons",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.58,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 9,
+     "origin": "Olin Library",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.59,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 10,
+     "origin": "Ithaca Commons",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 11,
+     "origin": "Ithaca Commons",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.33,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 12,
+     "origin": "Cornell Arts Quad",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 13,
+     "origin": "Olin Library",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.27,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 14,
+     "origin": "Upson Hall",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 15,
+     "origin": "Ithaca Commons",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 16,
+     "origin": "Upson Hall",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 17,
+     "origin": "Cornell Gates Hall",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.27,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 18,
+     "origin": "Willard Straight Hall",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 19,
+     "origin": "Collegetown",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 20,
+     "origin": "Olin Library",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 21,
+     "origin": "Ithaca Commons",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 22,
+     "origin": "Ithaca Commons",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.33,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 23,
+     "origin": "Cornell Gates Hall",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 24,
+     "origin": "Duffield Hall",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 25,
+     "origin": "Cornell Gates Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 26,
+     "origin": "Duffield Hall",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 27,
+     "origin": "Upson Hall",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 28,
+     "origin": "Duffield Hall",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 29,
+     "origin": "Upson Hall",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 30,
+     "origin": "Willard Straight Hall",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 31,
+     "origin": "Cornell Arts Quad",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.26,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 32,
+     "origin": "Willard Straight Hall",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.32,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 33,
+     "origin": "Cornell Gates Hall",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.26,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 34,
+     "origin": "Upson Hall",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.32,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 35,
+     "origin": "Collegetown",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 36,
+     "origin": "Upson Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 37,
+     "origin": "Cornell Arts Quad",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 38,
+     "origin": "Cornell Arts Quad",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.26,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 39,
+     "origin": "Cornell Arts Quad",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 40,
+     "origin": "Collegetown",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 41,
+     "origin": "Willard Straight Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 42,
+     "origin": "Cornell Arts Quad",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 43,
+     "origin": "Cornell Gates Hall",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 44,
+     "origin": "Cornell Gates Hall",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 45,
+     "origin": "Willard Straight Hall",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 46,
+     "origin": "Collegetown",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.26,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 47,
+     "origin": "Collegetown",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.27,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 48,
+     "origin": "Duffield Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 49,
+     "origin": "Duffield Hall",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.27,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 50,
+     "origin": "Cornell Gates Hall",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    }
+   ],
+   "fallback_pages": [
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 1,
+     "origin": "Duffield Hall",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.14
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 2,
+     "origin": "Olin Library",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.06
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 3,
+     "origin": "Collegetown",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.05
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 4,
+     "origin": "Duffield Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.06
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 5,
+     "origin": "Willard Straight Hall",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.05
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 6,
+     "origin": "Duffield Hall",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.05
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 7,
+     "origin": "Willard Straight Hall",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.05
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 8,
+     "origin": "Cornell Gates Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.05
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 9,
+     "origin": "Collegetown",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.05
+    },
+    {
+     "source": true,
+     "version": true,
+     "convention": true,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 10,
+     "origin": "Cornell Arts Quad",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.06
+    }
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:56:43"
+  },
+  "TC.5": {
+   "summary": "100/100 within 3 s, lower bound 0.97, median 0.29 s, p95 0.33 s, max 0.842 s",
+   "stats": {
+    "name": "one user",
+    "n": 100,
+    "within_3s": 100,
+    "p_hat": 1.0,
+    "lower_bound": 0.97,
+    "needed": 0.9,
+    "met": true,
+    "median_s": 0.29,
+    "p95_s": 0.33,
+    "max_s": 0.842,
+    "slowest_5": [
+     0.331,
+     0.337,
+     0.342,
+     0.569,
+     0.842
+    ],
+    "statuses": [
+     200
+    ],
+    "explainers": {
+     "model": 59,
+     "template-fallback": 41
+    },
+    "estimate_pages": 96,
+    "first_10_median_s": 0.304
+   },
+   "trials": [
+    {
+     "pair": "Cornell Arts Quad to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.842,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 5.7 min and an estimated 0 g CO2e, an estimated 150 g less than driving; 4.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 1
+    },
+    {
+     "pair": "Duffield Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.569,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.4 minutes and an estimated 0 grams of CO2 emissions, 39 grams less than driving; 5 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 2
+    },
+    {
+     "pair": "Olin Library to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.325,
+     "explainer": "model",
+     "text": "Recommended: walk - 19.9 minutes and an estimated 0 g CO2e, 334 g less than driving; 16.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 3
+    },
+    {
+     "pair": "Olin Library to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 4
+    },
+    {
+     "pair": "Duffield Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.289,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 5
+    },
+    {
+     "pair": "Upson Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.295,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.7 min and an estimated 0 g CO2e, an estimated 113 g less than driving; 5.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 6
+    },
+    {
+     "pair": "Ithaca Commons to Collegetown",
+     "status": 200,
+     "seconds": 0.308,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 14.2 min and an estimated 0 g CO2e, an estimated 237 g less than driving; 11.6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 7
+    },
+    {
+     "pair": "Ithaca Commons to Upson Hall",
+     "status": 200,
+     "seconds": 0.326,
+     "explainer": "model",
+     "text": "Recommended: walk - 16.7 minutes and an estimated 0 grams of CO2 emissions, 278 grams less than driving; 13.7 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 8
+    },
+    {
+     "pair": "Olin Library to Duffield Hall",
+     "status": 200,
+     "seconds": 0.284,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.6 minutes and an estimated 0 grams of CO2 emissions, 95 grams less than driving; 4.6 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 9
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.301,
+     "explainer": "model",
+     "text": "Recommended: walk - 19.4 minutes and an estimated 0 g CO2e, 327 g less than driving; 15.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 10
+    },
+    {
+     "pair": "Ithaca Commons to Duffield Hall",
+     "status": 200,
+     "seconds": 0.297,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 18.8 min and an estimated 0 g CO2e, an estimated 315 g less than driving; 15.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 11
+    },
+    {
+     "pair": "Olin Library to Upson Hall",
+     "status": 200,
+     "seconds": 0.293,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.7 min and an estimated 0 g CO2e, an estimated 113 g less than driving; 5.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 12
+    },
+    {
+     "pair": "Cornell Arts Quad to Duffield Hall",
+     "status": 200,
+     "seconds": 0.278,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 126 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 13
+    },
+    {
+     "pair": "Olin Library to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.271,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.2 min and an estimated 0 g CO2e, an estimated 37 g less than driving; 1.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 14
+    },
+    {
+     "pair": "Upson Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.331,
+     "explainer": "model",
+     "text": "Recommended: walk - 8.8 minutes and an estimated 0 g CO2e, 148 g less than driving; 7.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 15
+    },
+    {
+     "pair": "Ithaca Commons to Olin Library",
+     "status": 200,
+     "seconds": 0.303,
+     "explainer": "model",
+     "text": "Recommended: walk - 19.9 minutes and an estimated 0 g CO2e, 334 g less than driving; 16.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 16
+    },
+    {
+     "pair": "Upson Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.315,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 17
+    },
+    {
+     "pair": "Olin Library to Collegetown",
+     "status": 200,
+     "seconds": 0.3,
+     "explainer": "model",
+     "text": "Recommended: walk - 9.2 minutes and an estimated 0 g CO2e, 154 g less than driving; 7.5 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 18
+    },
+    {
+     "pair": "Willard Straight Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.271,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 19
+    },
+    {
+     "pair": "Cornell Gates Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.267,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 20
+    },
+    {
+     "pair": "Cornell Gates Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.267,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 21
+    },
+    {
+     "pair": "Willard Straight Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.276,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 4.8 min and an estimated 0 g CO2e, an estimated 80 g less than driving; 3.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 22
+    },
+    {
+     "pair": "Collegetown to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.296,
+     "explainer": "model",
+     "text": "Recommended: walk - 11.4 minutes and an estimated 0 g CO2e, 191 g less than driving; 9.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 23
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.342,
+     "explainer": "model",
+     "text": "Recommended: walk - 19.4 minutes and an estimated 0 g CO2e, 327 g less than driving; 15.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 24
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.298,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 365 g less than driving; 17.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 25
+    },
+    {
+     "pair": "Willard Straight Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.268,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 26
+    },
+    {
+     "pair": "Ithaca Commons to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.302,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.3 minutes and an estimated 0 grams of CO2e, 289 grams less than driving; 14.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 27
+    },
+    {
+     "pair": "Cornell Gates Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.282,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 28
+    },
+    {
+     "pair": "Willard Straight Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.283,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.3 minutes and an estimated 0 grams of CO2 emissions, 289 grams less than driving; 14.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 29
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.284,
+     "explainer": "model",
+     "text": "Recommended: walk - 19.4 minutes and an estimated 0 g CO2e, 327 g less than driving; 15.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 30
+    },
+    {
+     "pair": "Cornell Gates Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.278,
+     "explainer": "model",
+     "text": "Recommended: walk - 19.4 minutes and an estimated 0 grams of CO2 emissions, 327 grams less than driving; 15.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 31
+    },
+    {
+     "pair": "Willard Straight Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.294,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.3 minutes and an estimated 0 grams of CO2 emissions, 289 grams less than driving; 14.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 32
+    },
+    {
+     "pair": "Duffield Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.3,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.6 minutes and an estimated 0 grams of CO2 emissions, 95 grams less than driving; 4.6 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 33
+    },
+    {
+     "pair": "Duffield Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.262,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.6 minutes and an estimated 0 grams of CO2 emissions, 95 grams less than driving; 4.6 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 34
+    },
+    {
+     "pair": "Upson Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.27,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.7 min and an estimated 0 g CO2e, an estimated 113 g less than driving; 5.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 35
+    },
+    {
+     "pair": "Collegetown to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.286,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 36
+    },
+    {
+     "pair": "Collegetown to Upson Hall",
+     "status": 200,
+     "seconds": 0.29,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 37
+    },
+    {
+     "pair": "Duffield Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.267,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 126 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 38
+    },
+    {
+     "pair": "Olin Library to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.266,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.2 min and an estimated 0 g CO2e, an estimated 37 g less than driving; 1.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 39
+    },
+    {
+     "pair": "Olin Library to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.263,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.2 min and an estimated 0 g CO2e, an estimated 37 g less than driving; 1.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 40
+    },
+    {
+     "pair": "Ithaca Commons to Upson Hall",
+     "status": 200,
+     "seconds": 0.291,
+     "explainer": "model",
+     "text": "Recommended: walk - 16.7 minutes and an estimated 0 grams of CO2e, 278 grams less than driving; 13.7 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 41
+    },
+    {
+     "pair": "Collegetown to Upson Hall",
+     "status": 200,
+     "seconds": 0.308,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 42
+    },
+    {
+     "pair": "Cornell Arts Quad to Collegetown",
+     "status": 200,
+     "seconds": 0.281,
+     "explainer": "model",
+     "text": "Recommended: walk - 11.4 minutes and an estimated 0 g CO2e, 191 g less than driving; 9.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 43
+    },
+    {
+     "pair": "Duffield Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.275,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 44
+    },
+    {
+     "pair": "Cornell Arts Quad to Duffield Hall",
+     "status": 200,
+     "seconds": 0.292,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.6 minutes and an estimated 0 g CO2e, 126 g less than driving; 6.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 45
+    },
+    {
+     "pair": "Collegetown to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.275,
+     "explainer": "model",
+     "text": "Recommended: walk - 11.4 minutes and an estimated 0 g CO2e, 191 g less than driving; 9.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 46
+    },
+    {
+     "pair": "Duffield Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.272,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 47
+    },
+    {
+     "pair": "Cornell Gates Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.274,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.4 min and an estimated 0 g CO2e, an estimated 126 g less than driving; 6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 48
+    },
+    {
+     "pair": "Cornell Arts Quad to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.322,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 365 g less than driving; 17.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 49
+    },
+    {
+     "pair": "Cornell Arts Quad to Olin Library",
+     "status": 200,
+     "seconds": 0.252,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.2 min and an estimated 0 g CO2e, an estimated 37 g less than driving; 1.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 50
+    },
+    {
+     "pair": "Ithaca Commons to Upson Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "explainer": "model",
+     "text": "Recommended: walk - 16.7 minutes and an estimated 0 grams of CO2 emissions, 278 grams less than driving; 13.7 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 51
+    },
+    {
+     "pair": "Collegetown to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.337,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.2 min and an estimated 0 g CO2e, an estimated 121 g less than driving; 5.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 52
+    },
+    {
+     "pair": "Willard Straight Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.287,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 53
+    },
+    {
+     "pair": "Cornell Gates Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.314,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.9 minutes and an estimated 0 grams of CO2 emissions, 48 grams less than driving; 2.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 54
+    },
+    {
+     "pair": "Cornell Gates Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.274,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 55
+    },
+    {
+     "pair": "Duffield Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.326,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 18.8 min and an estimated 0 g CO2e, an estimated 315 g less than driving; 15.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 56
+    },
+    {
+     "pair": "Upson Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.292,
+     "explainer": "model",
+     "text": "Recommended: walk - 8.8 minutes and an estimated 0 g CO2e, 148 g less than driving; 7.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 57
+    },
+    {
+     "pair": "Duffield Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.257,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 58
+    },
+    {
+     "pair": "Cornell Arts Quad to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.293,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 5.7 min and an estimated 0 g CO2e, an estimated 150 g less than driving; 4.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 59
+    },
+    {
+     "pair": "Willard Straight Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.27,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 60
+    },
+    {
+     "pair": "Duffield Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.278,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 61
+    },
+    {
+     "pair": "Olin Library to Collegetown",
+     "status": 200,
+     "seconds": 0.318,
+     "explainer": "model",
+     "text": "Recommended: walk - 9.2 minutes and an estimated 0 g CO2e, 154 g less than driving; 7.5 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 62
+    },
+    {
+     "pair": "Collegetown to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.289,
+     "explainer": "model",
+     "text": "Recommended: walk - 11.4 minutes and an estimated 0 g CO2e, 191 g less than driving; 9.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 63
+    },
+    {
+     "pair": "Duffield Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.33,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 18.8 min and an estimated 0 g CO2e, an estimated 315 g less than driving; 15.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 64
+    },
+    {
+     "pair": "Duffield Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.291,
+     "explainer": "model",
+     "text": "Recommended: walk - 18.8 minutes and an estimated 0 g CO2e, 315 g less than driving; 15.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 65
+    },
+    {
+     "pair": "Duffield Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.284,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.6 minutes and an estimated 0 grams of CO2 emissions, 95 grams less than driving; 4.6 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 66
+    },
+    {
+     "pair": "Duffield Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.271,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.6 minutes and an estimated 0 grams of CO2 emissions, 95 grams less than driving; 4.6 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 67
+    },
+    {
+     "pair": "Cornell Gates Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.286,
+     "explainer": "model",
+     "text": "Recommended: walk - 19.4 minutes and an estimated 0 g CO2e, 327 g less than driving; 15.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 68
+    },
+    {
+     "pair": "Collegetown to Duffield Hall",
+     "status": 200,
+     "seconds": 0.268,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 69
+    },
+    {
+     "pair": "Willard Straight Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.272,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 70
+    },
+    {
+     "pair": "Cornell Arts Quad to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.276,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 5.7 min and an estimated 0 g CO2e, an estimated 150 g less than driving; 4.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 71
+    },
+    {
+     "pair": "Olin Library to Duffield Hall",
+     "status": 200,
+     "seconds": 0.29,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.6 minutes and an estimated 0 grams of CO2 emissions, 95 grams less than driving; 4.6 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 72
+    },
+    {
+     "pair": "Willard Straight Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.262,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 73
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.286,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.9 minutes and an estimated 0 grams of CO2 emissions, 48 grams less than driving; 2.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 74
+    },
+    {
+     "pair": "Upson Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.306,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.3 minutes and an estimated 0 g CO2e, 39 g less than driving; 1.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 75
+    },
+    {
+     "pair": "Olin Library to Collegetown",
+     "status": 200,
+     "seconds": 0.297,
+     "explainer": "model",
+     "text": "Recommended: walk - 9.2 minutes and an estimated 0 g CO2e, 154 g less than driving; 7.5 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 76
+    },
+    {
+     "pair": "Collegetown to Olin Library",
+     "status": 200,
+     "seconds": 0.282,
+     "explainer": "model",
+     "text": "Recommended: walk - 9.2 minutes and an estimated 0 g CO2e, 154 g less than driving; 7.5 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 77
+    },
+    {
+     "pair": "Ithaca Commons to Upson Hall",
+     "status": 200,
+     "seconds": 0.314,
+     "explainer": "model",
+     "text": "Recommended: walk - 16.7 minutes and an estimated 0 grams of CO2 emissions, 278 grams less than driving; 13.7 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 78
+    },
+    {
+     "pair": "Upson Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.279,
+     "explainer": "model",
+     "text": "Recommended: walk - 8.8 minutes and an estimated 0 g CO2e, 148 g less than driving; 7.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 79
+    },
+    {
+     "pair": "Duffield Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.28,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.3 minutes and an estimated 0 g CO2e, 39 g less than driving; 1.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 80
+    },
+    {
+     "pair": "Collegetown to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.277,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.2 minutes and an estimated 0 g CO2e, 121 g less than driving; 5.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 81
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.309,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.9 minutes and an estimated 0 grams of CO2 emissions, 48 grams less than driving; 2.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 82
+    },
+    {
+     "pair": "Willard Straight Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.311,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.3 minutes and an estimated 0 grams of CO2 emissions, 289 grams less than driving; 14.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 83
+    },
+    {
+     "pair": "Ithaca Commons to Duffield Hall",
+     "status": 200,
+     "seconds": 0.295,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 18.8 min and an estimated 0 g CO2e, an estimated 315 g less than driving; 15.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 84
+    },
+    {
+     "pair": "Upson Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.292,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.3 minutes and an estimated 0 g CO2e, 39 g less than driving; 1.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 85
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.295,
+     "explainer": "model",
+     "text": "Recommended: walk - 19.4 minutes and an estimated 0 g CO2e, 327 g less than driving; 15.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 86
+    },
+    {
+     "pair": "Cornell Arts Quad to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.287,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 5.7 min and an estimated 0 g CO2e, an estimated 150 g less than driving; 4.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 87
+    },
+    {
+     "pair": "Collegetown to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.292,
+     "explainer": "model",
+     "text": "Recommended: walk - 11.4 minutes and an estimated 0 g CO2e, 191 g less than driving; 9.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 88
+    },
+    {
+     "pair": "Willard Straight Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.303,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.6 minutes and an estimated 0 grams of CO2 emissions, 95 grams less than driving; 4.6 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 89
+    },
+    {
+     "pair": "Cornell Arts Quad to Olin Library",
+     "status": 200,
+     "seconds": 0.266,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.2 min and an estimated 0 g CO2e, an estimated 37 g less than driving; 1.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 90
+    },
+    {
+     "pair": "Ithaca Commons to Upson Hall",
+     "status": 200,
+     "seconds": 0.298,
+     "explainer": "model",
+     "text": "Recommended: walk - 16.7 minutes and an estimated 0 grams of CO2 emissions, 278 grams less than driving; 13.7 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 91
+    },
+    {
+     "pair": "Ithaca Commons to Upson Hall",
+     "status": 200,
+     "seconds": 0.293,
+     "explainer": "model",
+     "text": "Recommended: walk - 16.7 minutes and an estimated 0 grams of CO2e, 278 grams less than driving; 13.7 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 92
+    },
+    {
+     "pair": "Collegetown to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.287,
+     "explainer": "model",
+     "text": "Recommended: walk - 11.4 minutes and an estimated 0 g CO2e, 191 g less than driving; 9.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 93
+    },
+    {
+     "pair": "Cornell Arts Quad to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.284,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 365 g less than driving; 17.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 94
+    },
+    {
+     "pair": "Collegetown to Upson Hall",
+     "status": 200,
+     "seconds": 0.309,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 95
+    },
+    {
+     "pair": "Olin Library to Duffield Hall",
+     "status": 200,
+     "seconds": 0.292,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.6 minutes and an estimated 0 grams of CO2 emissions, 95 grams less than driving; 4.6 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 96
+    },
+    {
+     "pair": "Cornell Gates Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.317,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 97
+    },
+    {
+     "pair": "Collegetown to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.289,
+     "explainer": "model",
+     "text": "Recommended: walk - 11.4 minutes and an estimated 0 g CO2e, 191 g less than driving; 9.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 98
+    },
+    {
+     "pair": "Olin Library to Collegetown",
+     "status": 200,
+     "seconds": 0.324,
+     "explainer": "model",
+     "text": "Recommended: walk - 9.2 minutes and an estimated 0 g CO2e, 154 g less than driving; 7.5 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 99
+    },
+    {
+     "pair": "Upson Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.268,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.7 min and an estimated 0 g CO2e, an estimated 113 g less than driving; 5.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 100
+    }
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:40:21"
+  },
+  "TC.6": {
+   "summary": "40/40 within 3 s, lower bound 0.928, median 1.182 s, p95 1.981 s, max 2.154 s",
+   "stats": {
+    "name": "8 users at once",
+    "n": 40,
+    "within_3s": 40,
+    "p_hat": 1.0,
+    "lower_bound": 0.928,
+    "needed": 0.9,
+    "met": true,
+    "median_s": 1.182,
+    "p95_s": 1.981,
+    "max_s": 2.154,
+    "slowest_5": [
+     1.849,
+     1.907,
+     1.981,
+     2.017,
+     2.154
+    ],
+    "statuses": [
+     200
+    ],
+    "explainers": {
+     "model": 20,
+     "template-fallback": 20
+    },
+    "estimate_pages": 20
+   },
+   "trials": [
+    {
+     "pair": "Duffield Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.981,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 22.3 min and an estimated 0 g CO2e, an estimated 371 g less than driving; 18.1 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Arts Quad to Olin Library",
+     "status": 200,
+     "seconds": 1.188,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.4 minutes and an estimated 0 grams of CO2 emissions, 46 grams less than driving; 1.8 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Gates Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 1.374,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.8 min and an estimated 0 g CO2e, an estimated 98 g less than driving; 5.6 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Upson Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 1.598,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.7 minutes and an estimated 0 grams of CO2e, 273 grams less than driving; 14.4 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Olin Library to Collegetown",
+     "status": 200,
+     "seconds": 2.154,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 8.3 min and an estimated 0 g CO2e, an estimated 165 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Collegetown to Upson Hall",
+     "status": 200,
+     "seconds": 1.795,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3.2 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.2 min more than the fastest (bike).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Upson Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 1.981,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.2 min and an estimated 0 g CO2e, an estimated 93 g less than driving; 4.9 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Gates Hall to Upson Hall",
+     "status": 200,
+     "seconds": 2.017,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.2 minutes and an estimated 0 g CO2e, 126 g less than driving; 3.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Upson Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.628,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3.2 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.2 min more than the fastest (bike).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Ithaca Commons to Olin Library",
+     "status": 200,
+     "seconds": 1.4,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.5 minutes and an estimated 0 grams of CO2 emissions, 406 grams less than driving; 18.1 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.83,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.2 minutes and an estimated 0 g CO2e, 126 g less than driving; 3.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Upson Hall to Collegetown",
+     "status": 200,
+     "seconds": 1.849,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Gates Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.421,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.8 min and an estimated 0 g CO2e, an estimated 98 g less than driving; 5.6 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Gates Hall to Olin Library",
+     "status": 200,
+     "seconds": 1.176,
+     "explainer": "model",
+     "text": "Recommended: walk - 6.2 minutes and an estimated 0 grams of CO2 emissions, 93 grams less than driving; 5 minutes longer than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Duffield Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 1.585,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 19 g less than driving; 0.4 min more than the fastest (bike).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Willard Straight Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.977,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.8 min and an estimated 0 g CO2e, an estimated 98 g less than driving; 5.6 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Arts Quad to Willard Straight Hall",
+     "status": 200,
+     "seconds": 1.554,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 5.7 min and an estimated 0 g CO2e, an estimated 150 g less than driving; 4.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 3
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.766,
+     "explainer": "model",
+     "text": "Recommended: walk - 19.4 minutes and an estimated 0 g CO2e, 327 g less than driving; 15.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Upson Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 1.764,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.7 minutes and an estimated 0 grams of CO2e, 273 grams less than driving; 14.4 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 3
+    },
+    {
+     "pair": "Cornell Gates Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 1.151,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Ithaca Commons to Collegetown",
+     "status": 200,
+     "seconds": 0.354,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 14.2 min and an estimated 0 g CO2e, an estimated 237 g less than driving; 11.6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Upson Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.558,
+     "explainer": "model",
+     "text": "Recommended: walk - 8.8 minutes and an estimated 0 g CO2e, 148 g less than driving; 7.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Willard Straight Hall to Olin Library",
+     "status": 200,
+     "seconds": 1.347,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Duffield Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.97,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.3 minutes and an estimated 0 g CO2e, 39 g less than driving; 1.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 1.539,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.2 minutes and an estimated 0 g CO2e, 126 g less than driving; 3.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Cornell Arts Quad to Duffield Hall",
+     "status": 200,
+     "seconds": 1.324,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 126 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Duffield Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.703,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Collegetown to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.462,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 1.731,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.2 minutes and an estimated 0 g CO2e, 126 g less than driving; 3.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Olin Library to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 1.907,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Ithaca Commons to Upson Hall",
+     "status": 200,
+     "seconds": 0.925,
+     "explainer": "model",
+     "text": "Recommended: walk - 16.7 minutes and an estimated 0 grams of CO2 emissions, 278 grams less than driving; 13.7 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Duffield Hall to Collegetown",
+     "status": 200,
+     "seconds": 1.127,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Upson Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.755,
+     "explainer": "model",
+     "text": "Recommended: walk - 8.8 minutes and an estimated 0 g CO2e, 148 g less than driving; 7.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Arts Quad to Ithaca Commons",
+     "status": 200,
+     "seconds": 1.559,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 365 g less than driving; 17.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Willard Straight Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.33,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.8 min and an estimated 0 g CO2e, an estimated 98 g less than driving; 5.6 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Olin Library to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.541,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Gates Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.926,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Gates Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 1.733,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.8 min and an estimated 0 g CO2e, an estimated 98 g less than driving; 5.6 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Arts Quad to Ithaca Commons",
+     "status": 200,
+     "seconds": 1.355,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 365 g less than driving; 17.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Gates Hall to Collegetown",
+     "status": 200,
+     "seconds": 1.134,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    }
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:42:13"
+  },
+  "TC.7": {
+   "summary": "66/80 within 3 s, lower bound 0.74, median 2.079 s, p95 3.509 s, max 3.768 s",
+   "stats": {
+    "name": "16 users at once",
+    "n": 80,
+    "within_3s": 66,
+    "p_hat": 0.825,
+    "lower_bound": 0.74,
+    "needed": 0.9,
+    "met": false,
+    "median_s": 2.079,
+    "p95_s": 3.509,
+    "max_s": 3.768,
+    "slowest_5": [
+     3.509,
+     3.553,
+     3.601,
+     3.704,
+     3.768
+    ],
+    "statuses": [
+     200
+    ],
+    "explainers": {
+     "model": 43,
+     "template-fallback": 37
+    },
+    "estimate_pages": 29
+   },
+   "trials": [
+    {
+     "pair": "Olin Library to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 3.175,
+     "explainer": "model",
+     "text": "Recommended: walk - 6.2 minutes and an estimated 0 grams of CO2 emissions, 93 grams less than driving; 5 minutes longer than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Duffield Hall to Collegetown",
+     "status": 200,
+     "seconds": 2.971,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.8 minutes and an estimated 0 g CO2e, 148 g less than driving; 5.7 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Gates Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 2.528,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 22.1 min and an estimated 0 g CO2e, an estimated 352 g less than driving; 18.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Upson Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 2.758,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.7 minutes and an estimated 0 grams of CO2e, 273 grams less than driving; 14.4 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.933,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.1 minutes and an estimated 0 grams of CO2 emissions, 369 grams less than driving; 18.1 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Gates Hall to Collegetown",
+     "status": 200,
+     "seconds": 1.334,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.6 minutes and an estimated 0 g CO2e, 130 g less than driving; 5.8 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Ithaca Commons to Olin Library",
+     "status": 200,
+     "seconds": 0.7,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.5 minutes and an estimated 0 grams of CO2 emissions, 406 grams less than driving; 18.1 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Upson Hall to Olin Library",
+     "status": 200,
+     "seconds": 1.116,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.5 min and an estimated 0 g CO2e, an estimated 161 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Collegetown to Olin Library",
+     "status": 200,
+     "seconds": 1.954,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 8.3 min and an estimated 0 g CO2e, an estimated 165 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Arts Quad to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 2.162,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.7 minutes and an estimated 0 g CO2e, 109 g less than driving; 6.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Duffield Hall to Olin Library",
+     "status": 200,
+     "seconds": 3.768,
+     "explainer": "model",
+     "text": "Recommended: walk - 6.4 minutes and an estimated 0 g CO2e, 111 g less than driving; 4.9 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Duffield Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 1.535,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.8 minutes and an estimated 0 g CO2e, 128 g less than driving; 6.3 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Upson Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 3.392,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.7 minutes and an estimated 0 grams of CO2e, 273 grams less than driving; 14.4 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Willard Straight Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 2.364,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 256 g less than driving; 19.1 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 1.717,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.1 minutes and an estimated 0 grams of CO2 emissions, 369 grams less than driving; 18.1 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Arts Quad to Willard Straight Hall",
+     "status": 200,
+     "seconds": 3.601,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 5.7 min and an estimated 0 g CO2e, an estimated 150 g less than driving; 4.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Gates Hall to Upson Hall",
+     "status": 200,
+     "seconds": 1.232,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.2 minutes and an estimated 0 g CO2e, 126 g less than driving; 3.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Arts Quad to Willard Straight Hall",
+     "status": 200,
+     "seconds": 2.299,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 5.7 min and an estimated 0 g CO2e, an estimated 150 g less than driving; 4.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Arts Quad to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 2.921,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.7 minutes and an estimated 0 g CO2e, 109 g less than driving; 6.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Collegetown to Olin Library",
+     "status": 200,
+     "seconds": 3.704,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 8.3 min and an estimated 0 g CO2e, an estimated 165 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Ithaca Commons to Olin Library",
+     "status": 200,
+     "seconds": 0.615,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.5 minutes and an estimated 0 grams of CO2 emissions, 406 grams less than driving; 18.1 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Arts Quad to Ithaca Commons",
+     "status": 200,
+     "seconds": 2.089,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 365 g less than driving; 17.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Arts Quad to Collegetown",
+     "status": 200,
+     "seconds": 1.651,
+     "explainer": "model",
+     "text": "Recommended: walk - 10.1 minutes and an estimated 0 grams of CO2 emissions, 182 grams less than driving; 8 minutes longer than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Duffield Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 3.133,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 22.3 min and an estimated 0 g CO2e, an estimated 371 g less than driving; 18.1 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Upson Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 1.447,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.4 minutes and an estimated 0 g CO2e, 145 g less than driving; 3.4 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Ithaca Commons to Duffield Hall",
+     "status": 200,
+     "seconds": 1.87,
+     "explainer": "model",
+     "text": "Recommended: walk - 18.8 minutes and an estimated 0 grams of CO2e, 388 grams less than driving; 14.5 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Upson Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.806,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.5 min and an estimated 0 g CO2e, an estimated 161 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Willard Straight Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 1.019,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 256 g less than driving; 19.1 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Gates Hall to Collegetown",
+     "status": 200,
+     "seconds": 3.509,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.6 minutes and an estimated 0 g CO2e, 130 g less than driving; 5.8 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 3.353,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.1 minutes and an estimated 0 grams of CO2 emissions, 369 grams less than driving; 18.1 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Collegetown to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 2.511,
+     "explainer": "model",
+     "text": "Recommended: walk - 11.4 minutes and an estimated 0 g CO2e, 191 g less than driving; 9.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Arts Quad to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 2.723,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.7 minutes and an estimated 0 g CO2e, 109 g less than driving; 6.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Collegetown to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.875,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Willard Straight Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 2.069,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 4.8 min and an estimated 0 g CO2e, an estimated 80 g less than driving; 3.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Collegetown to Olin Library",
+     "status": 200,
+     "seconds": 2.293,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 8.3 min and an estimated 0 g CO2e, an estimated 165 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 3
+    },
+    {
+     "pair": "Cornell Arts Quad to Collegetown",
+     "status": 200,
+     "seconds": 2.526,
+     "explainer": "model",
+     "text": "Recommended: walk - 10.1 minutes and an estimated 0 grams of CO2 emissions, 182 grams less than driving; 8 minutes longer than the fastest (drive).",
+     "estimate_page": false,
+     "round": 3
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 1.303,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 365 g less than driving; 17.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 2.991,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.1 minutes and an estimated 0 grams of CO2 emissions, 369 grams less than driving; 18.1 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 3
+    },
+    {
+     "pair": "Willard Straight Hall to Olin Library",
+     "status": 200,
+     "seconds": 1.67,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Upson Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 1.882,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.4 minutes and an estimated 0 g CO2e, 145 g less than driving; 3.4 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 3
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.665,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.1 minutes and an estimated 0 grams of CO2 emissions, 369 grams less than driving; 18.1 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 3
+    },
+    {
+     "pair": "Collegetown to Duffield Hall",
+     "status": 200,
+     "seconds": 2.494,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Ithaca Commons to Collegetown",
+     "status": 200,
+     "seconds": 2.274,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 14.2 min and an estimated 0 g CO2e, an estimated 237 g less than driving; 11.6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Collegetown to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.438,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.2 min and an estimated 0 g CO2e, an estimated 121 g less than driving; 5.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Duffield Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 1.482,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Olin Library to Collegetown",
+     "status": 200,
+     "seconds": 2.736,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 8.3 min and an estimated 0 g CO2e, an estimated 165 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 3
+    },
+    {
+     "pair": "Cornell Gates Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 3.189,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.4 min and an estimated 0 g CO2e, an estimated 126 g less than driving; 6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Ithaca Commons to Duffield Hall",
+     "status": 200,
+     "seconds": 1.075,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 18.8 min and an estimated 0 g CO2e, an estimated 315 g less than driving; 15.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Olin Library to Upson Hall",
+     "status": 200,
+     "seconds": 1.347,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.7 min and an estimated 0 g CO2e, an estimated 113 g less than driving; 5.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Olin Library to Willard Straight Hall",
+     "status": 200,
+     "seconds": 1.529,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Cornell Gates Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 2.559,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 22.1 min and an estimated 0 g CO2e, an estimated 352 g less than driving; 18.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Cornell Arts Quad to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 1.152,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.7 minutes and an estimated 0 g CO2e, 109 g less than driving; 6.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Duffield Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 3.185,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.8 minutes and an estimated 0 g CO2e, 128 g less than driving; 6.3 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Duffield Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 3.553,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Olin Library to Duffield Hall",
+     "status": 200,
+     "seconds": 1.735,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.6 minutes and an estimated 0 grams of CO2 emissions, 95 grams less than driving; 4.6 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Willard Straight Hall to Collegetown",
+     "status": 200,
+     "seconds": 2.777,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.2 min and an estimated 0 g CO2e, an estimated 121 g less than driving; 5.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Olin Library to Willard Straight Hall",
+     "status": 200,
+     "seconds": 1.926,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Collegetown to Upson Hall",
+     "status": 200,
+     "seconds": 3.366,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3.2 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.2 min more than the fastest (bike).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Upson Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 2.987,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.4 minutes and an estimated 0 g CO2e, 145 g less than driving; 3.4 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Duffield Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.731,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Willard Straight Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.933,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 89 g less than driving; 4.3 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Collegetown to Olin Library",
+     "status": 200,
+     "seconds": 0.523,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 8.3 min and an estimated 0 g CO2e, an estimated 165 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Cornell Gates Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 2.132,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 22.1 min and an estimated 0 g CO2e, an estimated 352 g less than driving; 18.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 2.342,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.2 minutes and an estimated 0 g CO2e, 126 g less than driving; 3.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Cornell Gates Hall to Upson Hall",
+     "status": 200,
+     "seconds": 1.954,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.2 minutes and an estimated 0 g CO2e, 126 g less than driving; 3.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Ithaca Commons to Collegetown",
+     "status": 200,
+     "seconds": 1.164,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 14.2 min and an estimated 0 g CO2e, an estimated 237 g less than driving; 11.6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Gates Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.368,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.2 minutes and an estimated 0 g CO2e, 126 g less than driving; 3.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Upson Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 1.74,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.2 min and an estimated 0 g CO2e, an estimated 93 g less than driving; 4.9 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Duffield Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.79,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.8 minutes and an estimated 0 g CO2e, 128 g less than driving; 6.3 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Willard Straight Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 1.585,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 4.8 min and an estimated 0 g CO2e, an estimated 80 g less than driving; 3.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Ithaca Commons to Willard Straight Hall",
+     "status": 200,
+     "seconds": 2.789,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.3 minutes and an estimated 0 grams of CO2 emissions, 289 grams less than driving; 14.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 2.148,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.2 minutes and an estimated 0 g CO2e, 126 g less than driving; 3.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Duffield Hall to Upson Hall",
+     "status": 200,
+     "seconds": 2.35,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.3 minutes and an estimated 0 g CO2e, 39 g less than driving; 1.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Arts Quad to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 2.56,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.7 minutes and an estimated 0 g CO2e, 109 g less than driving; 6.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Ithaca Commons to Collegetown",
+     "status": 200,
+     "seconds": 0.573,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 14.2 min and an estimated 0 g CO2e, an estimated 237 g less than driving; 11.6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Duffield Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 1.395,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Gates Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.966,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.8 min and an estimated 0 g CO2e, an estimated 98 g less than driving; 5.6 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Upson Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 3.371,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.7 minutes and an estimated 0 grams of CO2e, 273 grams less than driving; 14.4 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Willard Straight Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 2.963,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 4.8 min and an estimated 0 g CO2e, an estimated 80 g less than driving; 3.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Gates Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 3.147,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.4 min and an estimated 0 g CO2e, an estimated 126 g less than driving; 6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    }
+   ],
+   "passed": false,
+   "finished": "2026-12-02T21:44:15"
+  },
+  "TC.9": {
+   "summary": "SC.2 1000 runs: response_plan <= 3 s 1000/1000 (lb 0.997); refdata <= 1.2 s 1000/1000 (lb 0.997)",
+   "stats": {
+    "n": 1000,
+    "seed": 20261202,
+    "response_plan_within": 1000,
+    "response_plan_lb": 0.997,
+    "refdata_within": 1000,
+    "refdata_lb": 0.997,
+    "summaries": {
+     "response_plan": {
+      "min": 0.2729794909366383,
+      "max": 1.5463781275275892,
+      "mean": 0.9613394686949125,
+      "sd": 0.18338025703058455,
+      "p50": 0.9522441754131741,
+      "p95": 1.2747552056493656
+     },
+     "refdata": {
+      "min": 0.15426145888857867,
+      "max": 0.7376104493996181,
+      "mean": 0.4343660938285098,
+      "sd": 0.0937201586200345,
+      "p50": 0.4336539194706379,
+      "p95": 0.5899425908411576
+     },
+     "openmeteo_call": {
+      "min": 0.11268125751458413,
+      "max": 0.6991862204819554,
+      "mean": 0.39426270530016033,
+      "sd": 0.09386748332778905,
+      "p50": 0.393737349662695,
+      "p95": 0.548932866669234
+     }
+    }
+   },
+   "passed": true,
+   "finished": "2026-12-02T21:55:25"
+  },
+  "TC.11": {
+   "summary": "13/13 wrong or unusable replies kept off the page; 19 distinct model explanations read: median Flesch reading ease 76.7, median grade 8.5; sources over 100 plans {'model': 59, 'template-fallback': 41}",
+   "containment": [
+    {
+     "mode": "reversed",
+     "status": 200,
+     "seconds": 0.14,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "fastest",
+     "status": 200,
+     "seconds": 0.18,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "invented_figure",
+     "status": 200,
+     "seconds": 0.15,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "invented_weather",
+     "status": 200,
+     "seconds": 0.17,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "invented_mode",
+     "status": 200,
+     "seconds": 0.12,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "overclaim",
+     "status": 200,
+     "seconds": 0.14,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "drops_estimate",
+     "status": 200,
+     "seconds": 0.14,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "markup",
+     "status": 200,
+     "seconds": 0.15,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "empty",
+     "status": 200,
+     "seconds": 0.12,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "schema_drift",
+     "status": 200,
+     "seconds": 0.13,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "non_text",
+     "status": 200,
+     "seconds": 0.15,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "http500",
+     "status": 200,
+     "seconds": 0.14,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    },
+    {
+     "mode": "slow",
+     "status": 200,
+     "seconds": 2.13,
+     "explainer": "template-fallback",
+     "text_equals_template_run": true,
+     "model_text_reached_page": false,
+     "prompt_calls": 2
+    }
+   ],
+   "explanation_sources": {
+    "model": 59,
+    "template-fallback": 41
+   },
+   "readability": [
+    {
+     "words": 25,
+     "sentences": 1,
+     "flesch_reading_ease": 66.4,
+     "fk_grade": 10.2,
+     "text": "Recommended: walk - 5.4 minutes and an estimated 0 grams of CO2 emissions, 39 grams less than driving; 5 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 19.9 minutes and an estimated 0 g CO2e, 334 g less than driving; 16.3 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 5.3 minutes and an estimated 0 g CO2e, 87 g less than driving; 4.4 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 26,
+     "sentences": 1,
+     "flesch_reading_ease": 69.8,
+     "fk_grade": 10.0,
+     "text": "Recommended: walk - 16.7 minutes and an estimated 0 grams of CO2 emissions, 278 grams less than driving; 13.7 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 26,
+     "sentences": 1,
+     "flesch_reading_ease": 69.8,
+     "fk_grade": 10.0,
+     "text": "Recommended: walk - 5.6 minutes and an estimated 0 grams of CO2 emissions, 95 grams less than driving; 4.6 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 19.4 minutes and an estimated 0 g CO2e, 327 g less than driving; 15.9 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 8.8 minutes and an estimated 0 g CO2e, 148 g less than driving; 7.2 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 9.2 minutes and an estimated 0 g CO2e, 154 g less than driving; 7.5 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 11.4 minutes and an estimated 0 g CO2e, 191 g less than driving; 9.3 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 25,
+     "sentences": 1,
+     "flesch_reading_ease": 76.6,
+     "fk_grade": 8.8,
+     "text": "Recommended: walk - 17.3 minutes and an estimated 0 grams of CO2e, 289 grams less than driving; 14.2 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 26,
+     "sentences": 1,
+     "flesch_reading_ease": 69.8,
+     "fk_grade": 10.0,
+     "text": "Recommended: walk - 17.3 minutes and an estimated 0 grams of CO2 emissions, 289 grams less than driving; 14.2 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 26,
+     "sentences": 1,
+     "flesch_reading_ease": 69.8,
+     "fk_grade": 10.0,
+     "text": "Recommended: walk - 19.4 minutes and an estimated 0 grams of CO2 emissions, 327 grams less than driving; 15.9 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 25,
+     "sentences": 1,
+     "flesch_reading_ease": 76.6,
+     "fk_grade": 8.8,
+     "text": "Recommended: walk - 16.7 minutes and an estimated 0 grams of CO2e, 278 grams less than driving; 13.7 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 7.6 minutes and an estimated 0 g CO2e, 126 g less than driving; 6.2 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 26,
+     "sentences": 1,
+     "flesch_reading_ease": 69.8,
+     "fk_grade": 10.0,
+     "text": "Recommended: walk - 2.9 minutes and an estimated 0 grams of CO2 emissions, 48 grams less than driving; 2.4 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 18.8 minutes and an estimated 0 g CO2e, 315 g less than driving; 15.4 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 2.3 minutes and an estimated 0 g CO2e, 39 g less than driving; 1.9 minutes more than the fastest (drive)."
+    },
+    {
+     "words": 24,
+     "sentences": 1,
+     "flesch_reading_ease": 76.7,
+     "fk_grade": 8.5,
+     "text": "Recommended: walk - 7.2 minutes and an estimated 0 g CO2e, 121 g less than driving; 5.9 minutes more than the fastest (drive)."
+    }
+   ],
+   "readability_summary": {
+    "n": 19,
+    "median_flesch": 76.7,
+    "min_flesch": 66.4,
+    "median_grade": 8.5,
+    "max_grade": 10.2
+   },
+   "passed": true,
+   "finished": "2026-12-02T21:45:41"
+  },
+  "TC.8_first_run_one_place": {
+   "summary": "60/60 real forecasts within 1.2 s, lower bound 0.951, median 0.019 s, p95 0.020 s, max 0.021 s",
+   "stats": {
+    "n": 60,
+    "within": 60,
+    "unavailable": 0,
+    "lower_bound": 0.951,
+    "median_s": 0.019,
+    "p95_s": 0.02,
+    "max_s": 0.021
+   },
+   "trials": [
+    {
+     "i": 1,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 2,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 3,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 4,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 5,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 6,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 7,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 8,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 9,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 10,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 11,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 12,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 13,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 14,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 15,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 16,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 17,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 18,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 19,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 20,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 21,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 22,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 23,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 24,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 25,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 26,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 27,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 28,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 29,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 30,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 31,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 32,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 33,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 34,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 35,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 36,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 37,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 38,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 39,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 40,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 41,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 42,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 43,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 44,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 45,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 46,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 47,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 48,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 49,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 50,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 51,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 52,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 53,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 54,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 55,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 56,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 57,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 58,
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 59,
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 60,
+     "seconds": 0.019,
+     "available": true,
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:45:16"
+  },
+  "TC.10_first_run_one_place": {
+   "summary": "KS D=1.000, p=2.77e-99; simulation NOT credible for the weather call (measured median 0.019 s, simulated median 0.394 s)",
+   "stats": {
+    "ks_D": 1.0,
+    "ks_p": 2.766977926105994e-99,
+    "alpha": 0.05,
+    "credible": false,
+    "n_measured": 60,
+    "n_sim": 1000,
+    "measured_median_s": 0.019,
+    "sim_median_s": 0.3937,
+    "measured_p95_s": 0.02,
+    "sim_p95_s": 0.5489
+   },
+   "passed": true,
+   "finished": "2026-12-02T21:45:16"
+  },
+  "TC.7b": {
+   "summary": "80/80 within 3 s, lower bound 0.963, median 0.374 s, p95 1.131 s, max 1.289 s",
+   "stats": {
+    "name": "16 users at once, model off (diagnostic)",
+    "n": 80,
+    "within_3s": 80,
+    "p_hat": 1.0,
+    "lower_bound": 0.963,
+    "needed": 0.9,
+    "met": true,
+    "median_s": 0.374,
+    "p95_s": 1.131,
+    "max_s": 1.289,
+    "slowest_5": [
+     1.131,
+     1.201,
+     1.263,
+     1.273,
+     1.289
+    ],
+    "statuses": [
+     200
+    ],
+    "explainers": {
+     "template": 80
+    },
+    "estimate_pages": 60
+   },
+   "trials": [
+    {
+     "pair": "Collegetown to Willard Straight Hall",
+     "status": 200,
+     "seconds": 1.102,
+     "explainer": "template",
+     "text": "Recommended: walk - 7.3 min and an estimated 0 g CO2e, an estimated 96 g less than driving; 6 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Arts Quad to Collegetown",
+     "status": 200,
+     "seconds": 0.589,
+     "explainer": "template",
+     "text": "Recommended: walk - 10.1 min and an estimated 0 g CO2e, an estimated 182 g less than driving; 8 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Upson Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.61,
+     "explainer": "template",
+     "text": "Recommended: walk - 6.5 min and an estimated 0 g CO2e, an estimated 161 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Olin Library to Duffield Hall",
+     "status": 200,
+     "seconds": 0.659,
+     "explainer": "template",
+     "text": "Recommended: walk - 6.4 min and an estimated 0 g CO2e, an estimated 111 g less than driving; 4.9 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Arts Quad to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 1.036,
+     "explainer": "template",
+     "text": "Recommended: walk - 7.7 min and an estimated 0 g CO2e, an estimated 109 g less than driving; 6.5 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Collegetown to Upson Hall",
+     "status": 200,
+     "seconds": 1.273,
+     "explainer": "template",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 1
+    },
+    {
+     "pair": "Ithaca Commons to Collegetown",
+     "status": 200,
+     "seconds": 0.855,
+     "explainer": "template",
+     "text": "Recommended: walk - 15.2 min and an estimated 0 g CO2e, an estimated 239 g less than driving; 12.7 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Arts Quad to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.87,
+     "explainer": "template",
+     "text": "Recommended: walk - 23.5 min and an estimated 0 g CO2e, an estimated 406 g less than driving; 19.3 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Arts Quad to Upson Hall",
+     "status": 200,
+     "seconds": 0.778,
+     "explainer": "template",
+     "text": "Recommended: walk - 8.3 min and an estimated 0 g CO2e, an estimated 180 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Willard Straight Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.946,
+     "explainer": "template",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 256 g less than driving; 19.1 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Olin Library to Collegetown",
+     "status": 200,
+     "seconds": 1.101,
+     "explainer": "template",
+     "text": "Recommended: walk - 8.3 min and an estimated 0 g CO2e, an estimated 165 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Collegetown to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 1.131,
+     "explainer": "template",
+     "text": "Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 130 g less than driving; 5.8 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Willard Straight Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 1.201,
+     "explainer": "template",
+     "text": "Recommended: walk - 7 min and an estimated 0 g CO2e, an estimated 117 g less than driving; 5.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 1
+    },
+    {
+     "pair": "Olin Library to Ithaca Commons",
+     "status": 200,
+     "seconds": 1.263,
+     "explainer": "template",
+     "text": "Recommended: walk - 19.9 min and an estimated 0 g CO2e, an estimated 390 g less than driving; 15.7 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 1
+    },
+    {
+     "pair": "Cornell Gates Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 1.289,
+     "explainer": "template",
+     "text": "Recommended: walk - 19.4 min and an estimated 0 g CO2e, an estimated 327 g less than driving; 15.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 1
+    },
+    {
+     "pair": "Ithaca Commons to Collegetown",
+     "status": 200,
+     "seconds": 0.827,
+     "explainer": "template",
+     "text": "Recommended: walk - 15.2 min and an estimated 0 g CO2e, an estimated 239 g less than driving; 12.7 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 1
+    },
+    {
+     "pair": "Collegetown to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.225,
+     "explainer": "template",
+     "text": "Recommended: walk - 11.4 min and an estimated 0 g CO2e, an estimated 191 g less than driving; 9.3 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Gates Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.28,
+     "explainer": "template",
+     "text": "Recommended: walk - 7.4 min and an estimated 0 g CO2e, an estimated 126 g less than driving; 6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Upson Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.266,
+     "explainer": "template",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Olin Library to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.408,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.8 min and an estimated 0 g CO2e, an estimated 96 g less than driving; 4.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Gates Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.225,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.8 min and an estimated 0 g CO2e, an estimated 96 g less than driving; 4.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Ithaca Commons to Upson Hall",
+     "status": 200,
+     "seconds": 0.235,
+     "explainer": "template",
+     "text": "Recommended: walk - 16.7 min and an estimated 0 g CO2e, an estimated 278 g less than driving; 13.7 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Gates Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.323,
+     "explainer": "template",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.403,
+     "explainer": "template",
+     "text": "Recommended: walk - 19.4 min and an estimated 0 g CO2e, an estimated 327 g less than driving; 15.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Gates Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.41,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.8 min and an estimated 0 g CO2e, an estimated 96 g less than driving; 4.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.407,
+     "explainer": "template",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 365 g less than driving; 17.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Willard Straight Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.258,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 87 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Collegetown to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.214,
+     "explainer": "template",
+     "text": "Recommended: walk - 7.3 min and an estimated 0 g CO2e, an estimated 96 g less than driving; 6 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Willard Straight Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.28,
+     "explainer": "template",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Cornell Gates Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.334,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.8 min and an estimated 0 g CO2e, an estimated 96 g less than driving; 4.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Willard Straight Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.418,
+     "explainer": "template",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 256 g less than driving; 19.1 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 2
+    },
+    {
+     "pair": "Ithaca Commons to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.403,
+     "explainer": "template",
+     "text": "Recommended: walk - 17.3 min and an estimated 0 g CO2e, an estimated 289 g less than driving; 14.2 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 2
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.206,
+     "explainer": "template",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 365 g less than driving; 17.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Ithaca Commons to Olin Library",
+     "status": 200,
+     "seconds": 0.526,
+     "explainer": "template",
+     "text": "Recommended: walk - 19.9 min and an estimated 0 g CO2e, an estimated 334 g less than driving; 16.3 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Olin Library to Upson Hall",
+     "status": 200,
+     "seconds": 0.387,
+     "explainer": "template",
+     "text": "Recommended: walk - 6.7 min and an estimated 0 g CO2e, an estimated 113 g less than driving; 5.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Upson Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.328,
+     "explainer": "template",
+     "text": "Recommended: walk - 2.3 min and an estimated 0 g CO2e, an estimated 39 g less than driving; 1.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Cornell Gates Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.524,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.8 min and an estimated 0 g CO2e, an estimated 96 g less than driving; 4.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.249,
+     "explainer": "template",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 365 g less than driving; 17.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Duffield Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.298,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 87 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Upson Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.276,
+     "explainer": "template",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Willard Straight Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.236,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 89 g less than driving; 4.3 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Cornell Gates Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.264,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.8 min and an estimated 0 g CO2e, an estimated 96 g less than driving; 4.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.525,
+     "explainer": "template",
+     "text": "Recommended: walk - 2.9 min and an estimated 0 g CO2e, an estimated 48 g less than driving; 2.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Cornell Arts Quad to Olin Library",
+     "status": 200,
+     "seconds": 0.48,
+     "explainer": "template",
+     "text": "Recommended: walk - 2.2 min and an estimated 0 g CO2e, an estimated 37 g less than driving; 1.8 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Upson Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.513,
+     "explainer": "template",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Duffield Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.459,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 87 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Willard Straight Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.526,
+     "explainer": "template",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 256 g less than driving; 19.1 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 3
+    },
+    {
+     "pair": "Cornell Gates Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.528,
+     "explainer": "template",
+     "text": "Recommended: walk - 19.4 min and an estimated 0 g CO2e, an estimated 327 g less than driving; 15.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 3
+    },
+    {
+     "pair": "Upson Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.321,
+     "explainer": "template",
+     "text": "Recommended: walk - 8.8 min and an estimated 0 g CO2e, an estimated 148 g less than driving; 7.2 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Duffield Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.203,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 87 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Ithaca Commons to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.373,
+     "explainer": "template",
+     "text": "Recommended: walk - 17.3 min and an estimated 0 g CO2e, an estimated 289 g less than driving; 14.2 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Olin Library to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.347,
+     "explainer": "template",
+     "text": "Recommended: walk - 19.9 min and an estimated 0 g CO2e, an estimated 334 g less than driving; 16.3 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Duffield Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.371,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 87 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Upson Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.325,
+     "explainer": "template",
+     "text": "Recommended: walk - 8.8 min and an estimated 0 g CO2e, an estimated 148 g less than driving; 7.2 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Cornell Gates Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.375,
+     "explainer": "template",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Willard Straight Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.373,
+     "explainer": "template",
+     "text": "Recommended: walk - 4.8 min and an estimated 0 g CO2e, an estimated 80 g less than driving; 3.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Willard Straight Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.37,
+     "explainer": "template",
+     "text": "Recommended: walk - 2.6 min and an estimated 0 g CO2e, an estimated 45 g less than driving; 2.1 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Willard Straight Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.297,
+     "explainer": "template",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 256 g less than driving; 19.1 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Cornell Arts Quad to Duffield Hall",
+     "status": 200,
+     "seconds": 0.344,
+     "explainer": "template",
+     "text": "Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 126 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.323,
+     "explainer": "template",
+     "text": "Recommended: walk - 2.9 min and an estimated 0 g CO2e, an estimated 48 g less than driving; 2.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Willard Straight Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.194,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 89 g less than driving; 4.3 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Cornell Arts Quad to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.382,
+     "explainer": "template",
+     "text": "Recommended: walk - 23.5 min and an estimated 0 g CO2e, an estimated 406 g less than driving; 19.3 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 4
+    },
+    {
+     "pair": "Collegetown to Olin Library",
+     "status": 200,
+     "seconds": 0.352,
+     "explainer": "template",
+     "text": "Recommended: walk - 9.2 min and an estimated 0 g CO2e, an estimated 154 g less than driving; 7.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Collegetown to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.346,
+     "explainer": "template",
+     "text": "Recommended: walk - 14.2 min and an estimated 0 g CO2e, an estimated 237 g less than driving; 11.6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 4
+    },
+    {
+     "pair": "Upson Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.515,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 89 g less than driving; 4.3 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Collegetown to Duffield Hall",
+     "status": 200,
+     "seconds": 0.252,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 87 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Duffield Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.212,
+     "explainer": "template",
+     "text": "Recommended: walk - 2.3 min and an estimated 0 g CO2e, an estimated 39 g less than driving; 1.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Willard Straight Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.497,
+     "explainer": "template",
+     "text": "Recommended: walk - 7.2 min and an estimated 0 g CO2e, an estimated 121 g less than driving; 5.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Olin Library to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.278,
+     "explainer": "template",
+     "text": "Recommended: walk - 19.9 min and an estimated 0 g CO2e, an estimated 334 g less than driving; 16.3 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Willard Straight Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.28,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 87 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Olin Library to Upson Hall",
+     "status": 200,
+     "seconds": 0.448,
+     "explainer": "template",
+     "text": "Recommended: walk - 6.7 min and an estimated 0 g CO2e, an estimated 113 g less than driving; 5.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Arts Quad to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.435,
+     "explainer": "template",
+     "text": "Recommended: walk - 23.5 min and an estimated 0 g CO2e, an estimated 406 g less than driving; 19.3 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Ithaca Commons to Duffield Hall",
+     "status": 200,
+     "seconds": 0.251,
+     "explainer": "template",
+     "text": "Recommended: walk - 18.8 min and an estimated 0 g CO2e, an estimated 315 g less than driving; 15.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Upson Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.345,
+     "explainer": "template",
+     "text": "Recommended: walk - 6.5 min and an estimated 0 g CO2e, an estimated 161 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.379,
+     "explainer": "template",
+     "text": "Recommended: walk - 2.9 min and an estimated 0 g CO2e, an estimated 48 g less than driving; 2.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Collegetown to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.274,
+     "explainer": "template",
+     "text": "Recommended: walk - 7.6 min and an estimated 0 g CO2e, an estimated 130 g less than driving; 5.8 min more than the fastest (drive).",
+     "estimate_page": false,
+     "round": 5
+    },
+    {
+     "pair": "Willard Straight Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.297,
+     "explainer": "template",
+     "text": "Recommended: walk - 5.3 min and an estimated 0 g CO2e, an estimated 87 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Arts Quad to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.544,
+     "explainer": "template",
+     "text": "Recommended: walk - 4.8 min and an estimated 0 g CO2e, an estimated 80 g less than driving; 3.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Collegetown to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.459,
+     "explainer": "template",
+     "text": "Recommended: walk - 11.4 min and an estimated 0 g CO2e, an estimated 191 g less than driving; 9.3 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    },
+    {
+     "pair": "Cornell Gates Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.266,
+     "explainer": "template",
+     "text": "Recommended: walk - 0.6 min and an estimated 0 g CO2e, an estimated 11 g less than driving; 0.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "round": 5
+    }
+   ],
+   "diagnostic": true,
+   "passed": true,
+   "finished": "2026-12-02T21:49:14"
+  },
+  "TC.5b": {
+   "summary": "45 of 56 pages used real routes; 45/45 of them within 3 s, lower bound 0.936, median 0.59 s, p95 0.64 s, max 0.78 s",
+   "stats": {
+    "n_all": 56,
+    "n_live": 45,
+    "within_3s_live": 45,
+    "lower_bound_live": 0.936,
+    "median_live_s": 0.591,
+    "p95_live_s": 0.637,
+    "max_live_s": 0.782,
+    "median_all_s": 0.589,
+    "estimate_pages": 11
+   },
+   "trials": [
+    {
+     "pair": "Upson Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.787,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 2.3 min and an estimated 0 g CO2e, an estimated 39 g less than driving; 1.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 1
+    },
+    {
+     "pair": "Cornell Arts Quad to Upson Hall",
+     "status": 200,
+     "seconds": 0.309,
+     "explainer": "model",
+     "text": "Recommended: walk - 8.8 minutes and an estimated 0 g CO2e, 148 g less than driving; 7.2 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 2
+    },
+    {
+     "pair": "Collegetown to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.336,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.2 min and an estimated 0 g CO2e, an estimated 121 g less than driving; 5.9 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 3
+    },
+    {
+     "pair": "Cornell Gates Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.316,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.9 minutes and an estimated 0 grams of CO2 emissions, 48 grams less than driving; 2.4 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 4
+    },
+    {
+     "pair": "Ithaca Commons to Upson Hall",
+     "status": 200,
+     "seconds": 0.343,
+     "explainer": "model",
+     "text": "Recommended: walk - 16.7 minutes and an estimated 0 grams of CO2 emissions, 278 grams less than driving; 13.7 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 5
+    },
+    {
+     "pair": "Collegetown to Upson Hall",
+     "status": 200,
+     "seconds": 0.308,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 6
+    },
+    {
+     "pair": "Upson Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.291,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3 min and an estimated 0 g CO2e, an estimated 50 g less than driving; 2.5 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 7
+    },
+    {
+     "pair": "Cornell Arts Quad to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.29,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.4 min and an estimated 0 g CO2e, an estimated 126 g less than driving; 6 min more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 8
+    },
+    {
+     "pair": "Olin Library to Collegetown",
+     "status": 200,
+     "seconds": 0.308,
+     "explainer": "model",
+     "text": "Recommended: walk - 9.2 minutes and an estimated 0 g CO2e, 154 g less than driving; 7.5 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 9
+    },
+    {
+     "pair": "Cornell Gates Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.31,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.8 minutes and an estimated 0 g CO2e, 96 g less than driving; 4.8 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 10
+    },
+    {
+     "pair": "Duffield Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.32,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.3 minutes and an estimated 0 g CO2e, 39 g less than driving; 1.9 minutes more than the fastest (drive).",
+     "estimate_page": true,
+     "i": 11
+    },
+    {
+     "pair": "Cornell Arts Quad to Olin Library",
+     "status": 200,
+     "seconds": 0.597,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.4 minutes and an estimated 0 grams of CO2 emissions, 46 grams less than driving; 1.8 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 12
+    },
+    {
+     "pair": "Upson Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.575,
+     "explainer": "model",
+     "text": "Recommended: walk - 5.2 minutes and an estimated 0 g CO2e, 126 g less than driving; 3.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 13
+    },
+    {
+     "pair": "Collegetown to Olin Library",
+     "status": 200,
+     "seconds": 0.546,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 8.3 min and an estimated 0 g CO2e, an estimated 165 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 14
+    },
+    {
+     "pair": "Cornell Arts Quad to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.782,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 5.7 min and an estimated 0 g CO2e, an estimated 150 g less than driving; 4.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 15
+    },
+    {
+     "pair": "Collegetown to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.592,
+     "explainer": "model",
+     "text": "Recommended: walk - 15.2 minutes and an estimated 0 grams of CO2 emissions, 223 grams less than driving; 13 minutes longer than the fastest (drive).",
+     "estimate_page": false,
+     "i": 16
+    },
+    {
+     "pair": "Collegetown to Duffield Hall",
+     "status": 200,
+     "seconds": 0.579,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.8 minutes and an estimated 0 g CO2e, 148 g less than driving; 5.7 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 17
+    },
+    {
+     "pair": "Olin Library to Duffield Hall",
+     "status": 200,
+     "seconds": 0.591,
+     "explainer": "model",
+     "text": "Recommended: walk - 6.4 minutes and an estimated 0 g CO2e, 111 g less than driving; 4.9 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 18
+    },
+    {
+     "pair": "Collegetown to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.579,
+     "explainer": "model",
+     "text": "Recommended: walk - 10.1 minutes and an estimated 0 grams of CO2 emissions, 182 grams less than driving; 8 minutes longer than the fastest (drive).",
+     "estimate_page": false,
+     "i": 19
+    },
+    {
+     "pair": "Duffield Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.63,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.8 minutes and an estimated 0 g CO2e, 148 g less than driving; 5.7 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 20
+    },
+    {
+     "pair": "Willard Straight Hall to Upson Hall",
+     "status": 200,
+     "seconds": 0.573,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.2 min and an estimated 0 g CO2e, an estimated 93 g less than driving; 4.9 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 21
+    },
+    {
+     "pair": "Cornell Gates Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.599,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.8 min and an estimated 0 g CO2e, an estimated 98 g less than driving; 5.6 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 22
+    },
+    {
+     "pair": "Willard Straight Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.595,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3.9 min and an estimated 0 g CO2e, an estimated 134 g less than driving; 2.4 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 23
+    },
+    {
+     "pair": "Upson Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.576,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.5 min and an estimated 0 g CO2e, an estimated 161 g less than driving; 4.4 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 24
+    },
+    {
+     "pair": "Olin Library to Upson Hall",
+     "status": 200,
+     "seconds": 0.578,
+     "explainer": "model",
+     "text": "Recommended: walk - 6.5 minutes and an estimated 0 g CO2e, 161 g less than driving; 4.4 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 25
+    },
+    {
+     "pair": "Ithaca Commons to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.591,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 273 g less than driving; 19 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 26
+    },
+    {
+     "pair": "Duffield Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.596,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 22.3 min and an estimated 0 g CO2e, an estimated 371 g less than driving; 18.1 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 27
+    },
+    {
+     "pair": "Duffield Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.601,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.8 minutes and an estimated 0 g CO2e, 128 g less than driving; 6.3 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 28
+    },
+    {
+     "pair": "Cornell Gates Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.282,
+     "explainer": null,
+     "text": null,
+     "estimate_page": false,
+     "i": 29
+    },
+    {
+     "pair": "Cornell Arts Quad to Duffield Hall",
+     "status": 200,
+     "seconds": 0.582,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7.8 min and an estimated 0 g CO2e, an estimated 128 g less than driving; 6.3 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 30
+    },
+    {
+     "pair": "Willard Straight Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.609,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 5.7 min and an estimated 0 g CO2e, an estimated 150 g less than driving; 4.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 31
+    },
+    {
+     "pair": "Upson Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.566,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.2 min and an estimated 0 g CO2e, an estimated 93 g less than driving; 4.9 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 32
+    },
+    {
+     "pair": "Olin Library to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.614,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.5 minutes and an estimated 0 grams of CO2 emissions, 390 grams less than driving; 18.3 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 33
+    },
+    {
+     "pair": "Duffield Hall to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.581,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7 min and an estimated 0 g CO2e, an estimated 117 g less than driving; 5.5 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 34
+    },
+    {
+     "pair": "Cornell Arts Quad to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.61,
+     "explainer": "model",
+     "text": "Recommended: walk - 23.5 minutes and an estimated 0 grams of CO2e, 406 grams less than driving; 19.3 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 35
+    },
+    {
+     "pair": "Duffield Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.294,
+     "explainer": null,
+     "text": null,
+     "estimate_page": false,
+     "i": 36
+    },
+    {
+     "pair": "Collegetown to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.716,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.6 minutes and an estimated 0 g CO2e, 130 g less than driving; 5.8 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 37
+    },
+    {
+     "pair": "Cornell Gates Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.607,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.7 minutes and an estimated 0 g CO2e, 109 g less than driving; 6.5 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 38
+    },
+    {
+     "pair": "Ithaca Commons to Olin Library",
+     "status": 200,
+     "seconds": 0.601,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.5 minutes and an estimated 0 grams of CO2 emissions, 406 grams less than driving; 18.1 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 39
+    },
+    {
+     "pair": "Willard Straight Hall to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.568,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 6.8 min and an estimated 0 g CO2e, an estimated 98 g less than driving; 5.6 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 40
+    },
+    {
+     "pair": "Olin Library to Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.59,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 3.9 min and an estimated 0 g CO2e, an estimated 134 g less than driving; 2.4 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 41
+    },
+    {
+     "pair": "Willard Straight Hall to Collegetown",
+     "status": 200,
+     "seconds": 0.6,
+     "explainer": "model",
+     "text": "Recommended: walk - 7.3 minutes and an estimated 0 grams of CO2 emissions, 96 grams less than driving; 6 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 42
+    },
+    {
+     "pair": "Duffield Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.586,
+     "explainer": "model",
+     "text": "Recommended: walk - 6.4 minutes and an estimated 0 g CO2e, 111 g less than driving; 4.9 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 43
+    },
+    {
+     "pair": "Ithaca Commons to Collegetown",
+     "status": 200,
+     "seconds": 0.603,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 15.2 min and an estimated 0 g CO2e, an estimated 239 g less than driving; 12.7 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 44
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.607,
+     "explainer": "model",
+     "text": "Recommended: walk - 22.1 minutes and an estimated 0 grams of CO2 emissions, 369 grams less than driving; 18.1 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 45
+    },
+    {
+     "pair": "Olin Library to Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.585,
+     "explainer": "model",
+     "text": "Recommended: walk - 6.2 minutes and an estimated 0 grams of CO2 emissions, 93 grams less than driving; 5 minutes longer than the fastest (drive).",
+     "estimate_page": false,
+     "i": 46
+    },
+    {
+     "pair": "Olin Library to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.59,
+     "explainer": "model",
+     "text": "Recommended: walk - 2.4 minutes and an estimated 0 grams of CO2 emissions, 46 grams less than driving; 1.8 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 47
+    },
+    {
+     "pair": "Willard Straight Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.637,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 21.8 min and an estimated 0 g CO2e, an estimated 256 g less than driving; 19.1 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 48
+    },
+    {
+     "pair": "Cornell Arts Quad to Collegetown",
+     "status": 200,
+     "seconds": 0.589,
+     "explainer": "model",
+     "text": "Recommended: walk - 10.1 minutes and an estimated 0 grams of CO2 emissions, 182 grams less than driving; 8 minutes longer than the fastest (drive).",
+     "estimate_page": false,
+     "i": 49
+    },
+    {
+     "pair": "Upson Hall to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.575,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 8.3 min and an estimated 0 g CO2e, an estimated 180 g less than driving; 6.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 50
+    },
+    {
+     "pair": "Ithaca Commons to Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.602,
+     "explainer": "model",
+     "text": "Recommended: walk - 23.5 minutes and an estimated 0 g CO2e, 423 g less than driving; 19.2 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 51
+    },
+    {
+     "pair": "Cornell Gates Hall to Olin Library",
+     "status": 200,
+     "seconds": 0.589,
+     "explainer": "model",
+     "text": "Recommended: walk - 6.2 minutes and an estimated 0 grams of CO2 emissions, 93 grams less than driving; 5 minutes longer than the fastest (drive).",
+     "estimate_page": false,
+     "i": 52
+    },
+    {
+     "pair": "Ithaca Commons to Duffield Hall",
+     "status": 200,
+     "seconds": 0.594,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 22.3 min and an estimated 0 g CO2e, an estimated 388 g less than driving; 18 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 53
+    },
+    {
+     "pair": "Willard Straight Hall to Duffield Hall",
+     "status": 200,
+     "seconds": 0.568,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 7 min and an estimated 0 g CO2e, an estimated 117 g less than driving; 5.5 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 54
+    },
+    {
+     "pair": "Upson Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.614,
+     "explainer": "model",
+     "text": "Recommended: walk - 17.7 minutes and an estimated 0 grams of CO2 emissions, 273 grams less than driving; 14.4 minutes more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 55
+    },
+    {
+     "pair": "Cornell Gates Hall to Ithaca Commons",
+     "status": 200,
+     "seconds": 0.609,
+     "explainer": "template-fallback",
+     "text": "Recommended: walk - 22.1 min and an estimated 0 g CO2e, an estimated 352 g less than driving; 18.2 min more than the fastest (drive).",
+     "estimate_page": false,
+     "i": 56
+    }
+   ],
+   "diagnostic": true,
+   "passed": true,
+   "finished": "2026-12-02T21:54:24"
+  },
+  "TC.8": {
+   "summary": "60/60 real forecasts within 1.2 s, lower bound 0.951, median 0.021 s, p95 0.034 s, max 0.134 s",
+   "stats": {
+    "n": 60,
+    "within": 60,
+    "unavailable": 0,
+    "lower_bound": 0.951,
+    "median_s": 0.021,
+    "p95_s": 0.034,
+    "max_s": 0.134,
+    "distinct_places": 8
+   },
+   "trials": [
+    {
+     "i": 1,
+     "place": "Cornell Arts Quad",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 2,
+     "place": "Collegetown",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 3,
+     "place": "Ithaca Commons",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 4,
+     "place": "Cornell Gates Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 5,
+     "place": "Upson Hall",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 6,
+     "place": "Duffield Hall",
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 7,
+     "place": "Olin Library",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 8,
+     "place": "Willard Straight Hall",
+     "seconds": 0.023,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 9,
+     "place": "Cornell Arts Quad",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 10,
+     "place": "Collegetown",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 11,
+     "place": "Ithaca Commons",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 12,
+     "place": "Cornell Gates Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 13,
+     "place": "Upson Hall",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 14,
+     "place": "Duffield Hall",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 15,
+     "place": "Olin Library",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 16,
+     "place": "Willard Straight Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 17,
+     "place": "Cornell Arts Quad",
+     "seconds": 0.035,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 18,
+     "place": "Collegetown",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 19,
+     "place": "Ithaca Commons",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 20,
+     "place": "Cornell Gates Hall",
+     "seconds": 0.023,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 21,
+     "place": "Upson Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 22,
+     "place": "Duffield Hall",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 23,
+     "place": "Olin Library",
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 24,
+     "place": "Willard Straight Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 25,
+     "place": "Cornell Arts Quad",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 26,
+     "place": "Collegetown",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 27,
+     "place": "Ithaca Commons",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 28,
+     "place": "Cornell Gates Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 29,
+     "place": "Upson Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 30,
+     "place": "Duffield Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 31,
+     "place": "Olin Library",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 32,
+     "place": "Willard Straight Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 33,
+     "place": "Cornell Arts Quad",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 34,
+     "place": "Collegetown",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 35,
+     "place": "Ithaca Commons",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 36,
+     "place": "Cornell Gates Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 37,
+     "place": "Upson Hall",
+     "seconds": 0.023,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 38,
+     "place": "Duffield Hall",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 39,
+     "place": "Olin Library",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 40,
+     "place": "Willard Straight Hall",
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 41,
+     "place": "Cornell Arts Quad",
+     "seconds": 0.044,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 42,
+     "place": "Collegetown",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 43,
+     "place": "Ithaca Commons",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 44,
+     "place": "Cornell Gates Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 45,
+     "place": "Upson Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 46,
+     "place": "Duffield Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 47,
+     "place": "Olin Library",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 48,
+     "place": "Willard Straight Hall",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 49,
+     "place": "Cornell Arts Quad",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 50,
+     "place": "Collegetown",
+     "seconds": 0.034,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 51,
+     "place": "Ithaca Commons",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 52,
+     "place": "Cornell Gates Hall",
+     "seconds": 0.024,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 53,
+     "place": "Upson Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 54,
+     "place": "Duffield Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 55,
+     "place": "Olin Library",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 56,
+     "place": "Willard Straight Hall",
+     "seconds": 0.022,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 57,
+     "place": "Cornell Arts Quad",
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 58,
+     "place": "Collegetown",
+     "seconds": 0.134,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 59,
+     "place": "Ithaca Commons",
+     "seconds": 0.02,
+     "available": true,
+     "ok": true
+    },
+    {
+     "i": 60,
+     "place": "Cornell Gates Hall",
+     "seconds": 0.021,
+     "available": true,
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:55:25"
+  },
+  "TC.10": {
+   "summary": "KS D=0.995, p=2.29e-92; simulation NOT credible for the weather call (measured median 0.021 s, simulated median 0.394 s)",
+   "stats": {
+    "ks_D": 0.995,
+    "ks_p": 2.2854927768107778e-92,
+    "alpha": 0.05,
+    "credible": false,
+    "n_measured": 60,
+    "n_sim": 1000,
+    "measured_median_s": 0.021,
+    "sim_median_s": 0.3937,
+    "measured_p95_s": 0.034,
+    "sim_p95_s": 0.5489
+   },
+   "passed": true,
+   "finished": "2026-12-02T21:55:25"
+  }
+ },
+ "criteria": {
+  "sha256_at_run": "57f38edb36b6d310efee73a2763303405cdc1e0831ee5d8313c8f1248b848fc2",
+  "sha256_frozen": "57f38edb36b6d310efee73a2763303405cdc1e0831ee5d8313c8f1248b848fc2",
+  "frozen_at": "2026-12-02T21:37:09-05:00",
+  "unchanged_since_freeze": true
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "win32",
+  "flask": "3.1.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "ors_key_present": true,
+  "ollama": "ollama version is 0.40.19",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "model_ready": true
+ },
+ "started": "2026-12-02T21:55:45",
+ "finished": "2026-12-02T21:56:43",
+ "label": "",
+ "server_logs": {
+  "tc7b": [
+   "WARNING:waitress.queue:Task queue depth is 7",
+   "WARNING:waitress.queue:Task queue depth is 8",
+   "WARNING:waitress.queue:Task queue depth is 3",
+   "WARNING:waitress.queue:Task queue depth is 4",
+   "WARNING:waitress.queue:Task queue depth is 5",
+   "WARNING:waitress.queue:Task queue depth is 3"
+  ],
+  "tc5b": [
+   "OpenRouteService key: found in the process environment.",
+   "TCAT bus schedule: feed 20260922, service 20260922 to 20261219.",
+   "Accounts: 1 account, 0 open invite codes (<temp>\\eco13_s4znln75\\app.sqlite).",
+   "Explanations: local model qwen2.5:1.5b at http://127.0.0.1:11434, behind the guardrail; the template is the fallback.",
+   "Open http://127.0.0.1:52641",
+   "Explanation model warm-up: ready"
+  ]
+ }
+}

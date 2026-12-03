@@ -29,6 +29,7 @@ from src.c2_application_service import (
     preview_routes,
 )
 from src.c2_application_service.achievements import counted_trips, earned_dates
+from src.c0_2_reference_data.published_factors import default_factor_set
 from src.c2_application_service.plan import VEHICLES
 from src.c3_data_adapter import (
     place_search_is_live,
@@ -110,6 +111,7 @@ def render_plan(values, plan=None, errors=()):
         values=values,
         plan=plan,
         errors=list(errors),
+        factor_version=default_factor_set().version,  # requirement 2.1.3: each displayed result states its factor version
     )
 
 

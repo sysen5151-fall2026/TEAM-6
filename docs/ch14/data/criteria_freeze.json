@@ -1,0 +1,7 @@
+{
+ "file": "docs/ch14/build/criteria14.py",
+ "sha256": "57f38edb36b6d310efee73a2763303405cdc1e0831ee5d8313c8f1248b848fc2",
+ "frozen_at": "2026-12-02T21:37:09-05:00",
+ "git_head_at_freeze": "08aa8ff6090f91613c4dba95c6e4e61b4d981cfa",
+ "note": "Recorded before any Chapter 14 measurement was run. Re-frozen once, before any run, to define the rounding tolerance of criterion 6.3 exactly (the first wording, 0.5 g against the exact value, could be missed by a correct product where the factor rounding moves a value across a rounding boundary). The harness records the hash it reads at run time next to its results."
+}

@@ -1,0 +1,60 @@
+{
+ "when": "2026-12-02 22:02",
+ "folder": "<temp>\\eco14_clean_ia__4z2k",
+ "python": "3.12.10",
+ "steps": [
+  {
+   "step": "copy the repository tree to a new folder",
+   "result": "419 files, no .git, no data folder, no .env"
+  },
+  {
+   "step": "python -m venv .venv",
+   "result": "exit 0 (7 s)"
+  },
+  {
+   "step": "pip install -r requirements.txt",
+   "result": "exit 0, 9 packages installed (8 s)"
+  },
+  {
+   "step": "python -m src.update_transit",
+   "result": "exit 0;   shape distances are in feet (detected from the geometry) (4 s)"
+  },
+  {
+   "step": "python -m unittest discover -s tests -t .",
+   "result": "519 tests, OK (34 s)"
+  },
+  {
+   "step": "python -m src.manage create-user cleanuser --generate --consent",
+   "result": "exit 0; password printed once: yes (0 s)"
+  },
+  {
+   "step": "python -m src.manage create-invite --label \"first group\"",
+   "result": "exit 0; code printed once: yes (0 s)"
+  },
+  {
+   "step": "python -m src.main_web (the log-in page answers)",
+   "result": "yes (1 s)"
+  },
+  {
+   "step": "start-up lines",
+   "result": "OpenRouteService key: found in the process environment.; TCAT bus schedule: feed 20260922, service 20260922 to 20261219.; Accounts: 1 account, 1 open invite code (<temp>\\eco14_clean_ia__; Explanations: fixed template (set ECOCOMMUTE_EXPLAINER=local to let a local model rephrase; Explanation model warm-up: off"
+  },
+  {
+   "step": "sign in and plan Upson Hall to Ithaca Commons",
+   "result": "status 200 in 0.59 s; recommendation shown: True; source, version, one-way convention on the page: True"
+  },
+  {
+   "step": "open /register and create an account with the invite code and consent",
+   "result": "status 200, landed on /, signed in: True"
+  },
+  {
+   "step": "confirm a way",
+   "result": "status 200; saved figure shown: True"
+  },
+  {
+   "step": "python -m src.manage backup",
+   "result": "Backup written to <temp>\\eco14_clean_ia__4z2k\\backups\\app-20261202-220223.sqlite"
+  }
+ ],
+ "note": "The routing key was present and the local model was off."
+}
