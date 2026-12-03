@@ -406,6 +406,21 @@ Rule: every GenAI-assisted change is logged here with the tool, the (constrained
 | Not claimed | the routing and TCAT terms were checked by Luyu Chen and the map-tile and weather terms by the assistant, not by every member; one laptop, one network; accessibility is checked by an automated subset only, and the pilot-level acceptance measures have not been run |
 | Human review |  Reviewer and date: Luyu, 2026-12-02. Check: contribution table, model 11.6 import and screenshots (done 2026-12-02). |
 
+## Entry 031 - 2026-12-02 - Chapter 14 verification, validation and transition, with a measured run and a corrected non-conformance
+
+| Field | Value |
+|---|---|
+| Tool / model | Claude Code (Claude desktop app), Claude Sonnet 5.5 |
+| Requested by | Luyu Chen |
+| Branch | `docs/ch14-vv-transition` |
+| Prompt (summary, originally Chinese) | Complete the Verification, Validation, and Transition assignment (lab manual Chapter 14) against the rubric: two needs traced through four requirement types, eight verification requirements with methods and measurable success criteria, a VCRM generated from the model, verification activities and results (tests, demonstrations, statistical analyses, simulation) with honest non-conformances, a Test Suite and model quality checks, validation against the needs, a handover package, operation, maintenance and disposal concepts, the as-built model |
+| Constraining sources | Lab Manual Chapter 14 (not available to the assistant; the rubric text was used); the assignment rubric; SPEC.md and its acceptance criteria; model 11.6; `docs/prompt-log.md`; `docs/risks.md`; the Chapter 10 simulation; the Chapter 13 harness, traceability table and divergence records; `src/` and `tests/` of the product |
+| What it produced | `docs/ch14/` (pre-registered criteria `build/criteria14.py` and its hash record, harness `verify/run_verification.py`, model quality check, clean-machine check, measured results, data and text tables, figures, report builder, report, handover), model 11.7 and its builder, ADR 0016, `tests/test_disclosure_ch14.py`, and the plan-page change that shows the factor version and the distance convention |
+| Constraints applied | Success criteria written and hashed before any run; every threshold read from the criteria file; no requirement or need reworded to make a result pass; every measured number in the report read from the results file; the first run of a corrected activity kept; operating-product measurements made on the real stack (Ollama 0.40.19, qwen2.5:1.5b, live Open-Meteo and OpenRouteService), not mocked |
+| Findings the assistant corrected by running the product | NC-1: the plan page showed the factor source but not the factor version or the distance convention (0 of 50 pages), corrected in the template and re-verified (50 of 50); TC.5 mostly timed the labelled straight-line fallback because the free routing plan allows 40 requests a minute, so the paced run TC.5b was added; the first version of the reference-data timing repeated one query and was re-run with 60 distinct coordinates; a first wording of criterion 6.3 could be missed by a correct product and was fixed before any run |
+| Not claimed | 6.5 is not met at 16 simultaneous users (NC-2, open, requirement unchanged); the simulation was not credible for the weather call and was set aside by the pre-registered rule; no Commuter, sponsor or reviewer outside the team took part, so validation is by proxy; times are measured at an HTTP client on one laptop, not at browser paint on three devices; the Innoslate import of model 11.7, the Intelligence dashboard and the screenshots are the team's; the lab manual text of Chapter 14 was not available |
+| Human review |  Reviewer and date: Karen, 2026-12-03|
+
 ## Entry template
 
 | Field | Value |

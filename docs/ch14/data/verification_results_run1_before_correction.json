@@ -1,0 +1,2063 @@
+{
+ "activities": {
+  "TC.1": {
+   "summary": "6.3: 100/100 cases, hand cases [True, True, True]; 6.8: 6/6 modes",
+   "vr_6_3": {
+    "n": 100,
+    "pass_n": 100,
+    "failures": [],
+    "hand_cases": [
+     {
+      "mode": "drive",
+      "km": 10,
+      "product_g": 1855,
+      "want_g": 1855,
+      "ok": true
+     },
+     {
+      "mode": "bus",
+      "km": 10,
+      "product_g": 414,
+      "want_g": 414,
+      "ok": true
+     },
+     {
+      "mode": "walk",
+      "km": 10,
+      "product_g": 0,
+      "want_g": 0,
+      "ok": true
+     }
+    ],
+    "max_abs_diff_g": 0.49099999999998545
+   },
+   "vr_6_8": {
+    "n": 6,
+    "pass_n": 6,
+    "modes": [
+     {
+      "mode": "drive",
+      "g_per_km": 185.523,
+      "source": "EPA GHG Emission Factors Hub, 15 Jan 2025, Table 10 (passenger car per vehicle-mile, bus per passenger-mile)",
+      "version": "epa-hub-2025-01",
+      "published": true,
+      "ok": true
+     },
+     {
+      "mode": "bus",
+      "g_per_km": 41.403,
+      "source": "EPA GHG Emission Factors Hub, 15 Jan 2025, Table 10 (passenger car per vehicle-mile, bus per passenger-mile)",
+      "version": "epa-hub-2025-01",
+      "published": true,
+      "ok": true
+     },
+     {
+      "mode": "walk",
+      "g_per_km": 0.0,
+      "source": "EPA GHG Emission Factors Hub, 15 Jan 2025, Table 10 (passenger car per vehicle-mile, bus per passenger-mile)",
+      "version": "epa-hub-2025-01",
+      "published": true,
+      "ok": true
+     },
+     {
+      "mode": "bike",
+      "g_per_km": 0.0,
+      "source": "EPA GHG Emission Factors Hub, 15 Jan 2025, Table 10 (passenger car per vehicle-mile, bus per passenger-mile)",
+      "version": "epa-hub-2025-01",
+      "published": true,
+      "ok": true
+     },
+     {
+      "mode": "scooter",
+      "g_per_km": 20.0,
+      "source": "PLACEHOLDER - not a reviewed factor",
+      "version": "stub-0",
+      "published": false,
+      "ok": true
+     },
+     {
+      "mode": "carpool",
+      "g_per_km": 96.0,
+      "source": "PLACEHOLDER - not a reviewed factor",
+      "version": "stub-0",
+      "published": false,
+      "ok": true
+     }
+    ]
+   },
+   "cases": [
+    {
+     "mode": "drive",
+     "km": 5.43,
+     "exact": 1007.388,
+     "product_g": 1007,
+     "oracle_g": 1007,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 5.43,
+     "exact": 224.82,
+     "product_g": 225,
+     "oracle_g": 225,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 5.43,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 5.43,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 35.16,
+     "exact": 6522.975,
+     "product_g": 6523,
+     "oracle_g": 6523,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 35.16,
+     "exact": 1455.743,
+     "product_g": 1456,
+     "oracle_g": 1456,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 35.16,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 35.16,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 32.64,
+     "exact": 6055.458,
+     "product_g": 6055,
+     "oracle_g": 6055,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 32.64,
+     "exact": 1351.407,
+     "product_g": 1351,
+     "oracle_g": 1351,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 32.64,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 32.64,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 47.02,
+     "exact": 8723.273,
+     "product_g": 8723,
+     "oracle_g": 8723,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 47.02,
+     "exact": 1946.787,
+     "product_g": 1947,
+     "oracle_g": 1947,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 47.02,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 47.02,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 13.63,
+     "exact": 2528.673,
+     "product_g": 2529,
+     "oracle_g": 2529,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 13.63,
+     "exact": 564.328,
+     "product_g": 564,
+     "oracle_g": 564,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 13.63,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 13.63,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 12.86,
+     "exact": 2385.821,
+     "product_g": 2386,
+     "oracle_g": 2386,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 12.86,
+     "exact": 532.448,
+     "product_g": 532,
+     "oracle_g": 532,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 12.86,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 12.86,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 36.73,
+     "exact": 6814.245,
+     "product_g": 6814,
+     "oracle_g": 6814,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 36.73,
+     "exact": 1520.747,
+     "product_g": 1521,
+     "oracle_g": 1521,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 36.73,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 36.73,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 32.96,
+     "exact": 6114.825,
+     "product_g": 6115,
+     "oracle_g": 6115,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 32.96,
+     "exact": 1364.656,
+     "product_g": 1365,
+     "oracle_g": 1365,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 32.96,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 32.96,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 15.22,
+     "exact": 2823.654,
+     "product_g": 2824,
+     "oracle_g": 2824,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 15.22,
+     "exact": 630.16,
+     "product_g": 630,
+     "oracle_g": 630,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 15.22,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 15.22,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 34.24,
+     "exact": 6352.294,
+     "product_g": 6352,
+     "oracle_g": 6352,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 34.24,
+     "exact": 1417.652,
+     "product_g": 1418,
+     "oracle_g": 1418,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 34.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 34.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 19.89,
+     "exact": 3690.045,
+     "product_g": 3690,
+     "oracle_g": 3690,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 19.89,
+     "exact": 823.513,
+     "product_g": 824,
+     "oracle_g": 824,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 19.89,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 19.89,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 38.9,
+     "exact": 7216.83,
+     "product_g": 7217,
+     "oracle_g": 7217,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 38.9,
+     "exact": 1610.592,
+     "product_g": 1611,
+     "oracle_g": 1611,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 38.9,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 38.9,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 6.01,
+     "exact": 1114.991,
+     "product_g": 1115,
+     "oracle_g": 1115,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 6.01,
+     "exact": 248.834,
+     "product_g": 249,
+     "oracle_g": 249,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 6.01,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 6.01,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 11.24,
+     "exact": 2085.274,
+     "product_g": 2085,
+     "oracle_g": 2085,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 11.24,
+     "exact": 465.374,
+     "product_g": 465,
+     "oracle_g": 465,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 11.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 11.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 45.08,
+     "exact": 8363.359,
+     "product_g": 8363,
+     "oracle_g": 8363,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 45.08,
+     "exact": 1866.465,
+     "product_g": 1866,
+     "oracle_g": 1866,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 45.08,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 45.08,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 17.97,
+     "exact": 3333.841,
+     "product_g": 3334,
+     "oracle_g": 3334,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 17.97,
+     "exact": 744.019,
+     "product_g": 744,
+     "oracle_g": 744,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 17.97,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 17.97,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 13.09,
+     "exact": 2428.491,
+     "product_g": 2428,
+     "oracle_g": 2428,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 13.09,
+     "exact": 541.97,
+     "product_g": 542,
+     "oracle_g": 542,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 13.09,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 13.09,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 40.23,
+     "exact": 7463.575,
+     "product_g": 7464,
+     "oracle_g": 7464,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 40.23,
+     "exact": 1665.658,
+     "product_g": 1666,
+     "oracle_g": 1666,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 40.23,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 40.23,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 31.62,
+     "exact": 5866.225,
+     "product_g": 5866,
+     "oracle_g": 5866,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 31.62,
+     "exact": 1309.175,
+     "product_g": 1309,
+     "oracle_g": 1309,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 31.62,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 31.62,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 7.57,
+     "exact": 1404.406,
+     "product_g": 1404,
+     "oracle_g": 1404,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 7.57,
+     "exact": 313.424,
+     "product_g": 313,
+     "oracle_g": 313,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 7.57,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 7.57,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 27.61,
+     "exact": 5122.279,
+     "product_g": 5122,
+     "oracle_g": 5122,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 27.61,
+     "exact": 1143.148,
+     "product_g": 1143,
+     "oracle_g": 1143,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 27.61,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 27.61,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 33.23,
+     "exact": 6164.916,
+     "product_g": 6165,
+     "oracle_g": 6165,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 33.23,
+     "exact": 1375.835,
+     "product_g": 1376,
+     "oracle_g": 1376,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 33.23,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 33.23,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 8.33,
+     "exact": 1545.403,
+     "product_g": 1545,
+     "oracle_g": 1545,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 8.33,
+     "exact": 344.89,
+     "product_g": 345,
+     "oracle_g": 345,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 8.33,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 8.33,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 32.62,
+     "exact": 6051.748,
+     "product_g": 6052,
+     "oracle_g": 6052,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 32.62,
+     "exact": 1350.579,
+     "product_g": 1351,
+     "oracle_g": 1351,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 32.62,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 32.62,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "drive",
+     "km": 6.24,
+     "exact": 1157.661,
+     "product_g": 1158,
+     "oracle_g": 1158,
+     "ok": true
+    },
+    {
+     "mode": "bus",
+     "km": 6.24,
+     "exact": 258.357,
+     "product_g": 258,
+     "oracle_g": 258,
+     "ok": true
+    },
+    {
+     "mode": "walk",
+     "km": 6.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    },
+    {
+     "mode": "bike",
+     "km": 6.24,
+     "exact": 0.0,
+     "product_g": 0,
+     "oracle_g": 0,
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:38:29"
+  },
+  "TC.2": {
+   "summary": "514 tests, 0 failed/errored, 0 skipped, 34 s; named modules {'test_uc1_walking_skeleton': True, 'test_web_app': True, 'test_c4_guardrail': True, 'test_integration_ch13': True, 'test_functional_requirements': True}",
+   "ran": 514,
+   "failures": 0,
+   "skipped": 0,
+   "returncode": 0,
+   "seconds": 33.8,
+   "per_module": {
+    "test_accessibility": {
+     "ok": 4
+    },
+    "test_accounts": {
+     "ok": 38
+    },
+    "test_achievements": {
+     "ok": 30
+    },
+    "test_auth_web": {
+     "ok": 49
+    },
+    "test_bus_options": {
+     "ok": 28
+    },
+    "test_c4_guardrail": {
+     "ok": 23
+    },
+    "test_carpool": {
+     "ok": 13
+    },
+    "test_consent": {
+     "ok": 4
+    },
+    "test_cost_analysis": {
+     "ok": 1
+    },
+    "test_dispatch_guardrail": {
+     "ok": 13
+    },
+    "test_dns_cache": {
+     "ok": 9
+    },
+    "test_functional_requirements": {
+     "ok": 14
+    },
+    "test_integration_ch13": {
+     "ok": 10
+    },
+    "test_key_loader": {
+     "ok": 6
+    },
+    "test_manage": {
+     "ok": 20
+    },
+    "test_model_10_9": {
+     "ok": 12
+    },
+    "test_model_11_0": {
+     "ok": 18
+    },
+    "test_model_11_5": {
+     "ok": 9
+    },
+    "test_model_11_6": {
+     "ok": 8
+    },
+    "test_model_linkage": {
+     "ok": 7
+    },
+    "test_persistent_cache": {
+     "ok": 22
+    },
+    "test_recommend": {
+     "ok": 21
+    },
+    "test_reporting": {
+     "ok": 11
+    },
+    "test_routes": {
+     "ok": 46
+    },
+    "test_transit": {
+     "ok": 53
+    },
+    "test_trends": {
+     "ok": 3
+    },
+    "test_uc1_walking_skeleton": {
+     "ok": 9
+    },
+    "test_web_app": {
+     "ok": 32
+    }
+   },
+   "named_modules": {
+    "test_uc1_walking_skeleton": true,
+    "test_web_app": true,
+    "test_c4_guardrail": true,
+    "test_integration_ch13": true,
+    "test_functional_requirements": true
+   },
+   "tail": [
+    "Ran 514 tests in 33.282s",
+    "",
+    "OK",
+    "sys:1: ResourceWarning: unclosed <ssl.SSLSocket fd=768, family=2, type=1, proto=0, laddr=('10.132.64.19', 56542), raddr=('129.206.5.53', 443)>"
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:39:03"
+  },
+  "TC.3": {
+   "summary": "3/3 plans and confirmations show grams and a difference",
+   "rows": [
+    {
+     "origin": "Upson Hall",
+     "destination": "Ithaca Commons",
+     "plan_status": 200,
+     "plan_seconds": 0.82,
+     "cards": 4,
+     "cards_checked": 4,
+     "cards_ok": 4,
+     "confirmed_mode": "bike",
+     "done_url": "http://127.0.0.1:56544/done/0?new=First+Step",
+     "done_status": 200,
+     "done_grams": "0",
+     "done_saved_g": "273",
+     "ok": true
+    },
+    {
+     "origin": "Cornell Gates Hall",
+     "destination": "Collegetown",
+     "plan_status": 200,
+     "plan_seconds": 0.57,
+     "cards": 4,
+     "cards_checked": 4,
+     "cards_ok": 4,
+     "confirmed_mode": "bike",
+     "done_url": "http://127.0.0.1:56544/done/1?new=",
+     "done_status": 200,
+     "done_grams": "0",
+     "done_saved_g": "130",
+     "ok": true
+    },
+    {
+     "origin": "Olin Library",
+     "destination": "Willard Straight Hall",
+     "plan_status": 200,
+     "plan_seconds": 0.62,
+     "cards": 4,
+     "cards_checked": 4,
+     "cards_ok": 4,
+     "confirmed_mode": "bike",
+     "done_url": "http://127.0.0.1:56544/done/2?new=",
+     "done_status": 200,
+     "done_grams": "0",
+     "done_saved_g": "134",
+     "ok": true
+    }
+   ],
+   "passed": true,
+   "finished": "2026-12-02T21:39:19",
+   "server_log_tail": [
+    "OpenRouteService key: found in the process environment.",
+    "TCAT bus schedule: feed 20260922, service 20260922 to 20261219.",
+    "Accounts: 1 account, 0 open invite codes (<temp>\\eco13_wb7onhej\\app.sqlite).",
+    "Explanations: local model qwen2.5:1.5b at http://127.0.0.1:11434, behind the guardrail; the template is the fallback.",
+    "Open http://127.0.0.1:56544",
+    "Explanation model warm-up: ready"
+   ]
+  },
+  "TC.4": {
+   "summary": "6.2: 0/50 (missing {'source': 0, 'version': 50, 'convention': 50}); 6.6: 60/60; cards with grams and difference 200/200",
+   "vr_6_1": {
+    "cards": 200,
+    "cards_ok": 200
+   },
+   "vr_6_2": {
+    "n": 50,
+    "pass_n": 0,
+    "missing_by_item": {
+     "source": 0,
+     "version": 50,
+     "convention": 50
+    },
+    "lower_bound": 0.0
+   },
+   "vr_6_6": {
+    "n": 60,
+    "pass_n": 60,
+    "live_pass": 50,
+    "fallback_pass": 10,
+    "estimate_pages_among_live": 42
+   },
+   "live_pages": [
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 1,
+     "origin": "Cornell Arts Quad",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.82,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 2,
+     "origin": "Duffield Hall",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.61,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 3,
+     "origin": "Olin Library",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.65,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 4,
+     "origin": "Olin Library",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.59,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 5,
+     "origin": "Duffield Hall",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.55,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 6,
+     "origin": "Upson Hall",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.56,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 7,
+     "origin": "Ithaca Commons",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.6,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": false,
+     "i": 8,
+     "origin": "Ithaca Commons",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.61,
+     "estimate_page": false
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 9,
+     "origin": "Olin Library",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.63,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 10,
+     "origin": "Ithaca Commons",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 11,
+     "origin": "Ithaca Commons",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 12,
+     "origin": "Cornell Arts Quad",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 13,
+     "origin": "Olin Library",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 14,
+     "origin": "Upson Hall",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.32,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 15,
+     "origin": "Ithaca Commons",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.33,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 16,
+     "origin": "Upson Hall",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 17,
+     "origin": "Cornell Gates Hall",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.26,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 18,
+     "origin": "Willard Straight Hall",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 19,
+     "origin": "Collegetown",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.33,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 20,
+     "origin": "Olin Library",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 21,
+     "origin": "Ithaca Commons",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 22,
+     "origin": "Ithaca Commons",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 23,
+     "origin": "Cornell Gates Hall",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 24,
+     "origin": "Duffield Hall",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 25,
+     "origin": "Cornell Gates Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 26,
+     "origin": "Duffield Hall",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 27,
+     "origin": "Upson Hall",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 28,
+     "origin": "Duffield Hall",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 29,
+     "origin": "Upson Hall",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.32,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 30,
+     "origin": "Willard Straight Hall",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 31,
+     "origin": "Cornell Arts Quad",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.28,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 32,
+     "origin": "Willard Straight Hall",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 33,
+     "origin": "Cornell Gates Hall",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.26,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 34,
+     "origin": "Upson Hall",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 35,
+     "origin": "Collegetown",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 36,
+     "origin": "Upson Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 37,
+     "origin": "Cornell Arts Quad",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.32,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 38,
+     "origin": "Cornell Arts Quad",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.26,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 39,
+     "origin": "Cornell Arts Quad",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 40,
+     "origin": "Collegetown",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 41,
+     "origin": "Willard Straight Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 42,
+     "origin": "Cornell Arts Quad",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 43,
+     "origin": "Cornell Gates Hall",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.29,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 44,
+     "origin": "Cornell Gates Hall",
+     "destination": "Upson Hall",
+     "status": 200,
+     "seconds": 0.33,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 45,
+     "origin": "Willard Straight Hall",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.27,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 46,
+     "origin": "Collegetown",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 47,
+     "origin": "Collegetown",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 48,
+     "origin": "Duffield Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.31,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 49,
+     "origin": "Duffield Hall",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.3,
+     "estimate_page": true
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 50,
+     "origin": "Cornell Gates Hall",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.27,
+     "estimate_page": true
+    }
+   ],
+   "fallback_pages": [
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 1,
+     "origin": "Duffield Hall",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.14
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 2,
+     "origin": "Olin Library",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.06
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 3,
+     "origin": "Collegetown",
+     "destination": "Cornell Arts Quad",
+     "status": 200,
+     "seconds": 0.06
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 4,
+     "origin": "Duffield Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.05
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 5,
+     "origin": "Willard Straight Hall",
+     "destination": "Cornell Gates Hall",
+     "status": 200,
+     "seconds": 0.04
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 6,
+     "origin": "Duffield Hall",
+     "destination": "Olin Library",
+     "status": 200,
+     "seconds": 0.06
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 7,
+     "origin": "Willard Straight Hall",
+     "destination": "Collegetown",
+     "status": 200,
+     "seconds": 0.06
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 8,
+     "origin": "Cornell Gates Hall",
+     "destination": "Ithaca Commons",
+     "status": 200,
+     "seconds": 0.05
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 9,
+     "origin": "Collegetown",
+     "destination": "Duffield Hall",
+     "status": 200,
+     "seconds": 0.05
+    },
+    {
+     "source": true,
+     "version": false,
+     "convention": false,
+     "estimate": true,
+     "route_data": true,
+     "cards": 4,
+     "cards_ok": 4,
+     "fallback_named": true,
+     "i": 10,
+     "origin": "Cornell Arts Quad",
+     "destination": "Willard Straight Hall",
+     "status": 200,
+     "seconds": 0.06
+    }
+   ],
+   "passed": false,
+   "finished": "2026-12-02T21:39:41"
+  }
+ },
+ "criteria": {
+  "sha256_at_run": "57f38edb36b6d310efee73a2763303405cdc1e0831ee5d8313c8f1248b848fc2",
+  "sha256_frozen": "57f38edb36b6d310efee73a2763303405cdc1e0831ee5d8313c8f1248b848fc2",
+  "frozen_at": "2026-12-02T21:37:09-05:00",
+  "unchanged_since_freeze": true
+ },
+ "environment": {
+  "python": "3.12.10",
+  "platform": "win32",
+  "flask": "3.1.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "ors_key_present": true,
+  "ollama": "ollama version is 0.40.19",
+  "gpu": "NVIDIA GeForce RTX 5060 Laptop GPU",
+  "model_ready": true
+ },
+ "started": "2026-12-02T21:39:08",
+ "finished": "2026-12-02T21:39:41",
+ "label": ""
+}
