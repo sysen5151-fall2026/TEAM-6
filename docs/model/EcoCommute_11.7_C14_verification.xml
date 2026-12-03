@@ -22002,10 +22002,7 @@ Flow-down method: Equivalence</value>
                 <booleanValue>false</booleanValue>
             </qualityAttribute>
             <stringAttribute schemaPropertyId="I_A0A1JA8828HXR_BNPNE83S7ACG4">
-                <value>Rationale: Immediate feedback is the core value proposition; 3 s is a proposed threshold to confirm with the sponsor.
-MOS: Time from submission to result display in seconds (threshold 3 s).
-Verification criteria: Timing test on three reference devices. Method: Test.
-Stakeholder requirements: 2.1.2</value>
+                <value>Heading of the verification requirements 6.1 to 6.8 (Chapter 14); each child states what it verifies, its method, success criterion and result.</value>
             </stringAttribute>
             <qualityAttribute schemaPropertyId="I_F6QPN5KYFEJW3_8HB2WHY801K76">
                 <booleanValue>false</booleanValue>
@@ -22017,8 +22014,8 @@ Stakeholder requirements: 2.1.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_BFPNX8GVNNPPT_2RYH7TV51V3O9R</globalId>
         </entity>
         <entity id="266411">
@@ -22069,8 +22066,8 @@ Verification activities: TC.3, TC.4</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_6DD2WXKU3NDLT_N3ISHV6RPJDP51</globalId>
         </entity>
         <entity id="266412">
@@ -22121,8 +22118,8 @@ Verification activities: TC.4</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_N8AOQB0ZQ2Z2F_AEHZZM0CR77239</globalId>
         </entity>
         <entity id="266413">
@@ -22173,8 +22170,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_C35HM1RZ5VNJJ_VYXUDED4XH9NO6</globalId>
         </entity>
         <entity id="266414">
@@ -22225,8 +22222,8 @@ Verification activities: TC.2, TC.3</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_RUSZR0O3MRA01_GVDQ5DMCEJCR5H</globalId>
         </entity>
         <entity id="266415">
@@ -22277,8 +22274,8 @@ Verification activities: TC.5, TC.6, TC.7, TC.9</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_CTPSUC52ETETN_OGBJHQPT5YJ1G3</globalId>
         </entity>
         <entity id="266416">
@@ -22329,8 +22326,8 @@ Verification activities: TC.4</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_Y3UL5KE946GZH_OVLCBJ4FNWW1X9</globalId>
         </entity>
         <entity id="266417">
@@ -22381,8 +22378,8 @@ Verification activities: TC.8, TC.9, TC.10</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_TLRB13NJB9T8C_1RIGMETYZ81U54</globalId>
         </entity>
         <entity id="266418">
@@ -22433,8 +22430,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_VOFKK0RLAE8QD_KM7Q6BDZBZBHHN</globalId>
         </entity>
         <entity id="266419">
@@ -22447,8 +22444,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_Y7LQ5DNZ0CR4S_C1V4IHBU0WFURD</globalId>
         </entity>
         <entity id="266420">
@@ -22472,8 +22469,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_EK19GHMQ55I40_07J8IDF46W74YM</globalId>
         </entity>
         <entity id="266421">
@@ -22497,8 +22494,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_UBTYC42S8SZOL_3QUBMLC9CW4XDD</globalId>
         </entity>
         <entity id="266422">
@@ -22522,8 +22519,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_V1JH34T404R2S_0FUO5RKX6SYOQC</globalId>
         </entity>
         <entity id="266423">
@@ -22547,8 +22544,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_ONSUCH4OIOTUX_2WU2QDJ6ZRPAS7</globalId>
         </entity>
         <entity id="266424">
@@ -22572,8 +22569,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_PKLH0TIBPL5VV_1WDJ1CDCXXOZOF</globalId>
         </entity>
         <entity id="266425">
@@ -22597,8 +22594,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_EYOZRX37P59WQ_KB9Y57UZ12IJG8</globalId>
         </entity>
         <entity id="266426">
@@ -22622,8 +22619,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_1C59PQ6656A3U_Z30VKQB1K3JZKZ</globalId>
         </entity>
         <entity id="266427">
@@ -22647,8 +22644,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_BK93IDBA7BOE9_CI4JC9PLVRJTKZ</globalId>
         </entity>
         <entity id="266428">
@@ -22672,8 +22669,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_UZUSLGOBKUFKT_HO3D057EP5LCI1</globalId>
         </entity>
         <entity id="266429">
@@ -22697,8 +22694,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_W0ZAJHX9ZWMKY_CR816REGVO45BD</globalId>
         </entity>
         <entity id="266430">
@@ -22722,8 +22719,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_L19LV2EM5IK6M_Y4VRVMO8FKH1GZ</globalId>
         </entity>
         <entity id="266431">
@@ -22736,8 +22733,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_31CKJH7VZNNLL_E8T86DHN87FYJ6</globalId>
         </entity>
         <entity id="266432">
@@ -22750,8 +22747,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_OMHL6WPU85MKC_K60O6OZQDCWDUU</globalId>
         </entity>
         <entity id="266433">
@@ -22764,8 +22761,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_MZK0K4H6UVTZ0_5O64CE7IMO483T</globalId>
         </entity>
         <entity id="266434">
@@ -22777,8 +22774,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_KPMXQI9K7CIW7_WLT69OWZCBHEFR</globalId>
         </entity>
         <entity id="266435">
@@ -22790,8 +22787,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_706HEBKTC35DL_ZZCEU4RWN3YU4W</globalId>
         </entity>
         <entity id="266436">
@@ -22803,8 +22800,8 @@ Verification activities: TC.1, TC.2</value>
                 <type>SERIAL</type>
             </simulationData>
             <linkLabelId>0</linkLabelId>
-            <createdOn>2026-12-03T04:56:37.000Z</createdOn>
-            <modifiedOn>2026-12-03T04:56:37.000Z</modifiedOn>
+            <createdOn>2026-12-03T05:41:08.000Z</createdOn>
+            <modifiedOn>2026-12-03T05:41:08.000Z</modifiedOn>
             <globalId>I_8F871IY1K6K8A_FIYIS89KIQEJ6D</globalId>
         </entity>
         <relationship>

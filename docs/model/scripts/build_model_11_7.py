@@ -110,7 +110,8 @@ def build(results=None):
     # ---- 6 Verification Requirements ---------------------------------------------------------------------------
     parent = m.add("6", t_req, "6", "Verification Requirements",
                    "<p>The verification requirements of Chapter 14: one per verification activity family, each verifying one requirement of the four types "
-                   "(stakeholder, system functional, system non-functional, system specification) that two stakeholder needs trace through. The method of each is its label.</p>")
+                   "(stakeholder, system functional, system non-functional, system specification) that two stakeholder needs trace through. The method of each is its label.</p>",
+                   attrs={"Rationale": "Heading of the verification requirements 6.1 to 6.8 (Chapter 14); each child states what it verifies, its method, success criterion and result."})
     for e in parent.findall("qualityAttribute"):
         pass
     vr = {}
